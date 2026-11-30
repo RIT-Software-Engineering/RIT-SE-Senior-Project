@@ -139,7 +139,9 @@ function Header() {
     <>
       <div id="header">
         <div id="navbar">
-          {signedIn && <span>{uiConfig.app.name}</span>}
+          {signedIn && (
+            <span style={{ paddingLeft: "1em" }}>{uiConfig.app.name}</span>
+          )}
           {renderNavButtons()}
           <ProfileModal
             open={profileModalOpen}
