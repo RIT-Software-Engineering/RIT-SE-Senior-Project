@@ -29,6 +29,20 @@
   color: var(--bg-primary);
 }
 
+.dark-mode #hamburger-menu .header-button {
+  background-color: #d9d9d9 !important;
+}
+
+.dark-mode #sidebar {
+  background-color: var(--bg-primary);
+}
+
+.dark-mode #sidebar .ui.button {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--bg-primary);
+}
+
 .header-divider {
   width: 100vw;
   height: 0.5em;
@@ -53,7 +67,7 @@
 }
 
 #navbar .ui.button:hover {
-  color: #F76902;
+  color: #f76902;
   transition: all 0.25s ease;
 }
 
@@ -65,7 +79,7 @@
 
 #navbar .ui.button-secondary {
   color: white;
-  background-color: #F76902;
+  background-color: #f76902;
   border: none;
   border-radius: 0%;
 }
