@@ -9,7 +9,8 @@
 
 .announcement {
   width: 100%;
-  background-color: var(--bg-secondary);
+  background-color: var(--branding-primary);
+  color: var(--bg-primary);
   border-radius: var(--default-br);
   padding: var(--default-padding);
   margin-bottom: 0.25em;
@@ -32,6 +33,7 @@
 
 .announcement-container-wrapper {
   background-color: var(--bg-primary);
+  color: var(--text-primary);
   padding: var(--default-padding);
   border-radius: var(--default-br);
 }
@@ -43,6 +45,6 @@ body.dark-mode .announcement-container-wrapper {
 }
 
 body.dark-mode .announcement {
-  background-color: var(--border-color);
-  color: var(--text-primary);
+  background-color: var(--branding-primary);
+  color: var(--background-color);
 }

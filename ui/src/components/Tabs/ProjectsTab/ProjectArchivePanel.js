@@ -436,7 +436,11 @@ export default function ProjectArchivePanel(props) {
     <>
       {canEdit && (
         <Popup
-          content={newArchive ? "Create public display" : "Edit public display"}
+          content={
+            newArchive
+              ? "Create Public Project Profile"
+              : "Edit Public Project Profile"
+          }
           className="universal-tooltip"
           position="top center"
           trigger={

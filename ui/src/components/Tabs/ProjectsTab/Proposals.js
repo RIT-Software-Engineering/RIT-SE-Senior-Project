@@ -135,13 +135,19 @@ export default function Proposals(props) {
           rowColor = "project-row-gray";
           break;
       }
+
+      const canEdit =
+        !props.requireMembershipCheck ||
+        projectPermissions[proposal.project_id] ||
+        userContext.user?.role === USERTYPES.ADMIN;
+
       return (
         <TableRow className={rowColor} key={idx}>
           <TableCell>{semesterMap[proposal.semester]}</TableCell>
           <TableCell>{proposal.display_name || proposal.title}</TableCell>
           <TableCell>
             <span className="mobile-only-label">Status: </span>{" "}
-            {proposal.status}
+            {_.startCase(proposal.status)}
           </TableCell>
           <TableCell>
             <div className="accordion-buttons-container project-buttons">
@@ -161,28 +167,20 @@ export default function Proposals(props) {
                     }
                   />
                   <Popup
-                    content="View public display"
+                    content="Download Original Project Submission PDF"
                     className="universal-tooltip"
                     position="top center"
                     trigger={
                       <span>
-                        <WebsiteViewerModal project={proposal} />
+                        <a
+                          href={`${config.url.API_GET_PROPOSAL_PDF}?project_id=${proposal.project_id}`}
+                          className="ui icon button"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <Icon name="download" />
+                        </a>
                       </span>
-                    }
-                  />
-                  <Popup
-                    content="Download PDF"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <a
-                        href={`${config.url.API_GET_PROPOSAL_PDF}?project_id=${proposal.project_id}`}
-                        className="ui icon button"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <Icon name="download" />
-                      </a>
                     }
                   />
                   <ProjectArchivePanel
@@ -195,11 +193,21 @@ export default function Proposals(props) {
                         : undefined
                     }
                   />
+                  <Popup
+                    content="View Public Project Profile"
+                    className="universal-tooltip"
+                    position="top center"
+                    trigger={
+                      <span>
+                        <WebsiteViewerModal project={proposal} />
+                      </span>
+                    }
+                  />
                 </>
               ) : (
                 <>
                   <Popup
-                    content="View Public Display"
+                    content="View Public Project Profile"
                     className="universal-tooltip"
                     position="top center"
                     trigger={
@@ -212,17 +220,7 @@ export default function Proposals(props) {
                     }
                   />
                   <Popup
-                    content="View Archive"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <span>
-                        <WebsiteViewerModal project={proposal} />
-                      </span>
-                    }
-                  />
-                  <Popup
-                    content="Download PDF"
+                    content="Download Original Project Submission PDF"
                     className="universal-tooltip"
                     position="top center"
                     trigger={
@@ -239,28 +237,52 @@ export default function Proposals(props) {
                   {(!props.requireMembershipCheck ||
                     projectPermissions[proposal.project_id] ||
                     userContext.user?.role === USERTYPES.ADMIN) && (
-                    <Popup
-                      content="Edit Project"
-                      className="universal-tooltip"
-                      position="top center"
-                      trigger={
-                        <span>
-                          <ProjectEditorModal
-                            viewOnly={props.viewOnly}
-                            project={proposal}
-                            semesterData={props.semesterData}
-                            activeCoaches={props.activeCoaches}
-                            activeSponsors={props.activeSponsors}
-                            callback={props.callback}
-                          />
-                        </span>
-                      }
+                    <ProjectArchivePanel
+                      viewOnly={props.viewOnlyArchive}
+                      project={proposal}
+                      isCandidateProject={props.isCandidateProject}
+                      canEditProject={canEdit}
                     />
                   )}
+                  <Popup
+                    content="View Archive"
+                    className="universal-tooltip"
+                    position="top center"
+                    trigger={
+                      <span>
+                        <WebsiteViewerModal project={proposal} />
+                      </span>
+                    }
+                  />
                 </>
               )}
             </div>
           </TableCell>
+          {!props.viewOnly && (
+            <TableCell>
+              <div className="accordion-buttons-container project-buttons">
+                {canEdit && (
+                  <Popup
+                    content="Edit Project"
+                    className="universal-tooltip"
+                    position="top center"
+                    trigger={
+                      <span>
+                        <ProjectEditorModal
+                          viewOnly={props.viewOnly}
+                          project={proposal}
+                          semesterData={props.semesterData}
+                          activeCoaches={props.activeCoaches}
+                          activeSponsors={props.activeSponsors}
+                          callback={props.callback}
+                        />
+                      </span>
+                    }
+                  />
+                )}
+              </div>
+            </TableCell>
+          )}
         </TableRow>
       );
     });
@@ -310,8 +332,9 @@ export default function Proposals(props) {
               Status
             </TableHeaderCell>
             <TableHeaderCell>
-              {props.viewOnly ? "Current/Original" : "Edit/Original"}
+              {props.viewOnly ? "Current/Original" : "View/Manage"}
             </TableHeaderCell>
+            {!props.viewOnly && <TableHeaderCell>Edit</TableHeaderCell>}
           </TableRow>
         </TableHeader>
         <TableBody>{renderProposals()}</TableBody>

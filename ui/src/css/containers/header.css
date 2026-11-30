@@ -33,7 +33,7 @@
 .header-divider {
   width: 100vw;
   height: 0.5em;
-  background-color: var(--gantt-today);
+  background-color: var(--branding-primary);
 }
 
 #navbar {

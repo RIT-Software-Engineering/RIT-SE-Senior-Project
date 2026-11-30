@@ -39,16 +39,30 @@
   border-radius: 0 !important;
 }
 
-.accordion-buttons-container :first-child {
-  margin: 0 0 0 0 !important;
-  /* border-top-left-radius: 0.28571429rem !important;
-  border-bottom-left-radius: 0.28571429rem !important; */
+.accordion-buttons-container > span {
+  display: inline-flex;
 }
 
-.accordion-buttons-container :last-child {
-  margin: 0 0 0 0 !important;
-  /* border-top-right-radius: 0.28571429rem !important;
-  border-bottom-right-radius: 0.28571429rem !important; */
+.accordion-buttons-container > *,
+.accordion-buttons-container > * > .ui.button {
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+.accordion-buttons-container > :first-child,
+.accordion-buttons-container > :first-child > .ui.button {
+  border-top-left-radius: 0.28571429rem !important;
+  border-bottom-left-radius: 0.28571429rem !important;
+}
+
+.accordion-buttons-container > :last-child,
+.accordion-buttons-container > :last-child > .ui.button {
+  border-top-right-radius: 0.28571429rem !important;
+  border-bottom-right-radius: 0.28571429rem !important;
+}
+
+.accordion-buttons-container.project-buttons > * + * {
+  margin-left: -1px !important;
 }
 
 /* Dark mode styles for accordion */
