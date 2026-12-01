@@ -27,6 +27,7 @@ import { canEditProject } from "../../util/functions/projectPermissions";
 import "./../../../css/components/proposal.css";
 import "./../../../css/containers/accordion.css";
 import "./../../../css/components/modal.css";
+import "./../../../css/utils/responsive.css";
 
 const COLUMNS = {
   SEMESTER: "semester",
@@ -298,7 +299,7 @@ export default function Proposals(props) {
 
   const table = () => {
     return (
-      <Table sortable stackable className="stackable-hide-header">
+      <Table stackable className="stackable-hide-header">
         <TableHeader>
           <TableRow>
             <TableHeaderCell
@@ -331,9 +332,7 @@ export default function Proposals(props) {
             >
               Status
             </TableHeaderCell>
-            <TableHeaderCell>
-              {props.viewOnly ? "Current/Original" : "View/Manage"}
-            </TableHeaderCell>
+            <TableHeaderCell>View/Manage</TableHeaderCell>
             {!props.viewOnly && <TableHeaderCell>Edit</TableHeaderCell>}
           </TableRow>
         </TableHeader>

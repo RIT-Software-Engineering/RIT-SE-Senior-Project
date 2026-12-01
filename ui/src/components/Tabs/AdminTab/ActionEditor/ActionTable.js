@@ -18,6 +18,7 @@ import {
   formatActionTarget,
 } from "../../../util/functions/utils";
 import "../../../../css/components/tabs/action.css";
+import "../../../../css/utils/responsive.css";
 
 export default function ActionTable(props) {
   // TODO: This is pretty inefficient and will get slower as more semesters are added - find better way to handle this.
@@ -67,8 +68,14 @@ export default function ActionTable(props) {
         <TableRow key={i}>
           <TableCell>{action.action_title}</TableCell>
           <TableCell>{formatActionTarget(action.action_target)}</TableCell>
-          <TableCell>{formatDateNoOffset(action.start_date)}</TableCell>
-          <TableCell>{formatDateNoOffset(action.due_date)}</TableCell>
+          <TableCell>
+            <span className="mobile-only-label">Start Date: </span>
+            {formatDateNoOffset(action.start_date)}
+          </TableCell>
+          <TableCell>
+            <span className="mobile-only-label">End Date: </span>
+            {formatDateNoOffset(action.due_date)}
+          </TableCell>
           <TableCell>
             <div className="action-table-buttons">
               <ActionPanel
@@ -124,7 +131,7 @@ export default function ActionTable(props) {
             content: {
               content: (
                 <div>
-                  <Table sortable>
+                  <Table stackable className="stackable-hide-header">
                     <TableHeader>
                       <TableRow key={"actionEditorTableHeaders"}>
                         <TableHeaderCell

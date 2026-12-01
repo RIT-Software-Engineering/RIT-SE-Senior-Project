@@ -18,6 +18,7 @@ import { PROMPT_GENERATE_HISTORIC_SUMMARY } from "../../util/functions/constants
 import ProfileCircle from "../../util/components/ProfileCircle";
 import ProfileModal from "../../shared/allPages/profileModal";
 import "./../../../css/components/tabs/student.css";
+import "./../../../css/utils/responsive.css";
 
 dayjs.extend(utc);
 
