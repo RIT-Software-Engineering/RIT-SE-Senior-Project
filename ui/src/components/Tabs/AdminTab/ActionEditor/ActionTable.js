@@ -41,6 +41,16 @@ export default function ActionTable(props) {
       break_period: "Break Period",
     })[t] || t;
 
+  const rowState = (action) => {
+    if (action.action_target === "break_period") return "action-state-purple";
+    const now = new Date();
+    const start = new Date(action.start_date);
+    const due = new Date(action.due_date);
+    if (now > due) return "action-state-gray";
+    if (now >= start) return "action-state-yellow";
+    return "action-state-green";
+  };
+
   // if there is no semester, then there are no actions
   const semesterName = semester?.name || "No Semester";
   const semesterStart = semester?.start_date || "No Start Date";
@@ -65,7 +75,7 @@ export default function ActionTable(props) {
 
     return actions.map((action, i) => {
       return (
-        <TableRow key={i}>
+        <TableRow key={i} className={rowState(action)}>
           <TableCell>{action.action_title}</TableCell>
           <TableCell>{formatActionTarget(action.action_target)}</TableCell>
           <TableCell>

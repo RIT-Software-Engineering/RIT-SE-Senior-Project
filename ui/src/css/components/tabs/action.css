@@ -43,6 +43,30 @@
   font-weight: bold;
 }
 
+.action-state-green {
+  --state-color: var(--action-bar-proposal-green, #21ba45);
+}
+.action-state-yellow {
+  --state-color: var(--action-bar-proposal-yellow, #fbbd08);
+}
+.action-state-gray {
+  --state-color: var(--action-bar-proposal-gray, #767676);
+}
+.action-state-purple {
+  --state-color: var(--action-bar-proposal-purple, #a333c8);
+}
+
+.ui.table tbody tr[class*="action-state-"] {
+  box-shadow: inset 6px 0 0 0 var(--state-color);
+}
+
+@media only screen and (max-width: 767px) {
+  .ui.table tbody tr[class*="action-state-"] {
+    box-shadow: none !important;
+    border-left: 6px solid var(--state-color);
+  }
+}
+
 @media only screen and (max-width: 767px) {
   .ui.table tbody tr[class*="action-row-"] {
     box-shadow: none !important;

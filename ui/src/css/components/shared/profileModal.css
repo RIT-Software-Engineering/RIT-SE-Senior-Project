@@ -123,8 +123,5 @@
 }
 
 .dropdown {
-  background-color: var(--bg-primary);
   color: var(--text-primary);
-  border: 1px solid var(--border-color);
-  margin-left: 0.3em;
 }
