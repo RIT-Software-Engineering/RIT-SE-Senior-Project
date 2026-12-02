@@ -130,6 +130,7 @@ export const config = {
     API_POST_SET_DARK_MODE: `${BASE_API_URL}/db/setDarkMode`,
     API_POST_SET_GANTT_VIEW: `${BASE_API_URL}/db/setGanttView`,
     API_POST_SET_CALENDAR_VIEW: `${BASE_API_URL}/db/setCalendarView`,
+    API_POST_SET_RELEVANT_ACTIONS_VIEW: `${BASE_API_URL}/db/setRelevantActionsView`,
     API_POST_SET_MILESTONE_VIEW: `${BASE_API_URL}/db/setMilestoneView`,
     API_POST_SET_RECENT_ACTIVITY_VIEW: `${BASE_API_URL}/db/setRecentActivityView`,
 

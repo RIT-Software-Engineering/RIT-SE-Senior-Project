@@ -165,14 +165,6 @@ export const slugify = (str) => {
     .replace(/^-+|-+$/g, "");
 };
 
-export function applyDarkModeClass(isDark) {
-  if (isDark) {
-    document.body.classList.add("dark-mode");
-  } else {
-    document.body.classList.remove("dark-mode");
-  }
-}
-
 /**
  * A React hook that provides a way to store and retrieve state in
  * `sessionStorage`, and synchronize it across tabs.
@@ -225,3 +217,13 @@ export const useSessionStorage = (key, initialValue) => {
 
   return [value, updateValue];
 };
+
+export function getFormattedDate(date) {
+  if (!date || date == "") {
+    return "Current";
+  }
+  const tokens = date.split("-");
+  const monthDate = new Date();
+  monthDate.setMonth(tokens[1] - 1);
+  return `${monthDate.toLocaleString("en-US", { month: "long" })} ${tokens[0]}`;
+}

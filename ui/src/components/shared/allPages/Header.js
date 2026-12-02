@@ -7,6 +7,7 @@ import "../../../css/utils/responsive.css";
 import { config } from "../../util/functions/constants";
 import { UserContext } from "../../util/functions/UserContext";
 import { SecureFetch } from "../../util/functions/secureFetch";
+import { resolveDarkMode } from "../../util/functions/darkMode";
 import ProfileModal from "./profileModal";
 import ProfileCircle from "../../util/components/ProfileCircle";
 import uiConfig from "../../../config/uiConfig";
@@ -17,16 +18,36 @@ function Header() {
   const history = useHistory();
   const [visible, setVisible] = useState(false);
   const { user } = useContext(UserContext);
-  const [darkMode, setDarkMode] = useState(false);
+  const darkModePreference = user?.profile_info?.dark_mode ?? "browser";
+
+  const [darkMode, setDarkMode] = useState(() =>
+    resolveDarkMode(darkModePreference),
+  );
+
   const [signedIn, setSignedIn] = useState(false);
+
   useEffect(() => {
-    // A user is considered signed in if the user object has a value
-    // This is set when the /whoami endpoint gets hit (currently happening in the Dashboard.js).
     setSignedIn(Object.keys(user).length !== 0);
-    setDarkMode(
-      ["true", "1"].includes(user?.profile_info?.dark_mode.toString().trim()),
-    );
   }, [user]);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const updateDarkMode = () => {
+      const isDark = resolveDarkMode(darkModePreference);
+
+      setDarkMode(isDark);
+      document.body.classList.toggle("dark-mode", isDark);
+    };
+
+    updateDarkMode();
+    mediaQuery.addEventListener("change", updateDarkMode);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateDarkMode);
+    };
+  }, [darkModePreference]);
+
   const [profileModalOpen, setProfileModalOpen] = useState(false);
 
   const signInOutBtnText = signedIn ? `Sign Out, ${user.fname}` : "RIT Login";
@@ -62,7 +83,7 @@ function Header() {
                   history.push("/");
                 }}
               >
-                Home
+                HOME
               </Button>
               <Button
                 className="ui button"
@@ -70,7 +91,7 @@ function Header() {
                   history.push("/projects");
                 }}
               >
-                Projects
+                ALL PROJECTS
               </Button>
               <Button
                 className="ui button"
@@ -78,12 +99,27 @@ function Header() {
                   history.push("/sponsor");
                 }}
               >
-                Sponsor a Project
+                SPONSOR A PROJECT
               </Button>
             </>
           )}
+        </div>
+      </>
+    );
+  };
+
+  const renderSignInButton = () => {
+    let buttonClassName;
+    if (signedIn) {
+      buttonClassName = "ui button";
+    } else {
+      buttonClassName = "ui button-secondary";
+    }
+    return (
+      <>
+        <div id="nav-buttons" className="ui right floated buttons">
           {process.env.REACT_APP_NODE_ENV === "production" ? (
-            <Button onClick={signInOut} className="ui button">
+            <Button onClick={signInOut} className={buttonClassName}>
               <Icon name="sign-in" />
               {signInOutBtnText}
             </Button>
@@ -92,7 +128,7 @@ function Header() {
               closeOnDimmerClick={false}
               className={"dev-sign-in-modal"}
               trigger={
-                <Button className="ui button">
+                <Button className={buttonClassName} style={{ height: "43px" }}>
                   <Icon name="sign-in" />
                   {devSignInBtnText}
                 </Button>
@@ -116,156 +152,183 @@ function Header() {
             </Button>
           )}
         </div>
-        <div id="hamburger-menu" className="ui right floated buttons">
-          <Button
-            className="header-button"
-            icon
-            onClick={() => setVisible(true)}
-          >
-            <Icon name="bars" />
-          </Button>
-        </div>
-        <Sidebar
-          as={Menu}
-          animation="overlay"
-          direction="right"
-          visible={visible}
-          onHide={() => setVisible(false)}
-          vertical
-          inverted
-        >
-          <Menu.Item>
-            <Button
-              fluid
-              onClick={() => {
-                setVisible(false);
-                history.push("/");
-              }}
-            >
-              Home
-            </Button>
-          </Menu.Item>
-          <Menu.Item>
-            <Button
-              fluid
-              onClick={() => {
-                setVisible(false);
-                history.push("/projects");
-              }}
-            >
-              Projects
-            </Button>
-          </Menu.Item>
-          {signedIn && (
-            <Menu.Item>
-              <Button
-                fluid
-                onClick={() => {
-                  setVisible(false);
-                  history.push("/dashboard");
-                }}
-              >
-                Dashboard
-              </Button>
-            </Menu.Item>
-          )}
-          <Menu.Item>
-            <Button
-              fluid
-              onClick={() => {
-                setVisible(false);
-                history.push("/sponsor");
-              }}
-            >
-              Sponsor a Project
-            </Button>
-          </Menu.Item>
-          <Menu.Item>
-            <Button
-              fluid
-              onClick={() => {
-                setVisible(false);
-                setProfileModalOpen(true);
-              }}
-            >
-              Profile
-            </Button>
-          </Menu.Item>
-          {process.env.REACT_APP_NODE_ENV === "production" ? (
-            <Menu.Item>
-              <Button
-                fluid
-                onClick={() => {
-                  setVisible(false);
-                  signInOut();
-                }}
-              >
-                {signInOutBtnText}
-              </Button>
-            </Menu.Item>
-          ) : (
-            <Menu.Item>
-              <Modal
-                closeOnDimmerClick={false}
-                className={"dev-sign-in-modal"}
-                trigger={<Button fluid>Dev Sign in/out</Button>}
-                header="Sign in/Sign Out"
-                content={{
-                  content: <DevSignInModalContent />,
-                }}
-                actions={["Cancel"]}
-              />
-            </Menu.Item>
-          )}
-        </Sidebar>
       </>
     );
   };
 
   return (
-    <div id="header">
-      <div id="navbar">
-        <span>{uiConfig.app.name}</span>
-        {renderNavButtons()}
-        <ProfileModal
-          open={profileModalOpen}
-          darkModeCallback={setDarkMode}
-          onClose={() => setProfileModalOpen(false)}
-          user={user}
-        />
+    <>
+      <div id="header">
+        <div id="navbar">
+          {signedIn && (
+            <span style={{ paddingLeft: "1em" }}>{uiConfig.app.name}</span>
+          )}
+          {renderNavButtons()}
+          <ProfileModal
+            open={profileModalOpen}
+            onClose={() => setProfileModalOpen(false)}
+            user={user}
+          />
+          {renderSignInButton()}
+        </div>
+        <div className="header-nav">
+          <img
+            src={darkMode ? SELogoDarkMode : SELogoLightMode}
+            alt="Department of Software Engineering"
+            className="header-dark"
+            href={"/"}
+            onClick={() => {
+              history.push("/");
+              // Delete all cookies
+              let cookies = document.cookie.split(";");
+              cookies.forEach(
+                (cookie) => (document.cookie = cookie + ";max-age=0"),
+              );
+              window.location.reload();
+            }}
+          />
+          <span
+            className="header-cookies"
+            href={"/"}
+            onClick={() => {
+              history.push("/");
+              // Delete all cookies
+              let cookies = document.cookie.split(";");
+              cookies.forEach(
+                (cookie) => (document.cookie = cookie + ";max-age=0"),
+              );
+              window.location.reload();
+            }}
+          ></span>
+
+          <div id="hamburger-menu" className="ui right floated buttons">
+            <Button
+              basic
+              className="header-button"
+              icon
+              onClick={() => setVisible(true)}
+            >
+              <Icon
+                name="bars"
+                style={{
+                  fontSize: "20px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              />
+            </Button>
+          </div>
+        </div>
+        <div className="header-divider" />
       </div>
-      <div className="header-nav">
-        <img
-          src={darkMode ? SELogoDarkMode : SELogoLightMode}
-          alt="Department of Software Engineering"
-          className="header-dark"
-          href={"/"}
-          onClick={() => {
-            history.push("/");
-            // Delete all cookies
-            let cookies = document.cookie.split(";");
-            cookies.forEach(
-              (cookie) => (document.cookie = cookie + ";max-age=0"),
-            );
-            window.location.reload();
-          }}
-        />
-        <span
-          className="header-cookies"
-          href={"/"}
-          onClick={() => {
-            history.push("/");
-            // Delete all cookies
-            let cookies = document.cookie.split(";");
-            cookies.forEach(
-              (cookie) => (document.cookie = cookie + ";max-age=0"),
-            );
-            window.location.reload();
-          }}
-        ></span>
-      </div>
-      <div className="header-divider" />
-    </div>
+
+      <Sidebar
+        id="sidebar"
+        as={Menu}
+        animation="overlay"
+        direction="right"
+        visible={visible}
+        onHide={() => setVisible(false)}
+        vertical
+        inverted
+      >
+        <Menu.Item>
+          <Button
+            fluid
+            style={{ color: "white", backgroundColor: "#1B1C1D" }}
+            onClick={() => {
+              setVisible(false);
+              history.push("/");
+            }}
+          >
+            Home
+          </Button>
+        </Menu.Item>
+        <Menu.Item>
+          <Button
+            fluid
+            style={{ color: "white", backgroundColor: "#1B1C1D" }}
+            onClick={() => {
+              setVisible(false);
+              history.push("/projects");
+            }}
+          >
+            Projects
+          </Button>
+        </Menu.Item>
+        {signedIn && (
+          <Menu.Item>
+            <Button
+              fluid
+              onClick={() => {
+                setVisible(false);
+                history.push("/dashboard");
+              }}
+            >
+              Dashboard
+            </Button>
+          </Menu.Item>
+        )}
+        <Menu.Item>
+          <Button
+            fluid
+            style={{ color: "white", backgroundColor: "#1B1C1D" }}
+            onClick={() => {
+              setVisible(false);
+              history.push("/sponsor");
+            }}
+          >
+            Sponsor a Project
+          </Button>
+        </Menu.Item>
+        <Menu.Item>
+          <Button
+            fluid
+            style={{ color: "white", backgroundColor: "#1B1C1D" }}
+            onClick={() => {
+              setVisible(false);
+              setProfileModalOpen(true);
+            }}
+          >
+            Profile
+          </Button>
+        </Menu.Item>
+        {process.env.REACT_APP_NODE_ENV === "production" ? (
+          <Menu.Item>
+            <Button
+              fluid
+              onClick={() => {
+                setVisible(false);
+                signInOut();
+              }}
+            >
+              {signInOutBtnText}
+            </Button>
+          </Menu.Item>
+        ) : (
+          <Menu.Item>
+            <Modal
+              closeOnDimmerClick={false}
+              className={"sticky"}
+              trigger={
+                <Button
+                  fluid
+                  style={{ color: "white", backgroundColor: "#1B1C1D" }}
+                >
+                  Dev Sign in/out
+                </Button>
+              }
+              header="Sign in/Sign Out"
+              content={{
+                content: <DevSignInModalContent />,
+              }}
+              actions={["Cancel"]}
+            />
+          </Menu.Item>
+        )}
+      </Sidebar>
+    </>
   );
 }
 

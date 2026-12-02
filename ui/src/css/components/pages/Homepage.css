@@ -9,3 +9,263 @@
 .homepage-view-more-btn {
   float: right;
 }
+
+.page-title {
+  font-size: 50px;
+  font-weight: 550;
+  text-align: center;
+  padding-top: 20px;
+  margin-bottom: 10px;
+}
+
+.dark-mode .page-title {
+  color: white;
+}
+
+.orange {
+  color: #f76902;
+}
+
+.secondaryInfoRow {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: black;
+  color: white;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.secondaryInfoContainerLeft {
+  width: 45%;
+  text-align: center;
+  order: 1;
+}
+
+.secondaryInfoContainerRight {
+  width: 55%;
+  text-align: right;
+  outline: white;
+  border: white;
+  order: 2;
+}
+
+.description {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 15px;
+}
+
+.description .overviewText {
+  text-align: center;
+  width: 60%;
+}
+
+.dark-mode .description .overviewText {
+  color: #d9d9d9;
+}
+
+.secondaryInfoContainerRight .outline {
+  border: 1px solid white;
+  border-radius: 20px;
+  padding: 15px;
+  width: 90%;
+}
+
+.homepage-button {
+  background-color: #f76902;
+  border-radius: 0px;
+  color: white !important;
+  border: none;
+}
+
+.homepage-button:hover {
+  background-color: black;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+#proposalBtn:hover {
+  background-color: #d9d9d9;
+  color: black !important;
+}
+
+.exemplary-projects-carousel {
+  display: flex;
+  position: relative;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 20px;
+  perspective: 1200px;
+}
+
+.current-projects-carousel {
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 40px;
+}
+
+.projects-carousel-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.projects-carousel-wrapper {
+  display: flex;
+  flex-wrap: nowrap;
+  position: relative;
+  padding-bottom: 15px;
+  justify-content: center;
+  width: 100%;
+}
+
+.homepage-project-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  border: transparent !important;
+  box-shadow: none !important;
+}
+
+.homepage {
+  position: relative;
+  isolation: isolate;
+}
+
+.homepage::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  top: 300px;
+  height: 200px;
+  background: linear-gradient(to bottom, #fff, #d9d9d9);
+  z-index: -1;
+}
+
+.dark-mode .homepage::before {
+  background: linear-gradient(to bottom, #1a1a1a, black);
+}
+
+.pagination-arrow-right {
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  font-size: 40px;
+  right: 10px;
+  bottom: 50%;
+  position: absolute;
+  z-index: 11;
+}
+
+.pagination-arrow-left {
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  font-size: 40px;
+  left: 10px;
+  bottom: 50%;
+  position: absolute;
+  z-index: 4;
+}
+
+.pagination-arrow-right-secondary {
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  font-size: 40px;
+  right: -80px;
+  bottom: 50%;
+  position: absolute;
+  z-index: 4;
+}
+
+.pagination-arrow-left-secondary {
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  font-size: 40px;
+  left: -80px;
+  bottom: 50%;
+  position: absolute;
+  z-index: 4;
+}
+
+.pagination-arrow-right:hover,
+.pagination-arrow-left:hover,
+.pagination-arrow-right-secondary:hover,
+.pagination-arrow-left-secondary:hover {
+  cursor: pointer;
+  color: #f76902;
+  transition: all 0.25s ease;
+}
+
+.gradient-overlay-right,
+.gradient-overlay-left {
+  position: absolute;
+  top: -30px;
+  bottom: -30px;
+  width: 35%;
+  pointer-events: none;
+}
+
+.gradient-overlay-left {
+  left: 0;
+  background: linear-gradient(to left, transparent 10%, white 100%);
+}
+
+.gradient-overlay-right {
+  right: 0;
+  background: linear-gradient(to right, transparent 10%, white 100%);
+}
+
+.carousel-track {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+}
+
+.carousel-slide {
+  display: flex;
+  gap: 20px;
+}
+
+.dark-mode .gradient-overlay-right {
+  right: 0;
+  background: linear-gradient(to right, transparent 10%, #1a1a1a 100%);
+}
+
+.dark-mode .gradient-overlay-left {
+  left: 0;
+  background: linear-gradient(to left, transparent 10%, #1a1a1a 100%);
+}
+
+.dark-mode .homepage-button:hover {
+  background-color: #404040;
+}
+
+.dark-mode .pagination-arrow-left,
+.dark-mode .pagination-arrow-right,
+.dark-mode .pagination-arrow-left-secondary,
+.dark-mode .pagination-arrow-right-secondary {
+  color: white;
+}
+
+.dark-mode .pagination-arrow-left:hover,
+.dark-mode .pagination-arrow-right:hover,
+.dark-mode .pagination-arrow-left-secondary:hover,
+.dark-mode .pagination-arrow-right-secondary:hover {
+  color: #f76902;
+}

@@ -6,6 +6,7 @@ import { config, USERTYPES } from "../../../../util/functions/constants";
 import { UserContext } from "../../../../util/functions/UserContext";
 import TimelineCheckboxes from "./TimelineCheckboxes";
 import { Calendar } from "../../../../util/components/Calendar";
+import { Checkbox } from "semantic-ui-react";
 import "../../../../../css/components/tabs/timeline.css";
 
 const GanttChart = React.lazy(() => import("./GanttChart"));
@@ -13,6 +14,14 @@ const GanttChart = React.lazy(() => import("./GanttChart"));
 export default function Timeline(props) {
   const [actions, setActions] = useState([]);
   const userContext = useContext(UserContext);
+
+  const defaultRelevantActionsView =
+    userContext.user?.profile_info?.relevant_actions_view !== false;
+
+  const [relevantActionsVisible, setRelevantActionsVisible] = useState(
+    defaultRelevantActionsView,
+  );
+
   const storedMilestoneView = sessionStorage.getItem(
     props.elementData?.project_id + " milestone",
   );
@@ -127,14 +136,35 @@ export default function Timeline(props) {
     loadTimelineActions(props.elementData?.project_id);
   }, [props.elementData?.project_id]);
 
+  useEffect(() => {
+    setRelevantActionsVisible(defaultRelevantActionsView);
+  }, [
+    defaultRelevantActionsView,
+    userContext.user?.user,
+    props.elementData?.project_id,
+  ]);
+
   return (
     <div>
       <div className="project-header">
         <h2>{props.elementData?.display_name || props.elementData?.title}</h2>
       </div>
-      {userContext.user?.role !== USERTYPES.ADMIN && (
+      {userContext.user?.role !== USERTYPES.ADMIN && relevantActionsVisible && (
         <>
-          <h3>Relevant Actions</h3>
+          <div className="checkbox-container">
+            <h3>Relevant Actions</h3>
+            <div className="timeline-box">
+              <Checkbox
+                toggle
+                className="timeline-checkbox"
+                label="Relevant Actions"
+                checked={relevantActionsVisible}
+                onChange={(_, { checked }) =>
+                  setRelevantActionsVisible(checked)
+                }
+              />
+            </div>
+          </div>
           <UpcomingActions
             projectName={
               props.elementData.display_name || props.elementData.title
@@ -161,6 +191,8 @@ export default function Timeline(props) {
           milestoneVisible={milestoneVisible}
           ganttVisible={ganttVisible}
           calendarVisible={calendarVisible}
+          relevantActionsVisible={relevantActionsVisible}
+          setRelevantActionsVisible={setRelevantActionsVisible}
         />
       </div>
       <div

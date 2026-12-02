@@ -25,6 +25,7 @@ const uiConfig = {
       allowDismiss: true,
       showOverdueActions: true,
       showActionSubmissions: true,
+      includeCurrentUser: false,
     },
   },
   logoPath:
@@ -43,6 +44,34 @@ const uiConfig = {
         "https://github.com/RIT-Software-Engineering/RIT-SE-Senior-Project",
     },
   },
+  awards: {
+    Excellence: {
+      name: "Excellence",
+      sqlName: "outstanding",
+      color: "#009CBD",
+      textColor: "#000"
+    },
+    Creativity: {
+      name: "Creativity",
+      sqlName: "creative",
+      color: "#F6BE00",
+      textColor: "#000"
+    }
+  },
+  terms: { //based on zero-indexing
+    spring: {
+      start: 0,
+      end: 4
+    },
+    summer: {
+      start: 4,
+      end: 7
+    },
+    fall: {
+      start: 7,
+      end: 11
+    }
+  }
 };
 
 export default uiConfig;

@@ -57,17 +57,19 @@ export default function DashboardPage() {
             ? JSON.parse(responseUser.profile_info.toString())
             : {
                 additional_info: "",
-                dark_mode: false,
+                dark_mode: "browser",
                 gantt_view: true,
                 recent_activity_view: true,
+                relevant_actions_view: true,
               };
         } catch (error) {
           console.error("Error parsing profile_info:", error);
           parsedProfileInfo = {
             additional_info: "",
-            dark_mode: false,
+            dark_mode: "browser",
             gantt_view: true,
             recent_activity_view: true,
+            relevant_actions_view: true,
           };
         }
         setUser({
@@ -84,12 +86,6 @@ export default function DashboardPage() {
           view_only: responseUser.view_only === "TRUE" ? true : false,
           profile_info: parsedProfileInfo,
         });
-        if (responseUser.system_id) {
-          const darkPref = ["1", "true"].includes(
-            parsedProfileInfo.dark_mode.toString().trim().toLowerCase(),
-          );
-          document.body.classList.toggle("dark-mode", darkPref);
-        }
       })
       .catch((error) => {
         console.error("Authentication error:", error);
@@ -286,7 +282,10 @@ export default function DashboardPage() {
                     );
                   })
                   .map((project) => (
-                    <div key={project.project_id}>
+                    <div
+                      key={project.project_id}
+                      className="recent-activity-coach-project"
+                    >
                       <h2>{project.display_name || project.title}</h2>
                       <RecentActivity
                         projectId={project.project_id}

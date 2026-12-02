@@ -1,7 +1,6 @@
 @import "./../base/variables.css";
 
 #header {
-  height: var(--header-footer-height);
   background-color: white;
   transition: background-color 0.3s ease;
   box-shadow: 0 2px 10px black;
@@ -30,6 +29,20 @@
   color: var(--bg-primary);
 }
 
+.dark-mode #hamburger-menu .header-button {
+  background-color: #d9d9d9 !important;
+}
+
+.dark-mode #sidebar {
+  background-color: var(--bg-primary);
+}
+
+.dark-mode #sidebar .ui.button {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--bg-primary);
+}
+
 .header-divider {
   width: 100vw;
   height: 0.5em;
@@ -44,7 +57,6 @@
   align-items: center;
   justify-content: space-between;
   display: flex;
-  padding-left: 1em;
   font-size: 1.2em;
 }
 
@@ -52,6 +64,29 @@
   color: white;
   background-color: transparent;
   border: none;
+}
+
+#navbar .ui.button:hover {
+  color: #f76902;
+  transition: all 0.25s ease;
+}
+
+#navbar .ui.button:focus {
+  outline: none;
+  text-decoration: underline 3px;
+  text-underline-offset: 5px;
+}
+
+#navbar .ui.button-secondary {
+  color: white;
+  background-color: #f76902;
+  border: none;
+  border-radius: 0%;
+}
+
+#navbar .ui.button-secondary:hover {
+  color: #000;
+  transition: all 0.25s ease;
 }
 
 .header-span {

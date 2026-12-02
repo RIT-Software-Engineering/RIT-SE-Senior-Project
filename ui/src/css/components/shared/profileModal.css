@@ -125,3 +125,30 @@
 .dropdown {
   color: var(--text-primary);
 }
+
+.ui.selection.dropdown.profile-theme-dropdown {
+  width: 175px;
+  min-width: 175px;
+  padding-right: 40px !important;
+  box-sizing: border-box;
+}
+
+.profile-theme-dropdown > .text {
+  white-space: nowrap;
+}
+
+.ui.selection.dropdown.profile-theme-dropdown > .dropdown.icon {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
