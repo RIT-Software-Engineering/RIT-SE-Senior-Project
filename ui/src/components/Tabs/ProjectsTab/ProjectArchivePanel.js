@@ -128,6 +128,17 @@ export default function ProjectArchivePanel(props) {
     }
   };
 
+  const getArchivePreviewUrl = (endpoint, filename) => {
+    if (typeof filename !== "string") return null;
+
+    const name = filename.trim();
+    if (!name || ["null", "undefined"].includes(name.toLowerCase())) {
+      return null;
+    }
+
+    return `${endpoint}?fileName=${encodeURIComponent(name)}`;
+  };
+
   const loadArchiveData = () => {
     SecureFetch(
       `${config.url.API_GET_ARCHIVE_FROM_PROJECT}?project_id=${props.project?.project_id}`,
@@ -136,6 +147,7 @@ export default function ProjectArchivePanel(props) {
       .then((archives) => {
         if (archives.length > 0) {
           let archive = archives[0];
+
           setNewArchive(false);
           setInitialState((prevInitialState) => {
             return {
@@ -350,6 +362,14 @@ export default function ProjectArchivePanel(props) {
       accept: ".png",
       name: "poster_full",
       disabled: (initialState.locked || initialState.inactive) && isStudent,
+      previewLabel: initialState.poster_full
+        ? "Current Poster"
+        : "Current Poster Thumbnail",
+      previewType: "image",
+      previewUrl: getArchivePreviewUrl(
+        config.url.API_GET_ARCHIVE_POSTER,
+        initialState.poster_full || initialState.poster_thumb,
+      ),
     },
     {
       type: "upload",
@@ -357,6 +377,12 @@ export default function ProjectArchivePanel(props) {
       accept: ".png",
       name: "archive_image",
       disabled: (initialState.locked || initialState.inactive) && isStudent,
+      previewLabel: "Current Archive Image",
+      previewType: "image",
+      previewUrl: getArchivePreviewUrl(
+        config.url.API_GET_ARCHIVE_IMAGE,
+        initialState.archive_image,
+      ),
     },
     {
       type: "textArea",
@@ -372,6 +398,12 @@ export default function ProjectArchivePanel(props) {
       accept: ".mp4",
       name: "video",
       disabled: (initialState.locked || initialState.inactive) && isStudent,
+      previewLabel: "Current Video",
+      previewType: "video",
+      previewUrl: getArchivePreviewUrl(
+        config.url.API_GET_ARCHIVE_VIDEO,
+        initialState.video,
+      ),
     },
     {
       type: "input",
