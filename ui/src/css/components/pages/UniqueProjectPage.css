@@ -18,6 +18,13 @@
   white-space: pre-line;
 }
 
-.unique-project-media {
-  height: 250px;
+.unique-project-img{
+    object-fit: cover;
+    height: auto;
+    width: auto;
+    max-height: 300px;
+    max-width: 500px;
+    min-height: 0;
+    min-width: 0;
+    border: 1px solid rgb(0, 0, 0) !important;
 }

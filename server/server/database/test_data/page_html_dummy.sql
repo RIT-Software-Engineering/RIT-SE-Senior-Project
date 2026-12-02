@@ -3,28 +3,54 @@ INSERT INTO
 VALUES
     (
         'homePagePanel',
-        '<div class="row">
-                                   <h2>Overview</h2>
-                               </div>
-                               <div class="row">
-                                   <p class="overviewText">
-                                       Senior Project is a capstone course completed by every Software Engineering senior. Small teams of
-                                       students are assigned to solve challenging, real-world software issues for companies and
-                                       organizations. External corporate and non-profit sponsors submit proposals for projects that teams
-                                       of 4 or 5 students will work on.
-                                   </p>
-                                   <p class="overviewText">
-                                       Over the course of two terms, each team works with a project sponsor, applying the software
-                                       engineering skills that the students learned in class and on co-op. They carry the project from
-                                       inception through an entire software development lifecycle. The end result is a functional software
-                                       tool ready for use by the sponsor''s organization.
-                                   </p>
-                               </div>'
+        '
+            <p>
+                A capstone course where small teams of students solve challenging, real-world software issues for companies and organizations.
+            </p>
+        '
+    ),
+    (
+        'secondaryInfoLeftPanel',
+        '<div>
+                <p>
+                    Want to sponsor a project?<br/> Submit our proposal form here.
+                </p>
+                <div class="row">
+                    <button id="proposalBtn" class="button homepage-button" onClick="clickHandler()">
+                        Sponsor a Project
+                    </button>
+                    <script>
+                        function clickHandler() {
+                            window.location.href = window.location.origin + "/proposal-form";
+                        }
+                    </script>
+                </div>
+        </div>
+        '
+    ),
+    (
+        'secondaryInfoRightPanel',
+        '<div>
+            <p>
+                External sponsors, both corporate and non-profit, submit proposals that small teams of students will work on.
+                <br/><br/>
+                Over the course of two terms, each team works with a project sponsor, applying the software engineering skills that the students learned in the classroom and on co-op. They carry the project from inception through an entire software development lifecycle. The end result is a functional software tool ready for use by the sponsor&#39;s organization. 
+            </p>
+        </div>
+        '
+    ),
+    (
+        'currentProjectsPanel',
+        '<h2>What Our Students Are Working On</h2>'
+    ),
+    (
+        'additionalInfoPanel',
+        '<h1>Congratulations To Our Recent Graduates!</h1>'
     ),
     (
         'sponsor',
         '<div class="row">
-                             <h2 class="ui header">Become a Project Sponsor</h2>
+            <h2 class="ui header">Become a Project Sponsor</h2>
                          </div>
                          <div class="row">
                              <p>
@@ -119,16 +145,16 @@ VALUES
                </button>
                <div class="content">
                  <ul>
-                                     <li>The project sponsor works with a senior team and their faculty coach.</li>
-                                     <li>
-                                         The students are responsible for the completion of the project. The faculty coach acts
-                                         primarily as guide and mentor.
-                                     </li>
-                                     <li>
-                                         The faculty coach will not actively manage the project, nor will he or she assume any
-                                         technical role other than general consultant.
-                                     </li>
-                                 </ul>
+                    <li>The project sponsor works with a senior team and their faculty coach.</li>
+                    <li>
+                        The students are responsible for the completion of the project. The faculty coach acts
+                        primarily as guide and mentor.
+                    </li>
+                    <li>
+                        The faculty coach will not actively manage the project, nor will he or she assume any
+                        technical role other than general consultant.
+                    </li>
+                    </ul>
                </div>
              <button class="title fake-div">
                  <i class="dropdown icon"></i>
