@@ -94,7 +94,7 @@ function ProjectCard({ project, cardClass = "card", onClick }) {
           {awards.map((award) => (
             <div
               className="short-award-ribbon"
-              style={{ backgroundColor: award.color, color: award.textColor }}
+              style={{ backgroundColor: award.color }}
             >
               <div className="ui header" style={{ color: award.textColor }}>
                 {award.name}
