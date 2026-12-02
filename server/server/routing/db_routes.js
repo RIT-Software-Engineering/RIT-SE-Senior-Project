@@ -1411,6 +1411,55 @@ module.exports = (db) => {
       let body = req.body;
 
       let files = req.files;
+
+      let archive;
+
+      try {
+        const rows = await db.query(
+          `SELECT project_id, inactive, locked,
+                poster_full, poster_thumb, archive_image, video
+        FROM archive
+        WHERE archive_id = ?`,
+          [body.archive_id],
+        );
+
+        if (rows.length === 0) {
+          return res.status(404).send({ error: "Archive not found" });
+        }
+
+        archive = rows[0];
+      } catch (err) {
+        return next(err);
+      }
+
+      const projectId = archive.project_id;
+      let canEdit = false;
+
+      if (req.user.type === ROLES.ADMIN) {
+        canEdit = true;
+      } else if (req.user.type === ROLES.STUDENT) {
+        canEdit = String(req.user.project) === String(projectId);
+      } else if (req.user.type === ROLES.COACH) {
+        try {
+          const assignedProjects = await db.query(
+            `SELECT 1 FROM project_coaches
+            WHERE project_id = ? AND coach_id = ?
+            LIMIT 1`,
+            [projectId, req.user.system_id],
+          );
+
+          canEdit = assignedProjects.length > 0;
+        } catch (err) {
+          return next(err);
+        }
+      }
+
+      if (!canEdit) {
+        return res.status(403).send({
+          error: "You do not have permission to edit this archive",
+        });
+      }
+
       const updateArchiveQuery = `UPDATE ${DB_CONFIG.tableNames.archive}
                                     SET title=?, team_name=?,
                                         members=?, sponsor=?, coach=?,
@@ -1421,15 +1470,13 @@ module.exports = (db) => {
 
       let files_uploaded = [];
 
-      let poster_full = ``;
-      let poster_thumb = ``;
-      let archive_image = ``;
-      let video = ``;
+      let poster_full = archive.poster_full ?? "";
+      let poster_thumb = archive.poster_thumb ?? "";
+      let archive_image = archive.archive_image ?? "";
+      let video = archive.video ?? "";
+
       if (!(files === undefined || files === null)) {
-        if (files.poster_full === undefined) {
-          poster_full = body.poster_full;
-          poster_thumb = body.poster_thumb;
-        } else {
+        if (files.poster_full) {
           if (
             files.poster_full.mimetype == "image/png" &&
             files.poster_full.size <= 30000000
@@ -1449,14 +1496,12 @@ module.exports = (db) => {
           }
         }
 
-        if (files.archive_image === undefined) {
-          archive_image = body.archive_image;
-        } else {
+        if (files.archive_image) {
           if (
             files.archive_image.mimetype == "image/png" &&
             files.archive_image.size <= 30000000
           ) {
-            files.archive_image.name = body.url_slug + "-image";
+            files.archive_image.name = body.url_slug + "-image.png";
             archive_image = `${files.archive_image.name}`;
             let image_URL = path.join(
               __dirname,
@@ -1470,14 +1515,12 @@ module.exports = (db) => {
           }
         }
 
-        if (files.video === undefined) {
-          video = body.video;
-        } else {
+        if (files.video) {
           if (
             files.video.mimetype == "video/mp4" &&
             files.video.size <= 300000000
           ) {
-            files.video.name = body.url_slug + "-video";
+            files.video.name = body.url_slug + "-video.mp4";
             video = `${files.video.name}`;
             let video_URL = path.join(
               __dirname,
@@ -1504,12 +1547,22 @@ module.exports = (db) => {
             },
           );
         }
-      } else {
-        poster_full = body.poster_full;
-        poster_thumb = body.poster_thumb;
-        archive_image = body.archive_image;
-        video = body.video;
       }
+
+      const isAdmin = req.user.type === ROLES.ADMIN;
+
+      const inactive = isAdmin
+        ? body.inactive === "true"
+          ? archive.inactive || dayjs().format(CONSTANTS.datetime_format)
+          : ""
+        : archive.inactive;
+
+      const locked = isAdmin
+        ? body.locked === "true"
+          ? archive.locked ||
+            `${req.user.fname} ${req.user.lname} locked at ${dayjs().format(CONSTANTS.datetime_format)}`
+          : ""
+        : archive.locked;
 
       let updateArchiveParams = [
         body.title,
@@ -1528,8 +1581,10 @@ module.exports = (db) => {
         body.end_date,
         body.keywords,
         body.url_slug,
+        inactive,
+        locked,
         body.archive_id,
-        req.user.project,
+        projectId,
       ];
 
       db.query(updateArchiveQuery, updateArchiveParams)
@@ -1561,15 +1616,13 @@ module.exports = (db) => {
       let files = req.files;
       let files_uploaded = [];
 
-      let poster_full = ``;
-      let poster_thumb = ``;
-      let archive_image = ``;
-      let video = ``;
+      let poster_full = archive.poster_full ?? "";
+      let poster_thumb = archive.poster_thumb ?? "";
+      let archive_image = archive.archive_image ?? "";
+      let video = archive.video ?? "";
+
       if (!(files === undefined || files === null)) {
-        if (files.poster_full === undefined) {
-          poster_full = body.poster_full;
-          poster_thumb = body.poster_thumb;
-        } else {
+        if (files.poster_full) {
           if (
             files.poster_full.mimetype == "image/png" &&
             files.poster_full.size <= 30000000
@@ -1589,14 +1642,12 @@ module.exports = (db) => {
           }
         }
 
-        if (files.archive_image === undefined) {
-          archive_image = body.archive_image;
-        } else {
+        if (files.archive_image) {
           if (
             files.archive_image.mimetype == "image/png" &&
             files.archive_image.size <= 30000000
           ) {
-            files.archive_image.name = body.url_slug + "-image";
+            files.archive_image.name = body.url_slug + "-image.png";
             archive_image = `${files.archive_image.name}`;
             let image_URL = path.join(
               __dirname,
@@ -1610,9 +1661,7 @@ module.exports = (db) => {
           }
         }
 
-        if (files.video === undefined) {
-          video = body.video;
-        } else {
+        if (files.video) {
           if (
             files.video.mimetype == "video/mp4" &&
             files.video.size <= 300000000
@@ -1651,11 +1700,6 @@ module.exports = (db) => {
             },
           );
         }
-      } else {
-        poster_full = body.poster_full;
-        poster_thumb = body.poster_thumb;
-        archive_image = body.archive_image;
-        video = body.video;
       }
 
       const updateArchiveQuery = `INSERT INTO ${DB_CONFIG.tableNames.archive}(featured, outstanding, creative,
