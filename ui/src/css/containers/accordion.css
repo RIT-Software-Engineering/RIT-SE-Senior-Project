@@ -65,11 +65,38 @@
   margin-left: -1px !important;
 }
 
+.project-buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.project-buttons > span,
+.project-buttons > a.ui.button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.project-buttons .ui.button {
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+  padding-left: clamp(4px, 1.5vw, 18px);
+  padding-right: clamp(4px, 1.5vw, 18px);
+  font-size: 0.9rem;
+}
+
+@media only screen and (max-width: 767px) {
+  .project-buttons .ui.button {
+    font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+    border: 1px solid var(--bg-primary);
+  }
+}
+
 /* Dark mode styles for accordion */
 body.dark-mode .ui.accordion {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  border: 1px solid var(--border-light);
 }
 
 body.dark-mode .ui.accordion .title {
@@ -100,7 +127,6 @@ body.dark-mode .accordion-button-group .title:hover {
 body.dark-mode .ui.ui.styled.accordion {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  border: 1px solid var(--border-light);
 }
 
 body.dark-mode .ui.styled.accordion .accordion .title {
@@ -121,4 +147,8 @@ body.dark-mode .ui.styled.accordion .accordion .content {
 body.dark-mode .ui.styled.accordion .accordion .active.title {
   background-color: var(--menu-item-active);
   color: var(--text-primary);
+}
+
+body.dark-mode .accordion-buttons-container.project-buttons > * + * {
+  margin-left: -2px !important;
 }

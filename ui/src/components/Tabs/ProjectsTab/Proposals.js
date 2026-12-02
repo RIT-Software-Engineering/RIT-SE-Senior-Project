@@ -225,14 +225,16 @@ export default function Proposals(props) {
                     className="universal-tooltip"
                     position="top center"
                     trigger={
-                      <a
-                        href={`${config.url.API_GET_PROPOSAL_PDF}?project_id=${proposal.project_id}`}
-                        className="ui icon button"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <Icon name="download" />
-                      </a>
+                      <span>
+                        <a
+                          href={`${config.url.API_GET_PROPOSAL_PDF}?project_id=${proposal.project_id}`}
+                          className="ui icon button"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <Icon name="download" />
+                        </a>
+                      </span>
                     }
                   />
                   {(!props.requireMembershipCheck ||
