@@ -1,4 +1,5 @@
 import { Checkbox, Divider } from "semantic-ui-react";
+import { USERTYPES } from "../../../../util/functions/constants";
 import "../../../../../css/components/tabs/timeline.css";
 
 export default function TimelineCheckboxes(props) {
@@ -19,6 +20,21 @@ export default function TimelineCheckboxes(props) {
 
   return (
     <div className="timeline-box">
+      {props.role !== USERTYPES.ADMIN && !props.relevantActionsVisible && (
+        <>
+          <Checkbox
+            toggle
+            className="timeline-checkbox"
+            label="Relevant Actions"
+            checked={props.relevantActionsVisible}
+            onChange={(_, { checked }) =>
+              props.setRelevantActionsVisible(checked)
+            }
+          />
+          <Divider orientation="vertical" />
+        </>
+      )}
+
       <Checkbox
         toggle
         className="timeline-checkbox"

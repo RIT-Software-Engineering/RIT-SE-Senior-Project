@@ -128,6 +128,7 @@ const DEFAULT_PROFILE_INFO = {
   dark_mode: "browser",
   gantt_view: true,
   calendar_view: false,
+  relevant_actions_view: true,
   milestone_view: true,
   recent_activity_view: true,
 };
@@ -5152,6 +5153,48 @@ module.exports = (db) => {
       } catch (err) {
         console.error("Original database error:", err);
         const error = new Error("Database query failed");
+        error.statusCode = 500;
+        error.details = err.message;
+        next(error);
+      }
+    },
+  );
+
+  // Relevant Actions View preference
+  db_router.post(
+    "/setRelevantActionsView",
+    [UserAuth.isSignedIn],
+    async (req, res, next) => {
+      const { relevant_actions_view } = req.body;
+      const system_id = req.user.system_id;
+
+      if (typeof relevant_actions_view !== "boolean") {
+        return res.status(400).send({
+          message: "Invalid relevant actions preference",
+        });
+      }
+
+      const updateQuery = `
+        UPDATE users
+        SET profile_info = json_set(
+          COALESCE(NULLIF(TRIM(profile_info), ''), '{}'),
+          '$.relevant_actions_view',
+          json(?)
+        )
+        WHERE system_id = ?
+      `;
+
+      try {
+        await db.query(updateQuery, [
+          JSON.stringify(relevant_actions_view),
+          system_id,
+        ]);
+
+        res.status(200).send({
+          message: "Relevant actions preference updated successfully",
+        });
+      } catch (err) {
+        const error = new Error("Database update failed");
         error.statusCode = 500;
         error.details = err.message;
         next(error);

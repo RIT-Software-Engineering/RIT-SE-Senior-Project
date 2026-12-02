@@ -60,6 +60,7 @@ export default function DashboardPage() {
                 dark_mode: "browser",
                 gantt_view: true,
                 recent_activity_view: true,
+                relevant_actions_view: true,
               };
         } catch (error) {
           console.error("Error parsing profile_info:", error);
@@ -68,6 +69,7 @@ export default function DashboardPage() {
             dark_mode: "browser",
             gantt_view: true,
             recent_activity_view: true,
+            relevant_actions_view: true,
           };
         }
         setUser({

@@ -166,6 +166,48 @@ const ProfileModal = ({ open, onClose, user }) => {
     }
   };
 
+  const relevantActionsPreference =
+    user?.profile_info?.relevant_actions_view !== false;
+
+  const [savingRelevantActions, setSavingRelevantActions] = useState(false);
+
+  const toggleRelevantActionsPreference = async () => {
+    const newPreference = !relevantActionsPreference;
+
+    setSavingRelevantActions(true);
+
+    try {
+      const res = await SecureFetch(
+        config.url.API_POST_SET_RELEVANT_ACTIONS_VIEW,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            relevant_actions_view: newPreference,
+          }),
+        },
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to update relevant actions preference");
+      }
+
+      setUser((currentUser) => ({
+        ...currentUser,
+        profile_info: {
+          ...currentUser.profile_info,
+          relevant_actions_view: newPreference,
+        },
+      }));
+    } catch (err) {
+      console.error("Error updating relevant actions preference:", err);
+    } finally {
+      setSavingRelevantActions(false);
+    }
+  };
+
   const toggleMilestonePreference = async () => {
     const newPreference = !milestonePreference;
 
@@ -532,6 +574,20 @@ const ProfileModal = ({ open, onClose, user }) => {
               {/* Dashboard Defaults Section */}
               <div className="profile-dash">
                 <h3 className="profile-marginbottom1">Dashboard Defaults</h3>
+
+                {user.role !== USERTYPES.ADMIN && (
+                  <div className="profile-preference">
+                    <strong className="profile-dark">
+                      Relevant Actions View
+                    </strong>
+                    <Checkbox
+                      toggle
+                      checked={relevantActionsPreference}
+                      onChange={toggleRelevantActionsPreference}
+                      disabled={savingRelevantActions}
+                    />
+                  </div>
+                )}
 
                 <div className="profile-preference">
                   <strong className="profile-dark">Milestones View</strong>
