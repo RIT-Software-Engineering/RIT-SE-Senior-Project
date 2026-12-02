@@ -11,6 +11,7 @@ export default function SubmissionViewerModal(props) {
   return (
     <ModalWrapper
       className="exemplary-modal"
+      mountNode={document.body}
       open={open}
       onOpen={() => setOpen(true)}
       onClose={() => setOpen(false)}

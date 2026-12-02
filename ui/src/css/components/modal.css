@@ -28,6 +28,20 @@ a.ui.button {
   border-color: #767676 transparent transparent;
 }
 
+.ui.modal.exemplary-modal {
+  z-index: 1101 !important;
+}
+
+.ui.dimmer:has(> .ui.modal.exemplary-modal) {
+  z-index: 1100 !important;
+}
+
+.ui.dimmer:has(> .ui.modal.exemplary-modal),
+.ui.dimmer:has(> .ui.modal.unsaved-modal),
+.ui.dimmer:has(> .ui.modal.submission-status-modal) {
+  z-index: 2000 !important;
+}
+
 /* Dark mode styles for pagination */
 .dark-mode .ui.sortable.table thead th:hover {
   color: var(--text-primary);

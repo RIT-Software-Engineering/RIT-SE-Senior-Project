@@ -21,6 +21,7 @@ import {
 } from "../../util/functions/constants";
 import ProjectViewerModal from "./ProjectViewerModal";
 import WebsiteViewerModal from "./WebsiteViewerModal";
+import HoverButton from "../../util/components/HoverButton";
 import { isSemesterActive } from "../../util/functions/utils";
 import { UserContext } from "../../util/functions/UserContext";
 import { canEditProject } from "../../util/functions/projectPermissions";
@@ -154,36 +155,24 @@ export default function Proposals(props) {
             <div className="accordion-buttons-container project-buttons">
               {props.viewOnly ? (
                 <>
-                  <Popup
-                    content="View"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <span>
-                        <ProjectViewerModal
-                          project={proposal}
-                          semesterMap={semesterMap}
-                        />
-                      </span>
-                    }
-                  />
-                  <Popup
-                    content="Download Original Project Submission PDF"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <span>
-                        <a
-                          href={`${config.url.API_GET_PROPOSAL_PDF}?project_id=${proposal.project_id}`}
-                          className="ui icon button"
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          <Icon name="download" />
-                        </a>
-                      </span>
-                    }
-                  />
+                  <HoverButton content="View">
+                    <ProjectViewerModal
+                      project={proposal}
+                      semesterMap={semesterMap}
+                    />
+                  </HoverButton>
+
+                  <HoverButton content="Download Original Project Submission PDF">
+                    <a
+                      href={`${config.url.API_GET_PROPOSAL_PDF}?project_id=${proposal.project_id}`}
+                      className="ui icon button"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <Icon name="download" />
+                    </a>
+                  </HoverButton>
+
                   <ProjectArchivePanel
                     viewOnly={props.viewOnlyArchive}
                     project={proposal}
@@ -194,69 +183,43 @@ export default function Proposals(props) {
                         : undefined
                     }
                   />
-                  <Popup
-                    content="View Public Project Profile"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <span>
-                        <WebsiteViewerModal project={proposal} />
-                      </span>
-                    }
-                  />
+
+                  <HoverButton content="View Public Project Profile">
+                    <WebsiteViewerModal project={proposal} />
+                  </HoverButton>
                 </>
               ) : (
                 <>
-                  <Popup
-                    content="View Public Project Profile"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <span>
-                        <ProjectViewerModal
-                          project={proposal}
-                          semesterMap={semesterMap}
-                        />
-                      </span>
-                    }
-                  />
-                  <Popup
-                    content="Download Original Project Submission PDF"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <span>
-                        <a
-                          href={`${config.url.API_GET_PROPOSAL_PDF}?project_id=${proposal.project_id}`}
-                          className="ui icon button"
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          <Icon name="download" />
-                        </a>
-                      </span>
-                    }
-                  />
-                  {(!props.requireMembershipCheck ||
-                    projectPermissions[proposal.project_id] ||
-                    userContext.user?.role === USERTYPES.ADMIN) && (
+                  <HoverButton content="View">
+                    <ProjectViewerModal
+                      project={proposal}
+                      semesterMap={semesterMap}
+                    />
+                  </HoverButton>
+
+                  <HoverButton content="Download Original Project Submission PDF">
+                    <a
+                      href={`${config.url.API_GET_PROPOSAL_PDF}?project_id=${proposal.project_id}`}
+                      className="ui icon button"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <Icon name="download" />
+                    </a>
+                  </HoverButton>
+
+                  {canEdit && (
                     <ProjectArchivePanel
                       viewOnly={props.viewOnlyArchive}
                       project={proposal}
                       isCandidateProject={props.isCandidateProject}
-                      canEditProject={canEdit}
+                      canEditProject={Boolean(canEdit)}
                     />
                   )}
-                  <Popup
-                    content="View Archive"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <span>
-                        <WebsiteViewerModal project={proposal} />
-                      </span>
-                    }
-                  />
+
+                  <HoverButton content="View Archive">
+                    <WebsiteViewerModal project={proposal} />
+                  </HoverButton>
                 </>
               )}
             </div>
@@ -265,23 +228,16 @@ export default function Proposals(props) {
             <TableCell>
               <div className="accordion-buttons-container project-buttons">
                 {canEdit && (
-                  <Popup
-                    content="Edit Project"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <span>
-                        <ProjectEditorModal
-                          viewOnly={props.viewOnly}
-                          project={proposal}
-                          semesterData={props.semesterData}
-                          activeCoaches={props.activeCoaches}
-                          activeSponsors={props.activeSponsors}
-                          callback={props.callback}
-                        />
-                      </span>
-                    }
-                  />
+                  <HoverButton content="Edit Project">
+                    <ProjectEditorModal
+                      viewOnly={props.viewOnly}
+                      project={proposal}
+                      semesterData={props.semesterData}
+                      activeCoaches={props.activeCoaches}
+                      activeSponsors={props.activeSponsors}
+                      callback={props.callback}
+                    />
+                  </HoverButton>
                 )}
               </div>
             </TableCell>
