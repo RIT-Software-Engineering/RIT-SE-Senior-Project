@@ -101,9 +101,13 @@ function ProjectModal({ project, open, onClose }) {
           {awards.map((award) => (
             <div
               className="short-award-ribbon"
-              style={{ backgroundColor: award.color }}
+              style={{
+                backgroundColor: award.color,
+              }}
             >
-              <div className="ui header">{award.name}</div>
+              <div className="ui header" style={{ color: award.textColor }}>
+                {award.name}
+              </div>
             </div>
           ))}
         </div>

@@ -125,7 +125,7 @@ function lookupNewlyInsertedId(db, table, idColumn, whereFields) {
 const DEFAULT_PROFILE_INFO = {
   additional_info: "",
   preferred_contact: { method: "email", label: "", value: "" },
-  dark_mode: false,
+  dark_mode: "browser",
   gantt_view: true,
   calendar_view: false,
   milestone_view: true,
@@ -4852,14 +4852,24 @@ module.exports = (db) => {
     async (req, res, next) => {
       const { system_id, dark_mode } = req.body;
 
+      if (![true, false, "browser"].includes(dark_mode)) {
+        return res.status(400).send({
+          message: "Invalid dark mode preference",
+        });
+      }
+
       const updateQuery = `
-        UPDATE users
-        SET profile_info = json_set(profile_info, '$.dark_mode', ?)
-        WHERE system_id = ?
+      UPDATE users
+      SET profile_info = json_set(
+        COALESCE(NULLIF(TRIM(profile_info), ''), '{}'),
+        '$.dark_mode',
+        json(?)
+      )
+      WHERE system_id = ?
     `;
 
       try {
-        await db.query(updateQuery, [dark_mode, system_id]);
+        await db.query(updateQuery, [JSON.stringify(dark_mode), system_id]);
         res
           .status(200)
           .send({ message: "Dark mode preference updated successfully" });
@@ -4894,8 +4904,12 @@ module.exports = (db) => {
           return next(error);
         }
 
-        const darkModeRaw = result[0].dark_mode;
-        const dark_mode = Boolean(darkModeRaw);
+        const darkModeRaw = String(result[0].dark_mode).trim();
+        const dark_mode = ["true", "1"].includes(darkModeRaw)
+          ? true
+          : ["false", "0"].includes(darkModeRaw)
+            ? false
+            : "browser";
 
         res.status(200).send({ dark_mode });
       } catch (err) {
