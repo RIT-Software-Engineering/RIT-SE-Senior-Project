@@ -369,7 +369,6 @@ export default function ProjectTime(props) {
                                 <span className="mobile-only-label">
                                   Average Hours:{" "}
                                 </span>
-                                {avgTime[idx]?.avgTime ?? 0}
                                 {avgTime.find(
                                   (time) =>
                                     time.system_id === timeStat.system_id,

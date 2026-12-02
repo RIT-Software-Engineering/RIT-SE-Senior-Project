@@ -36,12 +36,12 @@ function ErrorLogsPage() {
         try {
           parsedProfileInfo = responseUser.profile_info
             ? JSON.parse(responseUser.profile_info.toString())
-            : { additional_info: "", dark_mode: false, gantt_view: true };
+            : { additional_info: "", dark_mode: "browser", gantt_view: true };
         } catch (error) {
           console.error("Error parsing profile_info:", error);
           parsedProfileInfo = {
             additional_info: "",
-            dark_mode: false,
+            dark_mode: "browser",
             gantt_view: true,
           };
         }
@@ -59,12 +59,6 @@ function ErrorLogsPage() {
           view_only: responseUser.view_only === "TRUE" ? true : false,
           profile_info: parsedProfileInfo,
         });
-        if (responseUser.system_id) {
-          const darkPref = ["1", "true"].includes(
-            parsedProfileInfo.dark_mode.toString().trim().toLowerCase(),
-          );
-          document.body.classList.toggle("dark-mode", darkPref);
-        }
       })
       .catch((error) => {
         console.error("Authentication error:", error);

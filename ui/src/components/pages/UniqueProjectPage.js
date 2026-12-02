@@ -141,7 +141,9 @@ function UniqueProjectPage({ projectData }) {
                   className="short-award-ribbon"
                   style={{ backgroundColor: award.color, marginBottom: "10px" }}
                 >
-                  <div className="ui header">{award.name}</div>
+                  <div className="ui header" style={{ color: award.textColor }}>
+                    {award.name}
+                  </div>
                 </div>
               ))}
             </div>
