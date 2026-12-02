@@ -96,7 +96,14 @@ function UniqueProjectPage({ projectData }) {
 
   const mediaItems = [
     project?.poster_thumb
-      ? { type: "image", src: `${basePosterURL}${project.poster_thumb}` }
+      ? {
+          type: "image",
+          src: `${basePosterURL}${project.poster_thumb}`,
+          onError: (e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = uiConfig.logoPath;
+          },
+        }
       : { type: "image", src: uiConfig.logoPath },
     ...(project?.archive_image && project.archive_image !== "null"
       ? [{ type: "image", src: `${baseArchiveURL}${project.archive_image}` }]
@@ -159,6 +166,7 @@ function UniqueProjectPage({ projectData }) {
                 {mediaItems[carouselIndex]?.type === "image" ? (
                   <img
                     src={mediaItems[carouselIndex].src}
+                    onError={mediaItems[carouselIndex].onError}
                     className="unique-project-img"
                   />
                 ) : (

@@ -199,7 +199,7 @@ VALUES
     1
     ),
 
-    ('22_biobank', 'BioBank Cryo-Sample Inventory & Chain Tracker', 'BioBank LIMS', 'Team 22', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'HelixCore Diagnostics', 'John Doe', '', '',
+    ('22_biobank', 'BioBank Cryo-Sample Inventory & Chain Tracker', 'BioBank LIMS', 'Team 22', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'HelixCore Diagnostics', 'John Doe', 'dummy/biobank_thumb.png', '',
     'BioBank LIMS tracks clinical trial tissue samples across ultra-low-temperature freezers with barcode audit trails, consent expiration alerts, and automated regulatory compliance logs.',
     'biotech, healthcare, lab management, compliance', 'biobank-lims', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
@@ -244,7 +244,7 @@ VALUES
     0
     ),
 
-    ('27_pcbcheck', 'PCBCheck Automated Circuit Board Defect Vision', 'PCBCheck Vision', 'Team 27', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'SiliconForge Foundry', 'John Doe', '', '',
+    ('27_pcbcheck', 'PCBCheck Automated Circuit Board Defect Vision', 'PCBCheck Vision', 'Team 27', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'SiliconForge Foundry', 'John Doe', 'dummy/pcbcheck_thumb.png', '',
     'PCBCheck Vision inspects high-speed surface-mount assembly lines using optical cameras to flag solder bridges, tombstoning, and misaligned micro-components in real time.',
     'hardware, computer vision, electronics, quality assurance', 'pcbcheck-vision', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
@@ -253,7 +253,7 @@ VALUES
     0
     ),
 
-    ('28_shiftsync', 'ShiftSync Hospital Nurse Roster Optimizer', 'ShiftSync Health', 'Team 28', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'St. Jude Regional Medical', 'John Doe', '', '',
+    ('28_shiftsync', 'ShiftSync Hospital Nurse Roster Optimizer', 'ShiftSync Health', 'Team 28', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'St. Jude Regional Medical', 'John Doe', 'dummy/shiftsync_thumb.png', '',
     'ShiftSync Health generates fatigue-aware clinical shift schedules across hospital wards, balancing nurse-to-patient acuity ratios, specialty certifications, and time-off preferences.',
     'healthcare, workforce management, optimization, scheduling', 'shiftsync-health', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
@@ -280,7 +280,7 @@ VALUES
     1
     ),
 
-    ('31_trailmate', 'TrailMate Offline Wilderness Topo & SOS App', 'TrailMate Outdoor', 'Team 31', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Timberline Gear Co.', 'John Doe', '', '',
+    ('31_trailmate', 'TrailMate Offline Wilderness Topo & SOS App', 'TrailMate Outdoor', 'Team 31', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Timberline Gear Co.', 'John Doe', 'dummy/trailmate_thumb.png', '',
     'TrailMate Outdoor provides vector topographic maps, avalanche slope-angle shading, and satellite beacon check-ins for backcountry hikers operating without cellular coverage.',
     'outdoor recreation, navigation, mobile app, safety', 'trailmate-outdoor', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
@@ -333,7 +333,7 @@ VALUES
     1
     ),
 
-    ('37_docketbrief', 'DocketBrief Court Hearing Transcript Summarizer', 'DocketBrief Legal', 'Team 37', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Sterling & Vance LLP', 'John Doe', '', '',
+    ('37_docketbrief', 'DocketBrief Court Hearing Transcript Summarizer', 'DocketBrief Legal', 'Team 37', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Sterling & Vance LLP', 'John Doe', 'dummy/docketbrief_thumb.png', '',
     'DocketBrief Legal indexes multi-hour deposition recordings and court transcripts, linking key witness contradictions directly to exhibit citations for litigation teams.',
     'legaltech, transcription, litigation, NLP', 'docketbrief-legal', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
@@ -360,7 +360,7 @@ VALUES
     0
     ),
 
-    ('40_freightbid', 'FreightBid Spot-Market Trucking Rate Predictor', 'FreightBid Logistics', 'Team 40', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Overland Transcontinental', 'John Doe', '', '',
+    ('40_freightbid', 'FreightBid Spot-Market Trucking Rate Predictor', 'FreightBid Logistics', 'Team 40', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Overland Transcontinental', 'John Doe', 'dummy/freightbid_thumb.png', '',
     'FreightBid Logistics forecasts regional dry-van and flatbed spot rates using seasonal produce volumes, diesel indices, and lane capacity data to guide supply chain contract tenders.',
     'logistics, supply chain, forecasting, freight', 'freightbid-logistics', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
@@ -396,7 +396,7 @@ VALUES
     1
     ),
 
-    ('44_medsupply', 'MedSupply Cold-Chain Vaccine Distribution Hub', 'MedSupply Global', 'Team 44', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Apex Biologics Logistics', 'John Doe', '', '',
+    ('44_medsupply', 'MedSupply Cold-Chain Vaccine Distribution Hub', 'MedSupply Global', 'Team 44', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Apex Biologics Logistics', 'John Doe', 'dummy/medsupply_thumb.png', '',
     'MedSupply Global coordinates last-mile biologic and vaccine shipments to rural clinics, verifying customs clearance, dry-ice replenishment, and cold-box chain-of-custody logs.',
     'healthcare, supply chain, global health, logistics', 'medsupply-global', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
@@ -432,7 +432,7 @@ VALUES
     1
     ),
 
-    ('48_incidentops', 'IncidentOps Cloud Outage Runbook Coordinator', 'IncidentOps SRE', 'Team 48', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'StrataScale Cloud', 'John Doe', '', '',
+    ('48_incidentops', 'IncidentOps Cloud Outage Runbook Coordinator', 'IncidentOps SRE', 'Team 48', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'StrataScale Cloud', 'John Doe', 'dummy/incidentops_thumb.png', '',
     'IncidentOps SRE automates war-room Slack channels, service dependency lookups, and status-page updates during production outages, compiling blameless post-mortem timelines automatically.',
     'DevOps, site reliability, incident management, cloud', 'incidentops-sre', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
@@ -459,7 +459,7 @@ VALUES
     1
     ),
 
-    ('51_boardpulse', 'BoardPulse SaaS Metrics & Runway Dashboard', 'BoardPulse Finance', 'Team 51', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Redwood Ventures', 'John Doe', '', '',
+    ('51_boardpulse', 'BoardPulse SaaS Metrics & Runway Dashboard', 'BoardPulse Finance', 'Team 51', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Redwood Ventures', 'John Doe', 'dummy/boardpulse_thumb.png', '',
     'BoardPulse Finance consolidates subscription billing, payroll, and cloud spend into automated monthly investor updates tracking net dollar retention, burn multiple, and cash runway.',
     'fintech, SaaS metrics, financial planning, analytics', 'boardpulse-finance', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
@@ -486,7 +486,7 @@ VALUES
     1
     ),
 
-    ('54_medscript', 'MedScript Clinical Note & ICD-10 Coding Linter', 'MedScript Health', 'Team 54', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Mercy Care Network', 'John Doe', '', '',
+    ('54_medscript', 'MedScript Clinical Note & ICD-10 Coding Linter', 'MedScript Health', 'Team 54', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Mercy Care Network', 'John Doe', 'dummy/medscript_thumb.png', '',
     'MedScript Health reviews physician discharge summaries to flag missing clinical specificity and suggest accurate ICD-10 diagnostic codes, reducing insurance claim denials.',
     'healthtech, medical coding, healthcare operations, NLP', 'medscript-health', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
@@ -513,7 +513,7 @@ VALUES
     1
     ),
 
-    ('57_memodeck', 'MemoDeck Spaced-Repetition Medical Flashcards', 'MemoDeck Study', 'Team 57', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Caduceus Learning', 'John Doe', '', '',
+    ('57_memodeck', 'MemoDeck Spaced-Repetition Medical Flashcards', 'MemoDeck Study', 'Team 57', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Caduceus Learning', 'John Doe', 'dummy/memodeck_thumb.png', '',
     'MemoDeck Study schedules clinical pharmacology and anatomy review cards using cognitive forgetting curves, helping medical students retain high-yield board exam concepts.',
     'edtech, medical education, spaced repetition, mobile app', 'memodeck-study', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
