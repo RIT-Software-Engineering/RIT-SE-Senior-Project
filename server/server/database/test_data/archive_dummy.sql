@@ -37,7 +37,7 @@ VALUES
     0
     ),
 
-    ('4_pulseflow', 'PulseFlow Automated Campaign Analytics', 'PulseFlow Analytics', 'Team 4', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'SparkVibe Agency', 'John Doe', '', '',
+    ('4_pulseflow', 'PulseFlow Automated Campaign Analytics', 'PulseFlow Analytics', 'Team 4', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'SparkVibe Agency', 'John Doe', 'dummy/pulseflow_thumb.png', '',
     'PulseFlow Analytics builds an automated reporting dashboard to track multi-channel digital marketing campaigns in real time. The project streamlines KPI aggregation across paid search and display networks, helping marketing managers optimize ad spend without manual spreadsheet work.',
     'marketing, AI, automation, social media', 'pulseflow-analytics', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
@@ -46,7 +46,7 @@ VALUES
     0
     ),
 
-    ('5_echocraft', 'EchoCraft AI Copywriting Assistant', 'EchoCraft Studio', 'Team 5', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'SparkVibe Agency', 'John Doe', 'dummy/smartspark_thumb.png', '',
+    ('5_echocraft', 'EchoCraft AI Copywriting Assistant', 'EchoCraft Studio', 'Team 5', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'SparkVibe Agency', 'John Doe', 'dummy/echocraft_thumb.png', '',
     'EchoCraft Studio is an AI-driven copywriting tool tailored for agency content teams. It generates brand-consistent social posts, email subject lines, and ad variations while learning from historical engagement metrics to improve click-through performance.',
     'marketing, AI, automation, social media', 'echocraft-studio', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
@@ -82,7 +82,7 @@ VALUES
     0
     ),
 
-    ('9_medicare', 'MediCare Connect Patient Triage Portal', 'MediCare Connect', 'Team 9', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Aegis Health Systems', 'John Doe', '', '',
+    ('9_medicare', 'MediCare Connect Patient Triage Portal', 'MediCare Connect', 'Team 9', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Aegis Health Systems', 'John Doe', 'dummy/medicare_thumb.png', '',
     'MediCare Connect provides a unified telehealth portal for symptom intake, appointment scheduling, and electronic health record syncing. It features automated nurse routing and prioritizes urgent patient consultations based on clinical triage protocols.',
     'healthcare, telehealth, AI, patient care', 'medicare-connect', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
@@ -109,7 +109,7 @@ VALUES
     1
     ),
 
-    ('12_cargoroute', 'CargoRoute Fleet & Cold-Chain Tracker', 'CargoRoute Logistics', 'Team 12', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Boreal Freight Lines', 'John Doe', '', '',
+    ('12_cargoroute', 'CargoRoute Fleet & Cold-Chain Tracker', 'CargoRoute Logistics', 'Team 12', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Boreal Freight Lines', 'John Doe', 'dummy/cargoroute_thumb.png', '',
     'CargoRoute Logistics monitors refrigerated freight containers in real time to prevent pharmaceutical and perishable spoilage. It optimizes multi-stop delivery routes and alerts dispatchers to temperature excursions.',
     'logistics, supply chain, IoT, fleet management', 'cargoroute-logistics', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
@@ -154,7 +154,7 @@ VALUES
     0
     ),
 
-    ('17_proptwin', 'PropTwin 3D Commercial Real Estate Planner', 'PropTwin Space', 'Team 17', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Keystone Urban Realty', 'John Doe', '', '',
+    ('17_proptwin', 'PropTwin 3D Commercial Real Estate Planner', 'PropTwin Space', 'Team 17', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Keystone Urban Realty', 'John Doe', 'dummy/proptwin_thumb.png', '',
     'PropTwin Space converts architectural CAD floorplans into interactive 3D walkthroughs with automated workstation capacity modeling, helping commercial brokers close office lease negotiations faster.',
     'proptech, real estate, 3D visualization, architecture', 'proptwin-space', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
@@ -172,7 +172,7 @@ VALUES
     1
     ),
 
-    ('19_aerosim', 'AeroSim Drone Flight Path & Airspace Planner', 'AeroSim Studio', 'Team 19', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Stratos Autonomous', 'John Doe', '', '',
+    ('19_aerosim', 'AeroSim Drone Flight Path & Airspace Planner', 'AeroSim Studio', 'Team 19', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Stratos Autonomous', 'John Doe', 'dummy/aerosim_thumb.png', '',
     'AeroSim Studio simulates autonomous UAV inspection trajectories around wind turbines and power lines. Operators can verify battery endurance, obstacle clearance, and FAA airspace restrictions prior to launch.',
     'aerospace, robotics, drones, simulation', 'aerosim-studio', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
