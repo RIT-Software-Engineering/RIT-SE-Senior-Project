@@ -5,6 +5,7 @@ import { formattedAttachments } from "./ProjectEditorModal";
 import { decode } from "he";
 import { convert } from "html-to-text";
 import ProfileCircle from "../../util/components/ProfileCircle";
+import _ from "lodash";
 
 const NO_URL_FOUND = "No URL found";
 
@@ -280,7 +281,7 @@ export default function ProjectViewerModalContent(props) {
 
         <br />
 
-        <b>Assignment of Rights: </b>
+        <b>Assignment Of Rights: </b>
         {decode(project.assignment_of_rights || "")}
 
         <br />
@@ -291,7 +292,7 @@ export default function ProjectViewerModalContent(props) {
         <br />
 
         <b>Status: </b>
-        {decode(project.status || "")}
+        {_.startCase(decode(project.status || ""))}
 
         <br />
       </pre>

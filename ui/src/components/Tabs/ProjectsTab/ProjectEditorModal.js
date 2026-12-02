@@ -8,6 +8,7 @@ import {
 import DatabaseTableEditor from "../../shared/editors/DatabaseTableEditor";
 import { decode } from "html-entities";
 import { canEditProject } from "../../util/functions/projectPermissions";
+import _ from "lodash";
 
 const PROJECT_STATUSES = {
   SUBMITTED: "submitted",
@@ -172,7 +173,7 @@ export default function ProjectEditorModal(props) {
   const options = Object.keys(PROJECT_STATUSES).map((status, idx) => {
     return {
       key: idx,
-      text: PROJECT_STATUSES[status],
+      text: _.startCase(PROJECT_STATUSES[status]),
       value: PROJECT_STATUSES[status],
     };
   });
@@ -392,7 +393,7 @@ export default function ProjectEditorModal(props) {
     },
     {
       type: "dropdown",
-      label: "status",
+      label: "Status",
       options: options,
       name: "status",
     },
