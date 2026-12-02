@@ -1,267 +1,277 @@
 .card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    border: 1px solid rgb(0, 0, 0);
-    border-radius: 14px;
-    height: 403px;
-    width: 318px;
-    padding-top: 20px;
-    padding-bottom: 15px;
-    padding-left: 10px;
-    padding-right: 10px;
-    background-color: #D9D9D9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgb(0, 0, 0);
+  border-radius: 14px;
+  height: 403px;
+  width: 318px;
+  padding-top: 20px;
+  padding-bottom: 15px;
+  padding-left: 10px;
+  padding-right: 10px;
+  background-color: #d9d9d9;
 }
 
 .card img {
-    object-fit: cover;
-    height: auto;
-    max-height: 175px;
-    flex: 1;
-    min-height: 110px;
-    border: 1px solid rgb(0, 0, 0);
+  object-fit: cover;
+  height: auto;
+  max-height: 175px;
+  flex: 1;
+  min-height: 110px;
+  border: 1px solid rgb(0, 0, 0);
 }
 
 .card-exemplary {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    border: 1px solid rgb(0, 0, 0);
-    border-radius: 14px;
-    height: 409px;
-    width: 495px;
-    padding-bottom: 15px;
-    padding-left: 15px;
-    padding-right: 15px;
-    background-color: #D9D9D9;
-    position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgb(0, 0, 0);
+  border-radius: 14px;
+  height: 409px;
+  width: 495px;
+  padding-bottom: 15px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background-color: #d9d9d9;
+  position: relative;
 }
 
-.dark-mode .card-exemplary .ui.header,
-.dark-mode .card-exemplary-left .ui.header,
-.dark-mode .card-exemplary-right .ui.header,
-.dark-mode .card .ui.header{
-    color: black;
+.card-exemplary,
+.card-exemplary-left,
+.card-exemplary-right {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
 }
 
-.card-exemplary, .card-exemplary-left, .card-exemplary-right {
-    transform-style: preserve-3d;
-    backface-visibility: hidden;
-}
-
-.card:hover, .card-exemplary:hover, .card-exemplary-left:hover, .card-exemplary-right:hover {
-    cursor: pointer;
-    background-color: #ededed;
-    transition: all 0.3s ease;
+.card:hover,
+.card-exemplary:hover,
+.card-exemplary-left:hover,
+.card-exemplary-right:hover {
+  cursor: pointer;
+  background-color: #ededed;
+  transition: all 0.3s ease;
 }
 
 .card-exemplary-left {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    border: 1px solid rgb(0, 0, 0);
-    border-radius: 14px;
-    height: 421px;
-    padding-bottom: 15px;
-    padding-left: 15px;
-    padding-right: 15px;
-    background-color: #D9D9D9;
-    width: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgb(0, 0, 0);
+  border-radius: 14px;
+  height: 421px;
+  padding-bottom: 15px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background-color: #d9d9d9;
+  width: 350px;
 
-    transform: perspective(400px) rotateY(15deg) skewX(0deg);
-    position: relative;
+  transform: perspective(400px) rotateY(15deg) skewX(0deg);
+  position: relative;
 }
 
 .card-exemplary-right {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    border: 1px solid rgb(0, 0, 0);
-    border-radius: 14px;
-    height: 421px;
-    padding-bottom: 15px;
-    padding-left: 15px;
-    padding-right: 15px;
-    background-color: #D9D9D9;
-    width: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgb(0, 0, 0);
+  border-radius: 14px;
+  height: 421px;
+  padding-bottom: 15px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background-color: #d9d9d9;
+  width: 350px;
 
-    transform: perspective(400px) rotateY(-15deg) skewX(0deg);
-    position: relative;
+  transform: perspective(400px) rotateY(-15deg) skewX(0deg);
+  position: relative;
 }
 
-.card-exemplary-right::after{
-    content: "";
-    position: absolute;
+.card-exemplary-right::after {
+  content: "";
+  position: absolute;
 }
 
 .card-exemplary img,
 .card-exemplary-left img,
 .card-exemplary-right img {
-    object-fit: cover;
-    border: 1px solid rgb(0, 0, 0) !important;
-    height: auto;
-    max-height: 200px;
-    flex: 1;
-    min-height: 0;
+  object-fit: cover;
+  border: 1px solid rgb(0, 0, 0) !important;
+  height: auto;
+  max-height: 200px;
+  flex: 1;
+  min-height: 0;
 }
 
 .ui.header.project-title {
-    font-size: 21px;
+  font-size: 21px;
 }
 
 .ui.header.project-desc {
-    font-size: 17px;
-    padding-top: 10px;
-    margin-top: auto;
-    margin-bottom: 10px;
+  font-size: 17px;
+  padding-top: 10px;
+  margin-top: auto;
+  margin-bottom: 10px;
 }
 
 .award-sash {
-    position: absolute;
-    display: flex;
-    top: 56px;
-    right: -148px;
-    height: auto;
-    min-height: 40px;
-    width: 370px;
-    z-index: 3;
+  position: absolute;
+  display: flex;
+  top: 56px;
+  right: -148px;
+  height: auto;
+  min-height: 40px;
+  width: 370px;
+  z-index: 3;
 
-    clip-path: polygon(
-        26% 0%,
-        59% 0%,
-        70% 100%,
-        15% 100%
-    );
+  clip-path: polygon(26% 0%, 59% 0%, 70% 100%, 15% 100%);
 
-    transform: rotate(45deg);
-    justify-content: center;
-    align-items: center;
-    text-indent: -50px;
-    overflow: clip;
+  transform: rotate(45deg);
+  justify-content: center;
+  align-items: center;
+  text-indent: -50px;
+  overflow: clip;
 }
 
 .award-sash .ui.header,
 .award-sash-left .ui.header,
 .award-sash-side .ui.header,
 .award-sash-left-side .ui.header {
-    white-space: normal !important;
-    overflow-wrap: anywhere;
-    word-break: normal;
-    text-align: center;
-    align-items: center;
-    justify-content: center;
-    width: 23%;
-    line-height: 1.1;
-    flex-shrink: 1;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  width: 23%;
+  line-height: 1.1;
+  flex-shrink: 1;
 }
 
 .award-sash .ui.header,
 .award-sash-left .ui.header {
-    font-size: clamp(0.8rem, 1rem, 1rem);
+  font-size: clamp(0.8rem, 1rem, 1rem);
 }
 
 .award-sash-side .ui.header,
 .award-sash-left-side .ui.header {
-    font-size: clamp(0.4rem, 0.8rem, 0.8rem);
+  font-size: clamp(0.4rem, 0.8rem, 0.8rem);
 }
 
 .award-sash-left {
-    position: absolute;
-    display: flex;
-    top: 17px;
-    right: 232px;
-    height: 40px;
-    width: 370px;
-    z-index: 3;
+  position: absolute;
+  display: flex;
+  top: 17px;
+  right: 232px;
+  height: 40px;
+  width: 370px;
+  z-index: 3;
 
-    clip-path: polygon(
-        26% 0%,
-        59% 0%,
-        70% 100%,
-        15% 100%
-    );
+  clip-path: polygon(26% 0%, 59% 0%, 70% 100%, 15% 100%);
 
-    transform: rotate(-45deg);
-    justify-content: center;
-    align-items: center;
-    text-indent: -50px;
+  transform: rotate(-45deg);
+  justify-content: center;
+  align-items: center;
+  text-indent: -50px;
 }
 
 .award-sash-side {
-    position: absolute;
-    display: flex;
-    top: 43px;
-    right: -118px;
-    height: 32px;
-    width: 291px;
-    z-index: 3;
+  position: absolute;
+  display: flex;
+  top: 43px;
+  right: -118px;
+  height: 32px;
+  width: 291px;
+  z-index: 3;
 
-    clip-path: polygon(
-        26% 0%,
-        59% 0%,
-        70% 100%,
-        15% 100%
-    );
+  clip-path: polygon(26% 0%, 59% 0%, 70% 100%, 15% 100%);
 
-    transform: rotate(45deg);
-    justify-content: center;
-    align-items: center;
-    text-indent: -50px;
+  transform: rotate(45deg);
+  justify-content: center;
+  align-items: center;
+  text-indent: -50px;
 }
 
 .award-sash-left-side {
-    position: absolute;
-    display: flex;
-    top: 12px;
-    right: 145px;
-    height: 32px;
-    width: 290px;
-    z-index: 3;
+  position: absolute;
+  display: flex;
+  top: 12px;
+  right: 145px;
+  height: 32px;
+  width: 290px;
+  z-index: 3;
 
-    clip-path: polygon(
-        26% 0%,
-        59% 0%,
-        70% 100%,
-        15% 100%
-    );
+  clip-path: polygon(26% 0%, 59% 0%, 70% 100%, 15% 100%);
 
-    transform: rotate(-45deg);
-    justify-content: center;
-    align-items: center;
-    text-indent: -50px;
+  transform: rotate(-45deg);
+  justify-content: center;
+  align-items: center;
+  text-indent: -50px;
 }
 
 .no-award {
-    padding-top: 25px;
+  padding-top: 25px;
 }
 
 .short-award-ribbon {
-    display: flex;
-    min-height: 25px;
-    width: fit-content;
-    height: fit-content;
-    min-width: 150px;
-    max-width: 600px;
-    z-index: 3;
-    padding-right: 50px;
-    padding-left: 50px;
+  display: flex;
+  min-height: 25px;
+  width: fit-content;
+  height: fit-content;
+  min-width: 150px;
+  max-width: 600px;
+  z-index: 3;
+  padding-right: 50px;
+  padding-left: 50px;
 
-    clip-path: polygon(
-        0 0,
-        100% 0,
-        90% 50%,
-        100% 100%,
-        0 100%,
-        10% 50%
-    );
+  clip-path: polygon(0 0, 100% 0, 90% 50%, 100% 100%, 0 100%, 10% 50%);
 
-    justify-content: center;
-    align-items: center;
-    margin-top: -5px;
-    margin-bottom: 10px;
-    text-align: center;
+  justify-content: center;
+  align-items: center;
+  margin-top: -5px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* Dark mode project cards */
+.dark-mode .homepage .card,
+.dark-mode .projects-grid .card,
+.dark-mode .card-exemplary,
+.dark-mode .card-exemplary-left,
+.dark-mode .card-exemplary-right {
+  background-color: #292929;
+  border-color: #555555;
+  color: #d9d9d9;
+}
+
+/* Dark mode project card titles */
+.dark-mode .ui.header.project-title {
+  color: #ffffff;
+}
+
+/* Dark mode project card descriptions */
+.dark-mode .ui.header.project-desc {
+  color: #d9d9d9;
+}
+
+/* Dark mode project card hover */
+.dark-mode .homepage .card:hover,
+.dark-mode .projects-grid .card:hover,
+.dark-mode .card-exemplary:hover,
+.dark-mode .card-exemplary-left:hover,
+.dark-mode .card-exemplary-right:hover {
+  background-color: #383838;
+}
+
+/* Dark mode project card images */
+.dark-mode .homepage .card img,
+.dark-mode .projects-grid .card img,
+.dark-mode .card-exemplary img,
+.dark-mode .card-exemplary-left img,
+.dark-mode .card-exemplary-right img {
+  border-color: #555555 !important;
 }

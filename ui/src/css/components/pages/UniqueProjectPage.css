@@ -18,13 +18,17 @@
   white-space: pre-line;
 }
 
-.unique-project-img{
-    object-fit: cover;
-    height: auto;
-    width: auto;
-    max-height: 300px;
-    max-width: 500px;
-    min-height: 0;
-    min-width: 0;
-    border: 1px solid rgb(0, 0, 0) !important;
+.unique-project-img {
+  object-fit: cover;
+  height: auto;
+  width: auto;
+  max-height: 300px;
+  max-width: 500px;
+  min-height: 0;
+  min-width: 0;
+  border: 1px solid rgb(0, 0, 0) !important;
+}
+
+.dark-mode .unique-project-img {
+  border-color: #555555 !important;
 }

@@ -19,11 +19,6 @@
 }
 
 .dark-mode .page-title {
-  font-size: 50px;
-  font-weight: 550;
-  text-align: center;
-  padding-top: 20px;
-  margin-bottom: 10px;
   color: white;
 }
 
@@ -157,13 +152,7 @@
 }
 
 .dark-mode .homepage::before {
-  content: "";
-  position: absolute;
-  width: 100%;
-  top: 300px;
-  height: 200px;
   background: linear-gradient(to bottom, #1a1a1a, black);
-  z-index: -1;
 }
 
 .pagination-arrow-right {
@@ -223,13 +212,6 @@
   transition: all 0.25s ease;
 }
 
-.dark-mode .pagination-arrow-left,
-.dark-mode .pagination-arrow-right,
-.dark-mode .pagination-arrow-left-secondary,
-.dark-mode .pagination-arrow-right-secondary {
-  color: white;
-}
-
 .gradient-overlay-right,
 .gradient-overlay-left {
   position: absolute;
@@ -249,6 +231,17 @@
   background: linear-gradient(to right, transparent 10%, white 100%);
 }
 
+.carousel-track {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+}
+
+.carousel-slide {
+  display: flex;
+  gap: 20px;
+}
+
 .dark-mode .gradient-overlay-right {
   right: 0;
   background: linear-gradient(to right, transparent 10%, #1a1a1a 100%);
@@ -259,13 +252,20 @@
   background: linear-gradient(to left, transparent 10%, #1a1a1a 100%);
 }
 
-.carousel-track {
-  position: relative;
-  overflow: hidden;
-  flex: 1;
+.dark-mode .homepage-button:hover {
+  background-color: #404040;
 }
 
-.carousel-slide {
-  display: flex;
-  gap: 20px;
+.dark-mode .pagination-arrow-left,
+.dark-mode .pagination-arrow-right,
+.dark-mode .pagination-arrow-left-secondary,
+.dark-mode .pagination-arrow-right-secondary {
+  color: white;
+}
+
+.dark-mode .pagination-arrow-left:hover,
+.dark-mode .pagination-arrow-right:hover,
+.dark-mode .pagination-arrow-left-secondary:hover,
+.dark-mode .pagination-arrow-right-secondary:hover {
+  color: #f76902;
 }

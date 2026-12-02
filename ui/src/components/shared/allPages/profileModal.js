@@ -6,7 +6,8 @@ import React, {
   useCallback,
 } from "react";
 import { UserContext } from "../../util/functions/UserContext";
-import { Modal, Button, Checkbox } from "semantic-ui-react";
+import { Modal, Button, Checkbox, Dropdown } from "semantic-ui-react";
+import { normalizeDarkModePreference } from "../../util/functions/darkMode";
 import { SecureFetch } from "../../util/functions/secureFetch";
 import { config, USERTYPES } from "../../util/functions/constants";
 import { useSessionStorage, formatDateTime } from "../../util/functions/utils";
@@ -14,10 +15,14 @@ import ProfileCircle from "../../util/components/ProfileCircle";
 import "./../../../css/components/shared/profileModal.css";
 
 const EMPTY_CONTACT = { method: "email", label: "", value: "" };
-const ProfileModal = ({ open, onClose, user, darkModeCallback }) => {
+const ProfileModal = ({ open, onClose, user }) => {
   const { setUser } = useContext(UserContext);
   console.log("ProfileModal user:", user);
-  const [darkMode, setDarkMode] = useState(false);
+  const darkModePreference = normalizeDarkModePreference(
+    user?.profile_info?.dark_mode,
+  );
+
+  const [savingDarkMode, setSavingDarkMode] = useState(false);
   const [contact, setContact] = useState(null);
   const [milestonePreference, setMilestonePreference] = useSessionStorage(
     "defaultMilestoneView",
@@ -64,13 +69,6 @@ const ProfileModal = ({ open, onClose, user, darkModeCallback }) => {
   useEffect(() => {
     if (open && user?.user && !hasFetchedData.current) {
       hasFetchedData.current = true;
-      SecureFetch(config.url.API_GET_DARK_MODE + `?system_id=${user.user}`)
-        .then((res) => res.json())
-        .then((data) => {
-          const isDark = ["1", 1, true, "true"].includes(data.dark_mode);
-          setDarkMode(isDark);
-        })
-        .catch((err) => console.error("Failed to fetch dark mode:", err)); // Load user-specific view preferences from the backend
       SecureFetch(config.url.API_GET_GANTT_VIEW + `?system_id=${user.user}`)
         .then((res) => res.json())
         .then((data) => {
@@ -135,8 +133,10 @@ const ProfileModal = ({ open, onClose, user, darkModeCallback }) => {
     }
   }, [isEditing]);
 
-  const toggleDarkMode = async () => {
-    const newDarkMode = !darkMode;
+  const changeDarkMode = async (_, { value }) => {
+    const newDarkMode = value === "browser" ? "browser" : value === "dark";
+
+    setSavingDarkMode(true);
 
     try {
       const res = await SecureFetch(config.url.API_POST_SET_DARK_MODE, {
@@ -148,15 +148,24 @@ const ProfileModal = ({ open, onClose, user, darkModeCallback }) => {
         }),
       });
 
-      if (!res.ok) throw new Error("Failed to update dark mode preference");
+      if (!res.ok) {
+        throw new Error("Failed to update dark mode preference");
+      }
 
-      setDarkMode(newDarkMode);
-      darkModeCallback(newDarkMode);
-      document.body.classList.toggle("dark-mode", newDarkMode);
+      setUser((currentUser) => ({
+        ...currentUser,
+        profile_info: {
+          ...currentUser.profile_info,
+          dark_mode: newDarkMode,
+        },
+      }));
     } catch (err) {
       console.error("Error updating dark mode:", err);
+    } finally {
+      setSavingDarkMode(false);
     }
   };
+
   const toggleMilestonePreference = async () => {
     const newPreference = !milestonePreference;
 
@@ -490,11 +499,32 @@ const ProfileModal = ({ open, onClose, user, darkModeCallback }) => {
               <div>
                 <h3 className="profile-marginbottom1">Preferences</h3>
                 <div className="profile-preference">
-                  <strong className="profile-dark">Dark Mode</strong>
-                  <Checkbox
-                    toggle
-                    checked={darkMode}
-                    onChange={toggleDarkMode}
+                  <strong className="profile-dark">Theme</strong>
+                  <Dropdown
+                    selection
+                    className="profile-theme-dropdown"
+                    compact
+                    aria-label="Theme"
+                    value={darkModePreference}
+                    onChange={changeDarkMode}
+                    disabled={savingDarkMode}
+                    options={[
+                      {
+                        key: "browser",
+                        text: "Browser Default",
+                        value: "browser",
+                      },
+                      {
+                        key: "light",
+                        text: "Light Mode",
+                        value: "light",
+                      },
+                      {
+                        key: "dark",
+                        text: "Dark Mode",
+                        value: "dark",
+                      },
+                    ]}
                   />
                 </div>
               </div>
