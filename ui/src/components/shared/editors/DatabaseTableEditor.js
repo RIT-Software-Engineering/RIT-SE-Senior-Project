@@ -588,6 +588,54 @@ export default function DatabaseTableEditor(props) {
               </Form.Field>,
             );
           }
+
+          if (field.previewUrl) {
+            fieldComponents.push(
+              <Form.Field key={`${field.name}-preview`}>
+                <label>{field.previewLabel || "Current File"}</label>
+
+                {field.previewType === "video" ? (
+                  <video
+                    src={field.previewUrl}
+                    controls
+                    preload="metadata"
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      maxWidth: "360px",
+                      borderRadius: "4px",
+                    }}
+                  />
+                ) : (
+                  <a href={field.previewUrl} target="_blank" rel="noreferrer">
+                    <img
+                      src={field.previewUrl}
+                      alt={field.previewLabel || "File preview"}
+                      style={{
+                        display: "block",
+                        maxWidth: "260px",
+                        maxHeight: "180px",
+                        width: "auto",
+                        height: "auto",
+                        objectFit: "contain",
+                        borderRadius: "4px",
+                      }}
+                    />
+                  </a>
+                )}
+
+                <a
+                  href={field.previewUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ display: "block", marginTop: "8px" }}
+                >
+                  Open current file
+                </a>
+              </Form.Field>,
+            );
+          }
+
           break;
         case "multiSelectDropdown":
           fieldComponents.push(

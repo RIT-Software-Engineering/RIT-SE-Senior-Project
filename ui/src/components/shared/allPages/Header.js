@@ -7,6 +7,7 @@ import "../../../css/utils/responsive.css";
 import { config } from "../../util/functions/constants";
 import { UserContext } from "../../util/functions/UserContext";
 import { SecureFetch } from "../../util/functions/secureFetch";
+import { resolveDarkMode } from "../../util/functions/darkMode";
 import ProfileModal from "./profileModal";
 import ProfileCircle from "../../util/components/ProfileCircle";
 import uiConfig from "../../../config/uiConfig";
@@ -17,16 +18,36 @@ function Header() {
   const history = useHistory();
   const [visible, setVisible] = useState(false);
   const { user } = useContext(UserContext);
-  const [darkMode, setDarkMode] = useState(false);
+  const darkModePreference = user?.profile_info?.dark_mode ?? "browser";
+
+  const [darkMode, setDarkMode] = useState(() =>
+    resolveDarkMode(darkModePreference),
+  );
+
   const [signedIn, setSignedIn] = useState(false);
+
   useEffect(() => {
-    // A user is considered signed in if the user object has a value
-    // This is set when the /whoami endpoint gets hit (currently happening in the Dashboard.js).
     setSignedIn(Object.keys(user).length !== 0);
-    setDarkMode(
-      ["true", "1"].includes(user?.profile_info?.dark_mode.toString().trim()),
-    );
   }, [user]);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const updateDarkMode = () => {
+      const isDark = resolveDarkMode(darkModePreference);
+
+      setDarkMode(isDark);
+      document.body.classList.toggle("dark-mode", isDark);
+    };
+
+    updateDarkMode();
+    mediaQuery.addEventListener("change", updateDarkMode);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateDarkMode);
+    };
+  }, [darkModePreference]);
+
   const [profileModalOpen, setProfileModalOpen] = useState(false);
 
   const signInOutBtnText = signedIn ? `Sign Out, ${user.fname}` : "RIT Login";
@@ -145,7 +166,6 @@ function Header() {
           {renderNavButtons()}
           <ProfileModal
             open={profileModalOpen}
-            darkModeCallback={setDarkMode}
             onClose={() => setProfileModalOpen(false)}
             user={user}
           />

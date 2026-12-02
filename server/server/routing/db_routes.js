@@ -125,9 +125,10 @@ function lookupNewlyInsertedId(db, table, idColumn, whereFields) {
 const DEFAULT_PROFILE_INFO = {
   additional_info: "",
   preferred_contact: { method: "email", label: "", value: "" },
-  dark_mode: false,
+  dark_mode: "browser",
   gantt_view: true,
   calendar_view: false,
+  relevant_actions_view: true,
   milestone_view: true,
   recent_activity_view: true,
 };
@@ -1411,6 +1412,55 @@ module.exports = (db) => {
       let body = req.body;
 
       let files = req.files;
+
+      let archive;
+
+      try {
+        const rows = await db.query(
+          `SELECT project_id, inactive, locked,
+                poster_full, poster_thumb, archive_image, video
+        FROM archive
+        WHERE archive_id = ?`,
+          [body.archive_id],
+        );
+
+        if (rows.length === 0) {
+          return res.status(404).send({ error: "Archive not found" });
+        }
+
+        archive = rows[0];
+      } catch (err) {
+        return next(err);
+      }
+
+      const projectId = archive.project_id;
+      let canEdit = false;
+
+      if (req.user.type === ROLES.ADMIN) {
+        canEdit = true;
+      } else if (req.user.type === ROLES.STUDENT) {
+        canEdit = String(req.user.project) === String(projectId);
+      } else if (req.user.type === ROLES.COACH) {
+        try {
+          const assignedProjects = await db.query(
+            `SELECT 1 FROM project_coaches
+            WHERE project_id = ? AND coach_id = ?
+            LIMIT 1`,
+            [projectId, req.user.system_id],
+          );
+
+          canEdit = assignedProjects.length > 0;
+        } catch (err) {
+          return next(err);
+        }
+      }
+
+      if (!canEdit) {
+        return res.status(403).send({
+          error: "You do not have permission to edit this archive",
+        });
+      }
+
       const updateArchiveQuery = `UPDATE ${DB_CONFIG.tableNames.archive}
                                     SET title=?, team_name=?,
                                         members=?, sponsor=?, coach=?,
@@ -1421,15 +1471,13 @@ module.exports = (db) => {
 
       let files_uploaded = [];
 
-      let poster_full = ``;
-      let poster_thumb = ``;
-      let archive_image = ``;
-      let video = ``;
+      let poster_full = archive.poster_full ?? "";
+      let poster_thumb = archive.poster_thumb ?? "";
+      let archive_image = archive.archive_image ?? "";
+      let video = archive.video ?? "";
+
       if (!(files === undefined || files === null)) {
-        if (files.poster_full === undefined) {
-          poster_full = body.poster_full;
-          poster_thumb = body.poster_thumb;
-        } else {
+        if (files.poster_full) {
           if (
             files.poster_full.mimetype == "image/png" &&
             files.poster_full.size <= 30000000
@@ -1449,14 +1497,12 @@ module.exports = (db) => {
           }
         }
 
-        if (files.archive_image === undefined) {
-          archive_image = body.archive_image;
-        } else {
+        if (files.archive_image) {
           if (
             files.archive_image.mimetype == "image/png" &&
             files.archive_image.size <= 30000000
           ) {
-            files.archive_image.name = body.url_slug + "-image";
+            files.archive_image.name = body.url_slug + "-image.png";
             archive_image = `${files.archive_image.name}`;
             let image_URL = path.join(
               __dirname,
@@ -1470,14 +1516,12 @@ module.exports = (db) => {
           }
         }
 
-        if (files.video === undefined) {
-          video = body.video;
-        } else {
+        if (files.video) {
           if (
             files.video.mimetype == "video/mp4" &&
             files.video.size <= 300000000
           ) {
-            files.video.name = body.url_slug + "-video";
+            files.video.name = body.url_slug + "-video.mp4";
             video = `${files.video.name}`;
             let video_URL = path.join(
               __dirname,
@@ -1504,12 +1548,22 @@ module.exports = (db) => {
             },
           );
         }
-      } else {
-        poster_full = body.poster_full;
-        poster_thumb = body.poster_thumb;
-        archive_image = body.archive_image;
-        video = body.video;
       }
+
+      const isAdmin = req.user.type === ROLES.ADMIN;
+
+      const inactive = isAdmin
+        ? body.inactive === "true"
+          ? archive.inactive || dayjs().format(CONSTANTS.datetime_format)
+          : ""
+        : archive.inactive;
+
+      const locked = isAdmin
+        ? body.locked === "true"
+          ? archive.locked ||
+            `${req.user.fname} ${req.user.lname} locked at ${dayjs().format(CONSTANTS.datetime_format)}`
+          : ""
+        : archive.locked;
 
       let updateArchiveParams = [
         body.title,
@@ -1528,8 +1582,10 @@ module.exports = (db) => {
         body.end_date,
         body.keywords,
         body.url_slug,
+        inactive,
+        locked,
         body.archive_id,
-        req.user.project,
+        projectId,
       ];
 
       db.query(updateArchiveQuery, updateArchiveParams)
@@ -1561,15 +1617,13 @@ module.exports = (db) => {
       let files = req.files;
       let files_uploaded = [];
 
-      let poster_full = ``;
-      let poster_thumb = ``;
-      let archive_image = ``;
-      let video = ``;
+      let poster_full = archive.poster_full ?? "";
+      let poster_thumb = archive.poster_thumb ?? "";
+      let archive_image = archive.archive_image ?? "";
+      let video = archive.video ?? "";
+
       if (!(files === undefined || files === null)) {
-        if (files.poster_full === undefined) {
-          poster_full = body.poster_full;
-          poster_thumb = body.poster_thumb;
-        } else {
+        if (files.poster_full) {
           if (
             files.poster_full.mimetype == "image/png" &&
             files.poster_full.size <= 30000000
@@ -1589,14 +1643,12 @@ module.exports = (db) => {
           }
         }
 
-        if (files.archive_image === undefined) {
-          archive_image = body.archive_image;
-        } else {
+        if (files.archive_image) {
           if (
             files.archive_image.mimetype == "image/png" &&
             files.archive_image.size <= 30000000
           ) {
-            files.archive_image.name = body.url_slug + "-image";
+            files.archive_image.name = body.url_slug + "-image.png";
             archive_image = `${files.archive_image.name}`;
             let image_URL = path.join(
               __dirname,
@@ -1610,9 +1662,7 @@ module.exports = (db) => {
           }
         }
 
-        if (files.video === undefined) {
-          video = body.video;
-        } else {
+        if (files.video) {
           if (
             files.video.mimetype == "video/mp4" &&
             files.video.size <= 300000000
@@ -1651,11 +1701,6 @@ module.exports = (db) => {
             },
           );
         }
-      } else {
-        poster_full = body.poster_full;
-        poster_thumb = body.poster_thumb;
-        archive_image = body.archive_image;
-        video = body.video;
       }
 
       const updateArchiveQuery = `INSERT INTO ${DB_CONFIG.tableNames.archive}(featured, outstanding, creative,
@@ -3001,31 +3046,57 @@ module.exports = (db) => {
       // Add a case for when the action target is 'peer_evaluation'
       // The action is not done unless compelted by all students, AND the coach has passed it through
       //   - For better UI/UX, if the coach has not passed it through and the students have; the peer evaluation visual on the dashboard should be red INSTEAD of directly falling onto the UNHANDLED-CASE
+
       let getTimelineActions = `SELECT action_title, action_id, start_date, due_date, semester, action_target, date_deleted, short_desc, file_types, file_size, page_html,
-                    CASE
-                        WHEN action_target IS 'admin' AND system_id IS NOT NULL THEN 'green'
-                        WHEN action_target IS 'coach' AND system_id IS NOT NULL THEN 'green'
-                        WHEN action_target IS 'team' AND system_id IS NOT NULL THEN 'green'
-                        WHEN action_target = 'peer_evaluation' AND NOT EXISTS (SELECT 1 FROM users u WHERE u.project = ? AND u.system_id NOT IN (SELECT action_log.system_id FROM action_log WHERE action_log.action_template = actions.action_id AND action_log.project = ?)
-                        ) AND EXISTS (SELECT 1 FROM project_coaches pc JOIN action_log al ON al.system_id = pc.coach_id WHERE pc.project_id = ? AND al.action_template = actions.action_id AND al.project = ?) THEN 'green'
-                        WHEN action_target = 'peer_evaluation' AND date('now') < start_date THEN 'grey'
-                        WHEN action_target = 'peer_evaluation' THEN 'red'
-                        WHEN action_target IS 'individual' AND NOT EXISTS (SELECT 1 FROM users u WHERE u.project = ? AND u.system_id NOT IN (SELECT action_log.system_id FROM action_log WHERE action_log.action_template = actions.action_id AND action_log.project = ?)) THEN 'green'
-                        WHEN start_date <= date('now') AND due_date >= date('now') THEN 'yellow'
-                        WHEN date('now') > due_date AND system_id IS NULL THEN 'red'
-                        WHEN date('now') > due_date AND action_target IS 'individual' AND COUNT(DISTINCT system_id) != (SELECT COUNT(DISTINCT system_id) FROM users WHERE users.project = ?) THEN 'red'
-                        WHEN date('now') < start_date THEN 'grey'
-                    ELSE 'UNHANDLED-CASE'
-                END AS 'state'
-            FROM actions
-            LEFT JOIN action_log
-                ON action_log.action_template = actions.action_id AND action_log.project = ?
-                WHERE actions.date_deleted = '' AND actions.semester = (SELECT distinct projects.semester FROM projects WHERE projects.project_id = ?)
-                AND actions.action_target NOT IN ('${ACTION_TARGETS.COACH_ANNOUNCEMENT}', '${ACTION_TARGETS.STUDENT_ANNOUNCEMENT}')
-            GROUP BY actions.action_id`;
+                          CASE
+                              WHEN date('now') < date(start_date) THEN 'grey'
+
+                              WHEN action_target IS 'admin' AND system_id IS NOT NULL THEN 'green'
+                              WHEN action_target IS 'coach' AND system_id IS NOT NULL THEN 'green'
+                              WHEN action_target IS 'team' AND system_id IS NOT NULL THEN 'green'
+
+                              WHEN action_target = 'peer_evaluation' AND NOT EXISTS (
+                                  SELECT 1 FROM users u
+                                  WHERE u.project = ? AND u.type = 'student'
+                                  AND NOT EXISTS (
+                                      SELECT 1 FROM action_log al
+                                      WHERE al.action_template = actions.action_id
+                                      AND al.project = ?
+                                      AND al.system_id = u.system_id
+                                  )
+                              ) AND EXISTS (
+                                  SELECT 1 FROM project_coaches pc
+                                  JOIN action_log al ON al.system_id = pc.coach_id
+                                  WHERE pc.project_id = ?
+                                  AND al.action_template = actions.action_id
+                                  AND al.project = ?
+                              ) THEN 'green'
+
+                              WHEN action_target IS 'individual' AND NOT EXISTS (
+                                  SELECT 1 FROM users u
+                                  WHERE u.project = ? AND u.type = 'student'
+                                  AND NOT EXISTS (
+                                      SELECT 1 FROM action_log al
+                                      WHERE al.action_template = actions.action_id
+                                      AND al.project = ?
+                                      AND al.system_id = u.system_id
+                                  )
+                              ) THEN 'green'
+
+                              WHEN date('now') BETWEEN date(start_date) AND date(due_date) THEN 'yellow'
+
+                              WHEN date('now') > date(due_date) THEN 'red'
+
+                          ELSE 'UNHANDLED-CASE'
+                      END AS 'state'
+                  FROM actions
+                  LEFT JOIN action_log
+                      ON action_log.action_template = actions.action_id AND action_log.project = ?
+                      WHERE actions.date_deleted = '' AND actions.semester = (SELECT distinct projects.semester FROM projects WHERE projects.project_id = ?)
+                      AND actions.action_target NOT IN ('${ACTION_TARGETS.COACH_ANNOUNCEMENT}', '${ACTION_TARGETS.STUDENT_ANNOUNCEMENT}')
+                  GROUP BY actions.action_id`;
 
       db.query(getTimelineActions, [
-        req.query.project_id,
         req.query.project_id,
         req.query.project_id,
         req.query.project_id,
@@ -4826,14 +4897,24 @@ module.exports = (db) => {
     async (req, res, next) => {
       const { system_id, dark_mode } = req.body;
 
+      if (![true, false, "browser"].includes(dark_mode)) {
+        return res.status(400).send({
+          message: "Invalid dark mode preference",
+        });
+      }
+
       const updateQuery = `
-        UPDATE users
-        SET profile_info = json_set(profile_info, '$.dark_mode', ?)
-        WHERE system_id = ?
+      UPDATE users
+      SET profile_info = json_set(
+        COALESCE(NULLIF(TRIM(profile_info), ''), '{}'),
+        '$.dark_mode',
+        json(?)
+      )
+      WHERE system_id = ?
     `;
 
       try {
-        await db.query(updateQuery, [dark_mode, system_id]);
+        await db.query(updateQuery, [JSON.stringify(dark_mode), system_id]);
         res
           .status(200)
           .send({ message: "Dark mode preference updated successfully" });
@@ -4868,8 +4949,12 @@ module.exports = (db) => {
           return next(error);
         }
 
-        const darkModeRaw = result[0].dark_mode;
-        const dark_mode = Boolean(darkModeRaw);
+        const darkModeRaw = String(result[0].dark_mode).trim();
+        const dark_mode = ["true", "1"].includes(darkModeRaw)
+          ? true
+          : ["false", "0"].includes(darkModeRaw)
+            ? false
+            : "browser";
 
         res.status(200).send({ dark_mode });
       } catch (err) {
@@ -5068,6 +5153,48 @@ module.exports = (db) => {
       } catch (err) {
         console.error("Original database error:", err);
         const error = new Error("Database query failed");
+        error.statusCode = 500;
+        error.details = err.message;
+        next(error);
+      }
+    },
+  );
+
+  // Relevant Actions View preference
+  db_router.post(
+    "/setRelevantActionsView",
+    [UserAuth.isSignedIn],
+    async (req, res, next) => {
+      const { relevant_actions_view } = req.body;
+      const system_id = req.user.system_id;
+
+      if (typeof relevant_actions_view !== "boolean") {
+        return res.status(400).send({
+          message: "Invalid relevant actions preference",
+        });
+      }
+
+      const updateQuery = `
+        UPDATE users
+        SET profile_info = json_set(
+          COALESCE(NULLIF(TRIM(profile_info), ''), '{}'),
+          '$.relevant_actions_view',
+          json(?)
+        )
+        WHERE system_id = ?
+      `;
+
+      try {
+        await db.query(updateQuery, [
+          JSON.stringify(relevant_actions_view),
+          system_id,
+        ]);
+
+        res.status(200).send({
+          message: "Relevant actions preference updated successfully",
+        });
+      } catch (err) {
+        const error = new Error("Database update failed");
         error.statusCode = 500;
         error.details = err.message;
         next(error);

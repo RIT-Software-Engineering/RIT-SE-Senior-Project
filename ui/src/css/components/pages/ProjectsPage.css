@@ -202,3 +202,34 @@ select.dropdown--orange {
 .project-pagination .pagination-arrow::before {
   display: none !important;
 }
+
+.dark-mode .project-pagination .pagination-arrow {
+  color: #d9d9d9 !important;
+}
+
+.dark-mode .project-pagination .pagination-arrow:not(:disabled):hover {
+  color: #f76902 !important;
+}
+
+.dark-mode .project-pagination .pagination-arrow:disabled {
+  color: #666666 !important;
+}
+
+.dark-mode .project-pagination.media .item:not(.pagination-arrow) {
+  border-color: #d9d9d9;
+  background: transparent !important;
+}
+
+.dark-mode .project-pagination.media .item:not(.pagination-arrow).active {
+  background: #d9d9d9 !important;
+}
+
+.dark-mode .search-bar input {
+  background-color: #262626;
+  color: #ffffff;
+  border-color: #666666 !important;
+}
+
+.dark-mode .search-bar input::placeholder {
+  color: #aaaaaa;
+}
