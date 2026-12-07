@@ -86,7 +86,7 @@ For users' preferences, like dark mode and milestone/gantt/calendar default view
 2. Once logged in, click on the “Profile” button in the top right corner of the portal. This will open the user specific modal shown below
    ![Profile Modal](images/profilemodal.png)
 
-3. In this modal, click on the button labeled “Dark Mode
+3. In this modal, click the dropdown for "Theme" under Preferences. Selecting "Browser Default" should set the theme the that selected in your browser settings. Now select "Dark Mode".
 
 4. Doing so will toggle the dark mode state of the site and should be visible across all tabs of the site.
    ![Dark Mode Toggle](images/darkmodetoggle.png)
@@ -102,7 +102,7 @@ For users' preferences, like dark mode and milestone/gantt/calendar default view
    ![Dashboard Views 4](images/dashboardviews4.png)
 
 3. Default preferences for these views can be found within the profile menu.
-   ![Profile Modal](images/profilemodal.png)
+   ![Profile Modal](images/profilemodal2.png)
 
 4. When pressing these switches, the toggled-on views should be displayed upon the **next sign-in**. To test this, sign in as any user and toggle any of the switches and sign out, and sign in again. In the following images, all switches (besides dark mode) were toggled, and thus all views are present for the respective user.
 
@@ -111,22 +111,24 @@ For users' preferences, like dark mode and milestone/gantt/calendar default view
 1. Additional account information can be added and tied to students to help capture a layer of preferences like pronouns, time availability, currency availability, and other variables that have not been implemented into the system.
 
 2. To add or edit additional account information, sign in as a [student](#validating-student-sign-in), press the profile button in the top right corner. There should be an “additional info” field with an edit button.
-   ![Profile Modal](images/profilemodal.png)
+   ![Profile Modal](images/profilemodal2.png)
 
 3. Pressing the edit button should display a text box and a "Preferred Contact" drowpdown with the options Email, Phone, and Other. In the text box you can add information that could be relevant to any projects. Pressing save will save the changes and they should display automatically.
-   ![Profile Modal Additional Info](images/profilemodaladditionalinfo.png)
+   ![Profile Modal Additional Info](images/profilemodal2.png)
    ![Profile Modal Additional Info 2](images/profilemodaladditionalinfo2.png)
-   ![Profile Modal Additional Info 3](images/profilemodaladditionalinfo3.png)
 
 4. Press edit again and change the dropdown from "Email" to "Phone". In the new text field, enter a valid phone number. Press save and verify it has changed.
 
 5. Press edit one more time and change the dropdown from "Phone" to "Other". Enter a new method and contact info. Press save and verify that it has changed before closing the modal.
+   ![Profile Modal Additional Info 3](images/profilemodaladditionalinfo3.png)
+   ![Profile Modal Additional Info 4](images/profilemodaladditionalinfo4.png)
 
 6. Once the modal is closed verify that this can be seen by signing in as another student, or as the coach, within the same project.
 
 7. Navigate to the “Students” tab and hover your mouse over the name of the corresponding student whose additional information was just edited.
 
 8. This should bring up a small tooltip displaying the updated information
+   ![Profile Circle in Action 4](images/profilecircleinaction4.png)
 
 9. Click on the name of the stuent whose additional information was edited.
 
@@ -181,3 +183,6 @@ For users' preferences, like dark mode and milestone/gantt/calendar default view
 
 5. Additionally in the students tab profile circles will be attached to every visible student which can be helpful for associating students and their profile circles later in the semester.
    ![Profile Circle in Action 3](images/profilecircleinaction3.png)
+
+6. Hovering a student's profile circle will display their name, additional info, and preffered contact method in a small tooltip. This should only be visible for students on the same team.
+   ![Profile Circle in Action 4](images/profilecircleinaction4.png)
