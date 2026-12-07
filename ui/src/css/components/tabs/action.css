@@ -4,11 +4,6 @@
   justify-content: flex-start;
 }
 
-.action-table-buttons {
-  font-size: 0.85rem;
-  padding: 9px 18px;
-}
-
 .ui.table tbody tr.action-row-clickable:hover > td {
   box-shadow:
     inset 0 1px 0 0 var(--text-primary),
@@ -30,11 +25,6 @@
 .action-profile {
   margin-left: 4px;
 }
-
-/* .action-row-highlight {
-  background: var(--bg-inprogress-action);
-  font-weight: bold;
-} */
 
 .action-row-highlight {
   box-shadow:
@@ -76,6 +66,35 @@
 
 .accordion-buttons-container-static {
   position: initial;
+}
+
+.action-table-buttons.accordion-buttons-container {
+  position: relative !important;
+  right: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  min-height: 2.4em;
+}
+
+.accordion-buttons-container.action-buttons-cell > * + * {
+  margin-left: -3px !important;
+}
+
+.action-buttons-cell {
+  box-sizing: border-box;
+  padding-right: 0.78em;
+}
+
+.action-buttons-cell > .ui.button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.action-buttons-cell .ui.button > .icon,
+.action-buttons-cell .ui.icon.button > .icon {
+  font-size: 0.85em;
 }
 
 .action-pop {

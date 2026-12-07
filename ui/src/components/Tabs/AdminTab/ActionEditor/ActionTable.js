@@ -87,7 +87,7 @@ export default function ActionTable(props) {
             {formatDateNoOffset(action.due_date)}
           </TableCell>
           <TableCell>
-            <div className="action-table-buttons">
+            <div className="accordion-buttons-container action-buttons-cell action-table-buttons">
               <ActionPanel
                 actionData={action}
                 semesterData={props.semesterData}

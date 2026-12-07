@@ -13,6 +13,8 @@
   color: var(--bg-primary);
   border-radius: var(--default-br);
   padding: var(--default-padding);
+  padding-bottom: 0%;
+  padding-right: 0%;
   margin-bottom: 0.25em;
 }
 
@@ -29,13 +31,14 @@
 
 .announcement .announcement-header * {
   margin: 0;
+  padding-right: 0.5em;
 }
 
 .announcement-container-wrapper {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   padding: var(--default-padding);
-  border-radius: var(--default-br);
+  border-radius: 0px;
 }
 
 /* Dark mode styles for Announcement */
