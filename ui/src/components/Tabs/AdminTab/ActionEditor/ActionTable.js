@@ -46,9 +46,9 @@ export default function ActionTable(props) {
     const now = new Date();
     const start = new Date(action.start_date);
     const due = new Date(action.due_date);
-    if (now > due) return "action-state-gray";
+    if (now > due) return "action-state-green";
     if (now >= start) return "action-state-yellow";
-    return "action-state-green";
+    return "action-state-gray";
   };
 
   // if there is no semester, then there are no actions
