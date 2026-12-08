@@ -24,7 +24,7 @@ VALUES
         NULL,
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":false, "milestone_view":true, "calendar_view":false}',
+        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-15 10:23:45'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-11-30 09:12:34')
         ),
@@ -66,7 +66,7 @@ VALUES
         NULL,
         '',
         'TRUE',
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-02-02 08:30:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-15 07:20:10')
         ),
@@ -80,7 +80,7 @@ VALUES
         NULL,
         '',
         'TRUE',
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-25 12:00:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-10 11:11:11')
         ),
@@ -94,7 +94,7 @@ VALUES
         NULL,
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
+        '{"additional_info":"Office hours: Mon 2-4 PM", "preferred_contact":{"method":"phone", "label":"", "value":"585-555-0101"}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-18 09:45:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-28 08:30:00')
         ),
@@ -108,7 +108,7 @@ VALUES
         NULL,
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
+        '{"additional_info":"Office hours: Tue 10 AM-12 PM", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-12 13:22:10'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-30 10:10:10')
         ),
@@ -122,7 +122,7 @@ VALUES
         NULL,
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
+        '{"additional_info":"Office hours: Wed 1-3 PM", "preferred_contact":{"method":"other", "label":"Slack", "value":"@laura.martin"}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-20 15:00:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-25 14:00:00')
         ),
@@ -136,7 +136,7 @@ VALUES
         NULL,
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"Office hours: Thu 3-5 PM", "preferred_contact":{"method":"phone", "label":"", "value":"585-555-0102"}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-05 11:11:11'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-15 10:10:10')
         ),
@@ -150,7 +150,7 @@ VALUES
         NULL,
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"Office hours: Fri 9-11 AM", "preferred_contact":{"method":"other", "label":"Microsoft Teams", "value":"Rachel Thompson"}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-28 17:30:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-10 16:00:00')
         ),
@@ -167,7 +167,7 @@ VALUES
         '1_groweasy',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
+        '{"additional_info":"Pronouns: she/her", "preferred_contact":{"method":"other", "label":"Discord", "value":"miku_h"}, "dark_mode":false, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-15 08:00:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-20 07:00:00')
         ),
@@ -181,7 +181,7 @@ VALUES
         '1_groweasy',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
+        '{"additional_info":"Free weekdays after 6 PM", "preferred_contact":{"method":"phone", "label":"", "value":"585-555-0103"}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-17 09:30:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-22 08:30:00')
         ),
@@ -195,7 +195,7 @@ VALUES
         '1_groweasy',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-19 10:45:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-24 09:45:00')
         ),
@@ -209,7 +209,7 @@ VALUES
         '1_groweasy',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-21 11:15:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-26 10:15:00')
         ),
@@ -223,7 +223,7 @@ VALUES
         '2_smartspark',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
+        '{"additional_info":"Pronouns: they/them", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-23 12:30:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-28 11:30:00')
         ),
@@ -237,7 +237,7 @@ VALUES
         '2_smartspark',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
+        '{"additional_info":"", "preferred_contact":{"method":"other", "label":"Snapchat", "value":"sonicspeed"}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-25 13:45:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-30 12:45:00')
         ),
@@ -251,7 +251,7 @@ VALUES
         '2_smartspark',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
+        '{"additional_info":"Busy on Wednesdays", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-27 14:00:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-02 13:00:00')
         ),
@@ -265,7 +265,7 @@ VALUES
         '2_smartspark',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
+        '{"additional_info":"", "preferred_contact":{"method":"phone", "label":"", "value":"585-555-0104"}, "dark_mode":false, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-29 15:15:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-04 14:15:00')
         ),
@@ -279,7 +279,7 @@ VALUES
         '3_techtitan',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
+        '{"additional_info":"Backend developer", "preferred_contact":{"method":"phone", "label":"", "value":"585-555-0105"}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-31 16:30:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-06 15:30:00')
         ),
@@ -293,7 +293,7 @@ VALUES
         '3_techtitan',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-02-02 17:45:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-08 16:45:00')
         ),
@@ -307,7 +307,7 @@ VALUES
         '3_techtitan',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
+        '{"additional_info":"", "preferred_contact":{"method":"other", "label":"Slack", "value":"@solid.snake"}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-02-04 18:00:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-10 17:00:00')
         ),
@@ -321,7 +321,7 @@ VALUES
         '3_techtitan',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
+        '{"additional_info":"Night owl, slow replies before noon", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-02-06 19:15:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-12 18:15:00')
         ),
@@ -336,7 +336,7 @@ VALUES
         '4_buzzboost',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
+        '{"additional_info":"Free Tuesday and Thursday afternoons", "preferred_contact":{"method":"phone", "label":"", "value":"585-555-0106"}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-13 08:30:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-18 07:30:00')
         ),
@@ -350,7 +350,7 @@ VALUES
         '4_buzzboost',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-15 09:45:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-20 08:45:00')
         ),
@@ -364,7 +364,7 @@ VALUES
         '4_buzzboost',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
+        '{"additional_info":"Pronouns: she/her", "preferred_contact":{"method":"other", "label":"Slack", "value":"@zelda"}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-17 10:00:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-22 09:00:00')
         ),
@@ -378,7 +378,7 @@ VALUES
         '4_buzzboost',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-19 11:15:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-24 10:15:00')
         ),
@@ -393,7 +393,7 @@ VALUES
         '11_vitavibe',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
         NULL,
         NULL
         ),
@@ -407,7 +407,7 @@ VALUES
         '11_vitavibe',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
+        '{"additional_info":"Can drive to sponsor visits", "preferred_contact":{"method":"phone", "label":"", "value":"585-555-0107"}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-23 13:45:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-28 12:45:00')
         ),
@@ -421,7 +421,7 @@ VALUES
         '11_vitavibe',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
+        '{"additional_info":"Lives on campus, free evenings", "preferred_contact":{"method":"other", "label":"Instagram", "value":"@peach.t"}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-25 14:00:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-30 13:00:00')
         ),
@@ -435,7 +435,7 @@ VALUES
         '11_vitavibe',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-27 15:15:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-02 14:15:00')
         ),
@@ -450,7 +450,7 @@ VALUES
         '5_profitpulse',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
+        '{"additional_info":"Full-stack, strongest in APIs", "preferred_contact":{"method":"other", "label":"Slack", "value":"@samus"}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-29 16:30:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-04 15:30:00')
         ),
@@ -464,7 +464,7 @@ VALUES
         '5_profitpulse',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-31 17:45:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-06 16:45:00')
         ),
@@ -478,7 +478,7 @@ VALUES
         '5_profitpulse',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
+        '{"additional_info":"Weekends work best", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-02-02 18:00:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-08 17:00:00')
         ),
@@ -492,7 +492,7 @@ VALUES
         '5_profitpulse',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
+        '{"additional_info":"", "preferred_contact":{"method":"phone", "label":"", "value":"585-555-0108"}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-02-04 19:15:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-10 18:15:00')
         ),
@@ -507,7 +507,7 @@ VALUES
         '6_nextwave',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
+        '{"additional_info":"", "preferred_contact":{"method":"other", "label":"Instagram", "value":"@lara.c"}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-13 08:30:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-18 07:30:00')
         ),
@@ -521,7 +521,7 @@ VALUES
         '6_nextwave',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
+        '{"additional_info":"Part-time job on Fridays", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-15 09:45:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-20 08:45:00')
         ),
@@ -535,7 +535,7 @@ VALUES
         '6_nextwave',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
+        '{"additional_info":"Pronouns: he/him", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-17 10:00:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-22 09:00:00')
         ),
@@ -549,7 +549,7 @@ VALUES
         '6_nextwave',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
+        '{"additional_info":"", "preferred_contact":{"method":"phone", "label":"", "value":"585-555-0109"}, "dark_mode":false, "gantt_view":true, "milestone_view":false, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-19 11:15:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-24 10:15:00')
         ),
@@ -564,7 +564,7 @@ VALUES
         '12_flexflow',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
+        '{"additional_info":"", "preferred_contact":{"method":"other", "label":"Discord", "value":"kratos_s"}, "dark_mode":true, "gantt_view":true, "milestone_view":false, "calendar_view":false}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-21 12:30:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-26 11:30:00')
         ),
@@ -578,7 +578,7 @@ VALUES
         '12_flexflow',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"Frontend and UI design", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-23 13:45:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-28 12:45:00')
         ),
@@ -592,7 +592,7 @@ VALUES
         '12_flexflow',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"Works Monday nights", "preferred_contact":{"method":"phone", "label":"", "value":"585-555-0110"}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-25 14:00:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-30 13:00:00')
         ),
@@ -606,7 +606,7 @@ VALUES
         '12_flexflow',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-27 15:15:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-02 14:15:00')
         ),
@@ -621,7 +621,7 @@ VALUES
         '7_carecraze',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"", "preferred_contact":{"method":"phone", "label":"", "value":"585-555-0111"}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-29 16:30:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-04 15:30:00')
         ),
@@ -635,7 +635,7 @@ VALUES
         '7_carecraze',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"Strongest in testing and QA", "preferred_contact":{"method":"other", "label":"Discord", "value":"vaporwave"}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-31 17:45:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-06 16:45:00')
         ),
@@ -649,7 +649,7 @@ VALUES
         '7_carecraze',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"Remote on Fridays, off campus", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-02-02 18:00:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-08 17:00:00')
         ),
@@ -663,7 +663,7 @@ VALUES
         '7_carecraze',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-02-04 19:15:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-10 18:15:00')
         ),
@@ -678,7 +678,7 @@ VALUES
         '8_dataforge',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"Available 12 to 4 PM", "preferred_contact":{"method":"other", "label":"Discord", "value":"pika_spark"}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-13 08:30:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-18 07:30:00')
         ),
@@ -692,7 +692,7 @@ VALUES
         '8_dataforge',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-15 09:45:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-20 08:45:00')
         ),
@@ -706,7 +706,7 @@ VALUES
         '8_dataforge',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"", "preferred_contact":{"method":"phone", "label":"", "value":"585-555-0112"}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-17 10:00:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-22 09:00:00')
         ),
@@ -720,7 +720,7 @@ VALUES
         '8_dataforge',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"Pronouns: they/them", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-19 11:15:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-24 10:15:00')
         ),
@@ -735,7 +735,7 @@ VALUES
         '9_ecoedge',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"At the gym most mornings", "preferred_contact":{"method":"phone", "label":"", "value":"585-555-0113"}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-21 12:30:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-26 11:30:00')
         ),
@@ -749,7 +749,7 @@ VALUES
         '9_ecoedge',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"QA and test automation", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-23 13:45:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-28 12:45:00')
         ),
@@ -763,7 +763,7 @@ VALUES
         '9_ecoedge',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"", "preferred_contact":{"method":"other", "label":"WhatsApp", "value":"585-555-0114"}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-25 14:00:00'),
         DATETIME(strftime('%Y', DATE('now', '-1 year')) || '-12-30 13:00:00')
         ),
@@ -777,11 +777,11 @@ VALUES
         '9_ecoedge',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-27 15:15:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-02 14:15:00')
         ),
-        
+
         (
         'sor8362',
         'Sora',
@@ -792,7 +792,7 @@ VALUES
         '10_trendtide',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"Pronouns: he/him", "preferred_contact":{"method":"other", "label":"Discord", "value":"sora_k"}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-29 16:30:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-04 15:30:00')
         ),
@@ -806,7 +806,7 @@ VALUES
         '10_trendtide',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-01-31 17:45:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-06 16:45:00')
         ),
@@ -820,7 +820,7 @@ VALUES
         '10_trendtide',
         '',
         0,
-        '{"additional_info":"", "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"Prefers meeting over video call", "preferred_contact":{"method":"phone", "label":"", "value":"585-555-0115"}, "dark_mode":true, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-02-02 18:00:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-08 17:00:00')
         ),
@@ -834,7 +834,7 @@ VALUES
         '10_trendtide',
         '',
         0,
-        '{"additional_info":"", "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
+        '{"additional_info":"", "preferred_contact":{"method":"email", "label":"", "value":""}, "dark_mode":false, "gantt_view":true, "milestone_view":true, "calendar_view":true}',
         DATETIME(strftime('%Y', DATE('now')) || '-02-04 19:15:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-10 18:15:00')
         );

@@ -53,7 +53,7 @@ VALUES
         '{"team_name":"DataForge", "email":"test"}',
         NULL,
         DATETIME('now', '-14 days'),
-        NULL
+        '{"note": "Team name was agreed on at our first meeting."}'
     ),
     (
         15,
@@ -135,7 +135,7 @@ VALUES
         '{"timeline":"Q1: Market research, Q2: Strategy development, Q3: Implementation, Q4: Review"}',
         'timeline_gs9947.pdf',
         DATETIME('now', '-2 days'),
-        NULL
+        '{"note": "Dates are tentative until the next team meeting."}'
     ),
     (
         17,
@@ -145,7 +145,7 @@ VALUES
         '{"timeline":"Q1: Market research, Q2: Strategy development, Q3: Implementation, Q4: Review"}',
         'timeline_cr8473.pdf',
         DATETIME('now', '-3 hours'),
-        NULL
+        '{"note": "Sorry this one is close to the wire!"}'
     ),
     -- report submission
     (
@@ -166,7 +166,7 @@ VALUES
         '{"report":"BuzzBoost final report"}',
         'report_lh7488.pdf',
         DATETIME('now', '-3 days'),
-        NULL
+        '{"note": "Added the charts we talked about."}'
     ),
     (
         18,
@@ -197,7 +197,7 @@ VALUES
         '{"roles":"Ryu: Project Lead, Ember: Designer, Chun: Developer, Sparkle: Analyst"}',
         'roles_rf9472.pdf',
         DATETIME('now', '-3 days'),
-        NULL
+        '{"note": "Roles may shift a bit as the project goes on."}'
     ),
     (
         22,
@@ -207,7 +207,7 @@ VALUES
         '{"roles":"Ryu: Project Lead, Ember: Designer, Chun: Developer, Sparkle: Analyst"}',
         'roles_ef9474.pdf',
         DATETIME('now', '-1 days'),
-        NULL
+        '{"note": "Submitted on behalf of the student by me (the coach)"}'
     ),
     (
         22,
@@ -217,7 +217,7 @@ VALUES
         '{"roles":"Zelda: Project Lead, Link: Designer, Glimmer: Developer, Comet: Analyst"}',
         'roles_zh7558.pdf',
         DATETIME('now', '-10 hours'),
-        NULL
+        '{"note": "Everyone signed off on these roles."}'
     ),
     -- Midterm Peer Evaluation Form
     (
@@ -435,7 +435,7 @@ VALUES
         '{"proposal":"CareCraze patient dashboard proposal"}',
         'proposal_aeg836.pdf',
         DATETIME('now', '-6 days'),
-        NULL
+        '{"note": "First draft, happy to revise after feedback."}'
     ),
     (
         16,
@@ -455,7 +455,7 @@ VALUES
         '{"timeline":"CareCraze sprint milestones: dashboard, API, integration, testing"}',
         'timeline_carecraze.pdf',
         DATETIME('now', '-3 days'),
-        NULL
+        '{"note": "Testing window might need to be longer."}'
     ),
     (
         18,
@@ -485,7 +485,7 @@ VALUES
         '{"report":"CareCraze test coverage and compliance report"}',
         'report_vw9474.pdf',
         DATETIME('now', '-10 hours'),
-        NULL
+        '{"note": "Coverage numbers are from the latest test run."}'
     ),
     (
         19,
@@ -495,7 +495,7 @@ VALUES
         '{"survey":"CareCraze patient and clinician survey results"}',
         'survey_carecraze.csv',
         DATETIME('now', '-38 hours'),
-        NULL
+        '{"note": "A few late survey responses are not included yet."}'
     ),
     (
         20,
@@ -525,7 +525,7 @@ VALUES
         '{"analysis":"CareCraze analysis of healthcare portal competitors"}',
         'analysis_carecraze.pdf',
         DATETIME('now', '-5 hours'),
-        NULL
+        '{"note": "Focused on the closest competitors for now."}'
     ),
     (
         24,
@@ -535,7 +535,7 @@ VALUES
         '{"risks":"CareCraze patient privacy, integration, and schedule risks"}',
         'risks_carecraze.pdf',
         DATETIME('now', '-4 hours'),
-        NULL
+        '{"note": "Please take a close look at the privacy section."}'
     ),
     (
         25,
@@ -585,7 +585,7 @@ VALUES
         '{"Meeting_Location":"CareCraze project room","Meeting_Date_Time":"Next Tuesday at 2:00 PM"}',
         NULL,
         DATETIME('now', '-90 minutes'),
-        NULL
+        '{"note": "Can move the time if it clashes with anyone."}'
     ),
 
     
@@ -609,7 +609,7 @@ VALUES
         '{"proposal":"GrowEasy project proposal"}',
         'proposal_groweasy_user1.pdf',
         strftime('%Y', DATE('now', '-1 year')) || '-02-01',
-        NULL
+        '{"note": "Excited to get started on this one!"}'
     ),
     (
         3,
@@ -619,7 +619,7 @@ VALUES
         '{"timeline":"GrowEasy project timeline"}',
         'timeline_groweasy_user1.pdf',
         strftime('%Y', DATE('now', '-1 year')) || '-02-15',
-        NULL
+        '{"note": "Left some buffer time before finals."}'
     ),
     (
         4,
@@ -639,7 +639,7 @@ VALUES
         '{"survey":"GrowEasy market research"}',
         'survey_groweasy_user1.pdf',
         strftime('%Y', DATE('now', '-1 year')) || '-03-15',
-        NULL
+        '{"note": "Got more responses than we expected."}'
     ),
     (
         6,
@@ -679,7 +679,7 @@ VALUES
         '{"analysis":"GrowEasy competitor analysis"}',
         'analysis_groweasy_user1.pdf',
         strftime('%Y', DATE('now', '-1 year')) || '-05-15',
-        NULL
+        '{"note": "Might add one more competitor later."}'
     ),
     (
         10,
@@ -689,7 +689,7 @@ VALUES
         '{"risks":"GrowEasy risk assessment"}',
         'risks_groweasy_user1.pdf',
         strftime('%Y', DATE('now', '-1 year')) || '-06-01',
-        NULL
+        '{"note": "Budget is the biggest risk in my opinion."}'
     ),
     (
         11,
@@ -719,7 +719,7 @@ VALUES
         '{"presentation":"GrowEasy final presentation"}',
         'presentation_groweasy_user1.pdf',
         strftime('%Y', DATE('now', '-1 year')) || '-07-15',
-        NULL
+        '{"note": "Final slides, we made it!"}'
     ),
     (
         13,
@@ -739,7 +739,7 @@ VALUES
         '{"presentation":"GrowEasy final presentation"}',
         'presentation_groweasy_user1.pdf',
         strftime('%Y', DATE('now', '-1 year')) || '-07-17',
-        NULL
+        '{"note": "Same deck as the rest of the team."}'
     ),
     (
         13,
@@ -828,7 +828,7 @@ VALUES
         '{"proposal":"SmartSpark project proposal"}',
         'proposal_smartspark_user1.pdf',
         strftime('%Y', DATE('now', '-1 year')) || '-01-21',
-        NULL
+        '{"note": "Open to suggestions on the scope."}'
     ),
     (
         3,
@@ -848,7 +848,7 @@ VALUES
         '{"report":"SmartSpark interim report"}',
         'report_smartspark_user1.pdf',
         strftime('%Y', DATE('now', '-1 year')) || '-02-20',
-        NULL
+        '{"note": "Section 3 is still a little rough."}'
     ),
     (
         5,
@@ -878,7 +878,7 @@ VALUES
         '{"feedback":"SmartSpark prototype feedback"}',
         'feedback_smartspark_coach.pdf',
         strftime('%Y', DATE('now', '-1 year')) || '-03-04',
-        NULL
+        '{"note": "Nice prototype, see the attached comments."}'
     ),
     (
         8,
@@ -888,7 +888,7 @@ VALUES
         '{"roles":"SmartSpark team roles"}',
         'roles_smartspark_user1.pdf',
         strftime('%Y', DATE('now', '-1 year')) || '-03-05',
-        NULL
+        '{"note": "Swapped two roles since our first meeting."}'
     ),
     (
         9,
@@ -908,7 +908,7 @@ VALUES
         '{"risks":"SmartSpark risk assessment"}',
         'risks_smartspark_user1.pdf',
         strftime('%Y', DATE('now', '-1 year')) || '-03-20',
-        NULL
+        '{"note": "Added a backup plan for each major risk."}'
     ),
     (
         11,
@@ -918,7 +918,7 @@ VALUES
         '{"marketing":"SmartSpark marketing plan"}',
         'marketing_smartspark_user1.pdf',
         strftime('%Y', DATE('now', '-1 year')) || '-03-21',
-        NULL
+        '{"note": "Social media plan could use a second look."}'
     ),
     (
         12,
@@ -928,7 +928,7 @@ VALUES
         '{"financials":"SmartSpark financial projections"}',
         'financials_smartspark_user1.pdf',
         strftime('%Y', DATE('now', '-1 year')) || '-04-17',
-        NULL
+        '{"note": "Numbers are estimates for now."}'
     ),
     (
         13,
@@ -1039,7 +1039,7 @@ VALUES
         DATE(
             strftime('%Y', DATE('now', '-1 year')) || '-06-03'
         ),
-        NULL
+        '{"note": "Milestones are spaced two weeks apart."}'
     ),
     (
         4,
@@ -1063,7 +1063,7 @@ VALUES
         DATE(
             strftime('%Y', DATE('now', '-1 year')) || '-06-05'
         ),
-        NULL
+        '{"note": "Raw responses available if needed."}'
     ),
     (
         6,
@@ -1075,7 +1075,7 @@ VALUES
         DATE(
             strftime('%Y', DATE('now', '-1 year')) || '-06-06'
         ),
-        NULL
+        '{"note": "Submitted on behalf of the student by me (the coach)"}'
     ),
     (
         7,
@@ -1111,7 +1111,7 @@ VALUES
         DATE(
             strftime('%Y', DATE('now', '-1 year')) || '-06-09'
         ),
-        NULL
+        '{"note": "Compared the three most similar products."}'
     ),
     (
         10,
@@ -1135,7 +1135,7 @@ VALUES
         DATE(
             strftime('%Y', DATE('now', '-1 year')) || '-06-11'
         ),
-        NULL
+        '{"note": "Might trim the budget section later..."}'
     ),
     (
         12,
@@ -1147,7 +1147,7 @@ VALUES
         DATE(
             strftime('%Y', DATE('now', '-1 year')) || '-06-12'
         ),
-        NULL
+        '{"note": "Double checked the totals this time."}'
     ),
     (
         13,
@@ -1252,7 +1252,7 @@ VALUES
         DATE(
             strftime('%Y', DATE('now', '-1 year')) || '-07-02'
         ),
-        NULL
+        '{"note": "Revised after our kickoff chat."}'
     ),
     (
         3,
@@ -1276,7 +1276,7 @@ VALUES
         DATE(
             strftime('%Y', DATE('now', '-1 year')) || '-07-04'
         ),
-        NULL
+        '{"note": "Progress is on track so far."}'
     ),
     (
         5,
@@ -1312,7 +1312,7 @@ VALUES
         DATE(
             strftime('%Y', DATE('now', '-1 year')) || '-07-07'
         ),
-        NULL
+        '{"note": "Good work, let us go over this at the next check-in."}'
     ),
     (
         8,
@@ -1324,7 +1324,7 @@ VALUES
         DATE(
             strftime('%Y', DATE('now', '-1 year')) || '-07-08'
         ),
-        NULL
+        '{"note": "Submitted on behalf of the student by me (the coach)"}'
     ),
     (
         9,
@@ -1348,7 +1348,7 @@ VALUES
         DATE(
             strftime('%Y', DATE('now', '-1 year')) || '-07-10'
         ),
-        NULL
+        '{"note": "Schedule risk is the main one to watch."}'
     ),
     (
         11,
@@ -1360,7 +1360,7 @@ VALUES
         DATE(
             strftime('%Y', DATE('now', '-1 year')) || '-07-11'
         ),
-        NULL
+        '{"note": "Let me know if this needs more detail."}'
     ),
     (
         12,
@@ -1372,7 +1372,7 @@ VALUES
         DATE(
             strftime('%Y', DATE('now', '-1 year')) || '-07-12'
         ),
-        NULL
+        '{"note": "Spreadsheet formulas were checked twice."}'
     ),
     (
         13,
