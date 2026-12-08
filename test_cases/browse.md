@@ -36,6 +36,9 @@
 9. Some projects will have an award associated with it. If a project has one award, then there should be an award ribbon under the project title in the award's configured color. If it has two awards, a ribbon for each award should display on top of each other. If the user navigates to the "Admin" tab, opens the "Archive" accordion, and updates the award tags on a project, then the ribbons should update on the carousel.
    ![Browse All Projects 8](images/browseallprojects8.png)
 
+10. When the site is in dark mode (which can be triggered by either changing the browser settings to dark mode or logging in and then clicking the back button), the styling should update accordingly.
+    ![Browse All Projects 9](images/browseallprojects9.png)
+
 ## Filtering
 
 1. When the user clicks on the Terms dropdown, all available project semesters should appear as options, which are all checked by default. Checking or unchecking should update the results so that all displayed projects were active during at least one of the checked terms.

@@ -32,6 +32,9 @@
    ![Featured Projects 21](images/featuredprojects21.png)
    ![Featured Projects 22](images/featuredprojects22.png)
 
+8. When the site is in dark mode (which can be triggered by either changing the browser settings to dark mode or logging in and then clicking the back button), the styling should update accordingly.
+   ![Featured Projects 23](images/featuredprojects23.png)
+
 ## Description
 
 1. Under the featured project carousel is a black area with a description of the course as well as a button for submitting a project proposal. If the screen width is larger than 768px, this should display as a left and right content area.
@@ -83,3 +86,7 @@
 6. If the user shortens the screen to shorter than 768px, the black bar should disappear and a hamburger icon should display on the top right corner. Clicking the icon should open a sidebar menu containing Home, Projects, Sponsor a Project, Profile, and Sign In.
    ![Header 6](images/header6.png)
    ![Header 7](images/header7.png)
+
+7. When the screen is shortened to less than 1200px while in dark mode, the header and sidebar should be styled accordingly.
+   ![Header 8](images/header8.png)
+   ![Header 9](images/header9.png)
