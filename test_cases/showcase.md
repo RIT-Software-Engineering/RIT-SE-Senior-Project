@@ -20,6 +20,8 @@
 3. If the user is on the very last slide and clicks on the right arrow, then the first slide should display with the pagination updating to 1 of total.
 
 4. If the user logs in as an admin, navigates to the "Admin" tab, opens the "Archive" accordion, and changes the "featured" tag on a project, then the total number of featured projects listed under the carousel should update.
+   ![Featured Projects 3](images/featuredprojects3.png)
+   ![Featured Projects 19](images/featuredprojects19.png)
 
 5. If the user shortens the screen to shorter than 1200px, only one featured project should display.
    ![Featured Projects 20](images/featuredprojects20.png)
@@ -36,9 +38,10 @@
    ![Description 1](images/description1.png)
 
 2. When the user clicks on the "Sponsor a Project" button, they should be taken to the project proposal form.
+   ![Description 2](images/description2.png)
 
 3. If the user shortens the screen width to shorter than 768px, the left and right content areas should stack on top of each other with the text adjusting to the screen width.
-   ![Description 2](images/description2.png)
+   ![Description 3](images/description3.png)
 
 ## Current Projects
 
@@ -54,10 +57,11 @@
 4. If the user shortens the screen to between 850px and 1200px, two current projects should display.
    ![Current Projects 4](images/currentprojects4.png)
 
-5. If the user shortens the screen to 1200px or shorter, the current project number and total number of projects should update to the current project number out of the total number of projects. When the user widens their screen again, it should return to being the current slide number out of the total number of slides.
+5. If the user shortens the screen to 1200px or shorter, the current project number and total number of projects should update to the current project number out of the total number of slides. When the user widens their screen again, it should return to being the current slide number out of the new total number of slides.
+   ![Current Projects 5](images/currentprojects5.png)
 
 6. If the user navigates to the last slide with the total number of current projects being indivisible by three, only the last one or two projects should display rather than the carousel completely wrapping around.
-   ![Current Projects 5](images/currentprojects5.png)
+   ![Current Projects 6](images/currentprojects6.png)
 
 ## Header
 
@@ -65,11 +69,17 @@
    ![Header 1](images/header1.png)
 
 2. Clicking on the Home button should simply keep the user on the landing page.
+   ![Header 2](images/header2.png)
 
 3. Clicking on the All Projects button should take the user to the Browse All Projects page.
+   ![Header 3](images/header3.png)
 
 4. Clicking on the Sponsor A Project button should take the user to the info page titled "Become a Project Sponsor".
+   ![Header 4](images/header4.png)
 
 5. Clicking on Sign In should open a modal for the user to sign in.
+   ![Header 5](images/header5.png)
 
 6. If the user shortens the screen to shorter than 768px, the black bar should disappear and a hamburger icon should display on the top right corner. Clicking the icon should open a sidebar menu containing Home, Projects, Sponsor a Project, Profile, and Sign In.
+   ![Header 6](images/header6.png)
+   ![Header 7](images/header7.png)
