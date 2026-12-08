@@ -36,7 +36,7 @@ const PRESERVE_FILES = [
   "resource/archivePosters/dummy/aerosim_thumb.png",
   "resource/archivePosters/dummy/signbridge_thumb.png",
   "resource/archivePosters/dummy/roboarm_thumb.png",
-  "resource/archivePosters/dummy/biobank_thumb.png",
+  "resource/archivePosters/dummy/biobanks_thumb.png",
   "resource/archivePosters/dummy/questforge_thumb.png",
   "resource/archivePosters/dummy/grantpulse_thumb.png",
   "resource/archivePosters/dummy/hydroguard_thumb.png",
