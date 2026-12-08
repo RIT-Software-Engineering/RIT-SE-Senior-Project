@@ -9,6 +9,7 @@ import {
   Icon,
 } from "semantic-ui-react";
 import StudentRow from "./StudentRow";
+import "../../../css/utils/responsive.css";
 
 export default function StudentTeamTable(props) {
   let tableHeaderCells = [];
@@ -105,7 +106,7 @@ export default function StudentTeamTable(props) {
   }
 
   const table = (
-    <Table sortable stackable className="stackable-hide-header">
+    <Table stackable className="stackable-hide-header">
       <TableHeader>
         <TableRow key="studentTeamTableHeaders">
           {tableHeaderCells}

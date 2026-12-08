@@ -21,7 +21,7 @@
 
   --text-primary: #333;
 
-  --gantt-today: #f76902;
+  --branding-primary: #f76902;
   --gantt-weekend: #eeeeee;
   --action-bar-proposal-yellow: #ffc107;
   --action-bar-proposal-red: #fd2723;
@@ -62,7 +62,7 @@
 
   --text-primary: white;
 
-  --gantt-today: #ff9800;
+  --branding-primary: #f76902;
   --action-bar-proposal-yellow: #ffc107;
   --action-bar-proposal-red: #f44336;
   --action-bar-proposal-blue: #2196f3;

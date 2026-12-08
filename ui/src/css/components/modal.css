@@ -28,6 +28,20 @@ a.ui.button {
   border-color: #767676 transparent transparent;
 }
 
+.ui.modal.exemplary-modal {
+  z-index: 1101 !important;
+}
+
+.ui.dimmer:has(> .ui.modal.exemplary-modal) {
+  z-index: 1100 !important;
+}
+
+.ui.dimmer:has(> .ui.modal.exemplary-modal),
+.ui.dimmer:has(> .ui.modal.unsaved-modal),
+.ui.dimmer:has(> .ui.modal.submission-status-modal) {
+  z-index: 2000 !important;
+}
+
 /* Dark mode styles for pagination */
 .dark-mode .ui.sortable.table thead th:hover {
   color: var(--text-primary);
@@ -443,34 +457,6 @@ html body .ui.page.modals.dimmer > .ui.modal.your-custom-modal {
   bottom: auto !important;
   width: auto !important;
   max-width: 80vw !important;
-}
-
-/* Fix light mode modal positioning */
-body:not(.dark-mode) .ui.dimmer > .ui.modal {
-  position: fixed !important;
-  left: 50% !important;
-  top: 50% !important;
-  transform: translate(-50%, -50%) !important;
-  margin: 0 !important;
-}
-
-/* Fix for sticky modals in light mode (ActionModal, etc) */
-body:not(.dark-mode) .ui.modal.sticky {
-  position: fixed !important;
-  top: 5vh !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  margin: 0 !important;
-  max-height: 90vh !important;
-}
-
-/* Fix for modals in light mode (SubmissionViewer) */
-body:not(.dark-mode) .ui.dimmer > .ui.modal.exemplary-modal {
-  position: absolute !important;
-  top: 40px !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  margin: 0 !important;
 }
 
 /* Ensure small modals center properly in light mode */

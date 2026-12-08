@@ -107,9 +107,9 @@ export default function ArchiveTable(props) {
               let members = `${project.members}`;
               let sponsor = `${project.sponsor}`;
               let tags = [
-                project.featured ? "featured" : null,
-                project.creative ? "creative" : null,
-                project.outstanding ? "outstanding" : null,
+                project.featured ? "Featured" : null,
+                project.creative ? "Creative" : null,
+                project.outstanding ? "Outstanding" : null,
               ];
               return (
                 <TableRow

@@ -21,12 +21,14 @@ import {
 } from "../../util/functions/constants";
 import ProjectViewerModal from "./ProjectViewerModal";
 import WebsiteViewerModal from "./WebsiteViewerModal";
+import HoverButton from "../../util/components/HoverButton";
 import { isSemesterActive } from "../../util/functions/utils";
 import { UserContext } from "../../util/functions/UserContext";
 import { canEditProject } from "../../util/functions/projectPermissions";
 import "./../../../css/components/proposal.css";
 import "./../../../css/containers/accordion.css";
 import "./../../../css/components/modal.css";
+import "./../../../css/utils/responsive.css";
 
 const COLUMNS = {
   SEMESTER: "semester",
@@ -135,56 +137,42 @@ export default function Proposals(props) {
           rowColor = "project-row-gray";
           break;
       }
+
+      const canEdit =
+        !props.requireMembershipCheck ||
+        projectPermissions[proposal.project_id] ||
+        userContext.user?.role === USERTYPES.ADMIN;
+
       return (
         <TableRow className={rowColor} key={idx}>
           <TableCell>{semesterMap[proposal.semester]}</TableCell>
           <TableCell>{proposal.display_name || proposal.title}</TableCell>
           <TableCell>
             <span className="mobile-only-label">Status: </span>{" "}
-            {proposal.status}
+            {_.startCase(proposal.status)}
           </TableCell>
           <TableCell>
             <div className="accordion-buttons-container project-buttons">
               {props.viewOnly ? (
                 <>
-                  <Popup
-                    content="View"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <span>
-                        <ProjectViewerModal
-                          project={proposal}
-                          semesterMap={semesterMap}
-                        />
-                      </span>
-                    }
-                  />
-                  <Popup
-                    content="View public display"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <span>
-                        <WebsiteViewerModal project={proposal} />
-                      </span>
-                    }
-                  />
-                  <Popup
-                    content="Download PDF"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <a
-                        href={`${config.url.API_GET_PROPOSAL_PDF}?project_id=${proposal.project_id}`}
-                        className="ui icon button"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <Icon name="download" />
-                      </a>
-                    }
-                  />
+                  <HoverButton content="View">
+                    <ProjectViewerModal
+                      project={proposal}
+                      semesterMap={semesterMap}
+                    />
+                  </HoverButton>
+
+                  <HoverButton content="Download Original Project Submission PDF">
+                    <a
+                      href={`${config.url.API_GET_PROPOSAL_PDF}?project_id=${proposal.project_id}`}
+                      className="ui icon button"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <Icon name="download" />
+                    </a>
+                  </HoverButton>
+
                   <ProjectArchivePanel
                     viewOnly={props.viewOnlyArchive}
                     project={proposal}
@@ -195,72 +183,65 @@ export default function Proposals(props) {
                         : undefined
                     }
                   />
+
+                  <HoverButton content="View Public Project Profile">
+                    <WebsiteViewerModal project={proposal} />
+                  </HoverButton>
                 </>
               ) : (
                 <>
-                  <Popup
-                    content="View Public Display"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <span>
-                        <ProjectViewerModal
-                          project={proposal}
-                          semesterMap={semesterMap}
-                        />
-                      </span>
-                    }
-                  />
-                  <Popup
-                    content="View Archive"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <span>
-                        <WebsiteViewerModal project={proposal} />
-                      </span>
-                    }
-                  />
-                  <Popup
-                    content="Download PDF"
-                    className="universal-tooltip"
-                    position="top center"
-                    trigger={
-                      <a
-                        href={`${config.url.API_GET_PROPOSAL_PDF}?project_id=${proposal.project_id}`}
-                        className="ui icon button"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <Icon name="download" />
-                      </a>
-                    }
-                  />
-                  {(!props.requireMembershipCheck ||
-                    projectPermissions[proposal.project_id] ||
-                    userContext.user?.role === USERTYPES.ADMIN) && (
-                    <Popup
-                      content="Edit Project"
-                      className="universal-tooltip"
-                      position="top center"
-                      trigger={
-                        <span>
-                          <ProjectEditorModal
-                            viewOnly={props.viewOnly}
-                            project={proposal}
-                            semesterData={props.semesterData}
-                            activeCoaches={props.activeCoaches}
-                            activeSponsors={props.activeSponsors}
-                            callback={props.callback}
-                          />
-                        </span>
-                      }
+                  <HoverButton content="View">
+                    <ProjectViewerModal
+                      project={proposal}
+                      semesterMap={semesterMap}
+                    />
+                  </HoverButton>
+
+                  <HoverButton content="Download Original Project Submission PDF">
+                    <a
+                      href={`${config.url.API_GET_PROPOSAL_PDF}?project_id=${proposal.project_id}`}
+                      className="ui icon button"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <Icon name="download" />
+                    </a>
+                  </HoverButton>
+
+                  {canEdit && (
+                    <ProjectArchivePanel
+                      viewOnly={props.viewOnlyArchive}
+                      project={proposal}
+                      isCandidateProject={props.isCandidateProject}
+                      canEditProject={Boolean(canEdit)}
                     />
                   )}
+
+                  <HoverButton content="View Archive">
+                    <WebsiteViewerModal project={proposal} />
+                  </HoverButton>
                 </>
               )}
             </div>
           </TableCell>
+          {!props.viewOnly && (
+            <TableCell>
+              <div className="accordion-buttons-container project-buttons">
+                {canEdit && (
+                  <HoverButton content="Edit Project">
+                    <ProjectEditorModal
+                      viewOnly={props.viewOnly}
+                      project={proposal}
+                      semesterData={props.semesterData}
+                      activeCoaches={props.activeCoaches}
+                      activeSponsors={props.activeSponsors}
+                      callback={props.callback}
+                    />
+                  </HoverButton>
+                )}
+              </div>
+            </TableCell>
+          )}
         </TableRow>
       );
     });
@@ -276,7 +257,7 @@ export default function Proposals(props) {
 
   const table = () => {
     return (
-      <Table sortable stackable className="stackable-hide-header">
+      <Table stackable className="stackable-hide-header">
         <TableHeader>
           <TableRow>
             <TableHeaderCell
@@ -309,9 +290,8 @@ export default function Proposals(props) {
             >
               Status
             </TableHeaderCell>
-            <TableHeaderCell>
-              {props.viewOnly ? "Current/Original" : "Edit/Original"}
-            </TableHeaderCell>
+            <TableHeaderCell>View/Manage</TableHeaderCell>
+            {!props.viewOnly && <TableHeaderCell>Edit</TableHeaderCell>}
           </TableRow>
         </TableHeader>
         <TableBody>{renderProposals()}</TableBody>
