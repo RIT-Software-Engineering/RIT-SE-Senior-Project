@@ -596,6 +596,10 @@ body.dark-mode .ui.dimmer > .ui.modal.unsaved-modal {
 }
 
 .ui.modal .close.icon {
+  color: #000;
+}
+
+.dark-mode .ui.modal .close.icon {
   color: #fff !important;
 }
 

@@ -75,7 +75,7 @@ function Header() {
     return (
       <>
         <div id="nav-buttons" className="ui right floated buttons">
-          {!signedIn && (
+          {
             <>
               <Button
                 className="ui button"
@@ -102,7 +102,7 @@ function Header() {
                 SPONSOR A PROJECT
               </Button>
             </>
-          )}
+          }
         </div>
       </>
     );
@@ -160,9 +160,6 @@ function Header() {
     <>
       <div id="header">
         <div id="navbar">
-          {signedIn && (
-            <span style={{ paddingLeft: "1em" }}>{uiConfig.app.name}</span>
-          )}
           {renderNavButtons()}
           <ProfileModal
             open={profileModalOpen}
@@ -174,7 +171,7 @@ function Header() {
         <div className="header-nav">
           <img
             src={darkMode ? SELogoDarkMode : SELogoLightMode}
-            alt="Department of Software Engineering"
+            alt={uiConfig.app.orgName}
             className="header-dark"
             href={"/"}
             onClick={() => {

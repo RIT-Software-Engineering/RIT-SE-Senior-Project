@@ -77,6 +77,11 @@
   text-underline-offset: 5px;
 }
 
+#navbar .ui.button .icon {
+  display: inline-block;
+  text-decoration: none;
+}
+
 #navbar .ui.button-secondary {
   color: white;
   background-color: #f76902;

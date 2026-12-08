@@ -96,8 +96,8 @@
    ![Featured Projects 1](images/featuredprojects1.png)
    ![Featured Projects 2](images/featuredprojects2.png)
 
-2. There is an additional page that displays all featured projects under the Projects tab as well if more examples are desired.
-   ![Featured Projects 3](images/featuredprojects3.png)
+2. There is an additional page that displays all featured projects under the All Projects tab as well if more examples are desired.
+   ![Header 3](images/header3.png)
 
 3. To create these public facing feature websites we must sign in as either an active [student](authentication.md#validating-student-sign-in) who is in a project, a [coach](authentication.md#validating-coach-sign-in) who is coaching a project, and or as an [admin](authentication.md#validating-admin-sign-in) who can see all projects. First let us sign in as a student with a project and navigate to the projects tab.
    ![Featured Projects 4](images/featuredprojects4.png)
@@ -135,7 +135,7 @@
 13. This view should align with the public facing one which is visible to everyone from the homepage after pressing on the “Projects” page in the top right.
     ![Featured Projects 17](images/featuredprojects17.png)
     ![Featured Projects 18](images/featuredprojects18.png)
-    ![Featured Projects 19](images/featuredprojects19.png)
+    ![Featured Projects 16](images/featuredprojects16.png)
 
 14. Admins have additional functionality in the [archive editor](admin.md#archive-editor).
 

@@ -144,18 +144,8 @@ select.dropdown--orange {
   border: 1px solid #7c878e !important;
   border-radius: 0 !important;
   font-size: 15px;
-  width: 310px;
+  width: 390px;
   height: 40px;
-}
-
-.search-bar .ui.button {
-  background-color: #f76902;
-  border-radius: 0 !important;
-  color: white;
-  width: 80px;
-  height: 40px;
-  font-size: 15px;
-  justify-content: center;
 }
 
 .project-pagination {
