@@ -77,8 +77,8 @@ function HomePage() {
                 : 0,
         scale: index === 1 || featuredProjectsPerSlide === 1 ? 1 : 0.9,
         transition: {
-          duration: 0.55,
-          ease: [0.4, 0.8, 0.4, 1],
+          duration: 0.65,
+          ease: [0.25, 1, 0.5, 1],
         },
       };
     },
@@ -91,8 +91,8 @@ function HomePage() {
         rotateY: direction === 1 ? 90 : -90,
         scale: index != 1 || featuredProjectsPerSlide === 1 ? 1.5 : 0.9,
         transition: {
-          duration: 0.4,
-          ease: [0.4, 0.8, 0.4, 1],
+          duration: 0.5,
+          ease: [0.25, 1, 0.5, 1],
         },
       };
     },

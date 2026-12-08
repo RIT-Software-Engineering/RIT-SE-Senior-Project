@@ -1,7 +1,8 @@
 const uiConfig = {
   app: {
-    name: "Senior Project Portal",
-    orgName: "Department of Software Engineering",
+    name: "Senior Project",
+    orgName: "RIT Software Engineering",
+    departmentName: "Golisano College of Computing & Information Sciences",
     url: {
       API_GET_HTML: "/api/getHtml",
     },
@@ -49,29 +50,30 @@ const uiConfig = {
       name: "Excellence",
       sqlName: "outstanding",
       color: "#009CBD",
-      textColor: "#000"
+      textColor: "#000",
     },
     Creativity: {
       name: "Creativity",
       sqlName: "creative",
       color: "#F6BE00",
-      textColor: "#000"
-    }
+      textColor: "#000",
+    },
   },
-  terms: { //based on zero-indexing
+  terms: {
+    //based on zero-indexing
     spring: {
       start: 0,
-      end: 4
+      end: 4,
     },
     summer: {
       start: 4,
-      end: 7
+      end: 7,
     },
     fall: {
       start: 7,
-      end: 11
-    }
-  }
+      end: 11,
+    },
+  },
 };
 
 export default uiConfig;

@@ -253,7 +253,7 @@ VALUES
   "<div id='bringMeDownSignedIn' class='ui container stackable grid'>
       <div class='three column row'>
           <div class='column'>
-              <img src='/assets/logo.jpg' alt='Logo' style='max-width:200px; width:100%; height:auto;' />
+              <img src='/assets/logo.jpg' alt={uiConfig.app.departmentName} style='max-width:200px; width:100%; height:auto;' />
           </div>
           <div class='column'>
               <p>
