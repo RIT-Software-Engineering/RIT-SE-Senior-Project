@@ -48,7 +48,7 @@ export default function GanttChart(props) {
   const [selectedTimeSpan, setSelectedTimeSpan] = React.useState(
     semesterActive ? "week" : "project",
   );
-  let sidebarWidth = isMobile() ? 0 : 200; // sticky text left - 200px is fixed sidebar width
+  let sidebarWidth = 0;
 
   useEffect(() => {
     if (semesterActive && firstAction) {
@@ -264,21 +264,7 @@ export default function GanttChart(props) {
   );
 
   // Show or hide sidebar according to if the user is on mobile or not
-  let containerClassname;
-  let ganttSideContainer;
-  if (isMobile()) {
-    // If it is a mobile device allow 0px col size using "gantt no-sidebar" style
-    // and set sidebar size to 0px
-    containerClassname = "gantt no-sidebar";
-    ganttSideContainer = <div className="sidebar-container empty"></div>;
-  } else {
-    // If it isn't mobile just use the default "gantt" style with a
-    // min 200px size to allow for the sidebar and add in the sidebar
-    containerClassname = "gantt";
-    ganttSideContainer = (
-      <div className="sidebar-container">{leftSideRows}</div>
-    );
-  }
+  const containerClassname = "gantt no-sidebar";
 
   // ---------------- RENDER ------------------
   return (
@@ -323,7 +309,6 @@ export default function GanttChart(props) {
               "%",
           }}
         >
-          {ganttSideContainer}
           {ganttContainer}
         </div>
       </div>

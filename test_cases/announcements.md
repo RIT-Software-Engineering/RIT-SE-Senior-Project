@@ -28,7 +28,7 @@ In the portal, announcements and break periods can be made by [admins](authentic
    ![Creating an Announcement 4](images/creatingannouncement4.png)
 
 6. Coaches should also be able to see student announcements, verify this by signing in or mock-signing, as a corresponding Coach.
-   ![Creating an Announcement 5](images/creatingannouncement5.png)
+   ![Creating an Announcement 5](images/creatingannouncement4.png)
 
 7. Now if we edit the [announcement](#editing), and change the “Action Target” to “Coach Announcement”, we can see that the announcement is no longer visible to students, but is still visible to coaches.
 

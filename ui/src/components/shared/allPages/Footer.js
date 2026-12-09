@@ -45,7 +45,7 @@ function Footer() {
             <div className="column">
               <img
                 src={collegeLogo}
-                alt="Golisano College of Computing & Information Sciences"
+                alt={uiConfig.app.departmentName}
                 className="footer-college-logo"
               />
             </div>

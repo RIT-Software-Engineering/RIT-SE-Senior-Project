@@ -46,7 +46,7 @@
 .header-divider {
   width: 100vw;
   height: 0.5em;
-  background-color: var(--gantt-today);
+  background-color: var(--branding-primary);
 }
 
 #navbar {
@@ -75,6 +75,11 @@
   outline: none;
   text-decoration: underline 3px;
   text-underline-offset: 5px;
+}
+
+#navbar .ui.button .icon {
+  display: inline-block;
+  text-decoration: none;
 }
 
 #navbar .ui.button-secondary {

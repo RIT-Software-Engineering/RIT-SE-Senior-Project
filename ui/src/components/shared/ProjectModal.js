@@ -49,8 +49,15 @@ function ProjectModal({ project, open, onClose }) {
 
   const mediaItems = [
     project.poster_thumb
-      ? { type: "image", src: `${basePosterURL}${project.poster_thumb}` }
-      : { type: "image", src: uiConfig.logoPath },
+      ? {
+          type: "image",
+          src: [`${basePosterURL}${project.poster_thumb}`],
+          onError: (e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = uiConfig.logoPath;
+          },
+        }
+      : { type: "image", src: [`${uiConfig.logoPath}`] },
     ...(project.archive_image && project.archive_image !== "null"
       ? [{ type: "image", src: `${baseArchiveURL}${project.archive_image}` }]
       : []),
@@ -114,7 +121,10 @@ function ProjectModal({ project, open, onClose }) {
 
         <div>
           {mediaItems[carouselIndex]?.type === "image" ? (
-            <img src={mediaItems[carouselIndex].src} />
+            <img
+              src={mediaItems[carouselIndex].src}
+              onError={mediaItems[carouselIndex].onError}
+            />
           ) : (
             <video key={mediaItems[carouselIndex]?.src} controls width="300px">
               <source src={mediaItems[carouselIndex]?.src} type="video/mp4" />

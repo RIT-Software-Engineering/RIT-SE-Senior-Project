@@ -9,6 +9,7 @@ import {
 } from "semantic-ui-react";
 import { formatDateNoOffset } from "../../../util/functions/utils";
 import SemesterPanel from "./SemesterPanel";
+import "../../../../css/utils/responsive.css";
 
 export default function SemesterTable(props) {
   const renderSemester = () => {
@@ -16,9 +17,18 @@ export default function SemesterTable(props) {
       return (
         <TableRow key={i}>
           <TableCell>{`${semester.name} (ID: ${semester.semester_id})`}</TableCell>
-          <TableCell>{semester.dept}</TableCell>
-          <TableCell>{formatDateNoOffset(semester.start_date)}</TableCell>
-          <TableCell>{formatDateNoOffset(semester.end_date)}</TableCell>
+          <TableCell>
+            <span className="mobile-only-label">Department: </span>
+            {semester.dept}
+          </TableCell>
+          <TableCell>
+            <span className="mobile-only-label">Start Date: </span>
+            {formatDateNoOffset(semester.start_date)}
+          </TableCell>
+          <TableCell>
+            <span className="mobile-only-label">End Date: </span>
+            {formatDateNoOffset(semester.end_date)}
+          </TableCell>
 
           <TableCell>
             <SemesterPanel
@@ -36,7 +46,7 @@ export default function SemesterTable(props) {
 
   return (
     <>
-      <Table sortable>
+      <Table stackable className="stackable-hide-header">
         <TableHeader>
           <TableRow>
             <TableHeaderCell

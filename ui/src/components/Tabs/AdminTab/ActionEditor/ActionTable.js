@@ -18,6 +18,7 @@ import {
   formatActionTarget,
 } from "../../../util/functions/utils";
 import "../../../../css/components/tabs/action.css";
+import "../../../../css/utils/responsive.css";
 
 export default function ActionTable(props) {
   // TODO: This is pretty inefficient and will get slower as more semesters are added - find better way to handle this.
@@ -39,6 +40,16 @@ export default function ActionTable(props) {
       coach_announcement: "Coach Announcement",
       break_period: "Break Period",
     })[t] || t;
+
+  const rowState = (action) => {
+    if (action.action_target === "break_period") return "action-state-purple";
+    const now = new Date();
+    const start = new Date(action.start_date);
+    const due = new Date(action.due_date);
+    if (now > due) return "action-state-green";
+    if (now >= start) return "action-state-yellow";
+    return "action-state-gray";
+  };
 
   // if there is no semester, then there are no actions
   const semesterName = semester?.name || "No Semester";
@@ -64,13 +75,19 @@ export default function ActionTable(props) {
 
     return actions.map((action, i) => {
       return (
-        <TableRow key={i}>
+        <TableRow key={i} className={rowState(action)}>
           <TableCell>{action.action_title}</TableCell>
           <TableCell>{formatActionTarget(action.action_target)}</TableCell>
-          <TableCell>{formatDateNoOffset(action.start_date)}</TableCell>
-          <TableCell>{formatDateNoOffset(action.due_date)}</TableCell>
           <TableCell>
-            <div className="action-table-buttons">
+            <span className="mobile-only-label">Start Date: </span>
+            {formatDateNoOffset(action.start_date)}
+          </TableCell>
+          <TableCell>
+            <span className="mobile-only-label">End Date: </span>
+            {formatDateNoOffset(action.due_date)}
+          </TableCell>
+          <TableCell>
+            <div className="accordion-buttons-container action-buttons-cell action-table-buttons">
               <ActionPanel
                 actionData={action}
                 semesterData={props.semesterData}
@@ -124,7 +141,7 @@ export default function ActionTable(props) {
             content: {
               content: (
                 <div>
-                  <Table sortable>
+                  <Table stackable className="stackable-hide-header">
                     <TableHeader>
                       <TableRow key={"actionEditorTableHeaders"}>
                         <TableHeaderCell

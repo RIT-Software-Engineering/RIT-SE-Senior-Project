@@ -214,6 +214,25 @@ function ProjectsPage() {
       project.title?.toLowerCase().includes(searchBarValue.toLowerCase()) ||
       decodeSynopsis(project.synopsis)
         ?.toLowerCase()
+        .includes(searchBarValue.toLowerCase()) ||
+      project.keywords?.toLowerCase().includes(searchBarValue.toLowerCase()) ||
+      new Date(project.start_date)
+        .toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+          timeZone: "UTC",
+        })
+        .toLowerCase()
+        .includes(searchBarValue.toLowerCase()) ||
+      new Date(project.end_date)
+        .toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+          timeZone: "UTC",
+        })
+        .toLowerCase()
         .includes(searchBarValue.toLowerCase());
 
     return matchesSemester && matchesAward && matchesStatus && matchesSearch;
@@ -247,7 +266,6 @@ function ProjectsPage() {
         <div className="filter-header">
           <Input
             className="search-bar"
-            action="Go"
             placeholder="Search"
             value={searchBarValue}
             onChange={_.debounce(handleSearchChange, 500, {
@@ -326,17 +344,23 @@ function ProjectsPage() {
           justifyContent: "center",
         }}
       >
-        <div className="projects-grid">
-          {paginatedProjects.map((project) => {
-            return (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onClick={setSelectedProject}
-              />
-            );
-          })}
-        </div>
+        {paginatedProjects.length === 0 ? (
+          <div style={{ textAlign: "center", paddingBottom: "50px" }}>
+            <h1>No Matching Results</h1>
+          </div>
+        ) : (
+          <div className="projects-grid">
+            {paginatedProjects.map((project) => {
+              return (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  onClick={setSelectedProject}
+                />
+              );
+            })}
+          </div>
+        )}
 
         <div className="project-pagination">
           <button
@@ -347,12 +371,16 @@ function ProjectsPage() {
             <Icon name="arrow alternate circle left" />
           </button>
 
-          <div
-            className="ui header"
-            style={{ margin: "0", paddingRight: "3.5px" }}
-          >
-            {totalPages === 0 ? 0 : activePage + 1} of {totalPages}
-          </div>
+          {totalPages === 0 ? (
+            <></>
+          ) : (
+            <div
+              className="ui header"
+              style={{ margin: "0", paddingRight: "3.5px" }}
+            >
+              {totalPages === 0 ? 0 : activePage + 1} of {totalPages}
+            </div>
+          )}
 
           <button
             className="pagination-arrow"

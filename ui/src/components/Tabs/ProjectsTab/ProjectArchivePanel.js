@@ -6,6 +6,7 @@ import { SecureFetch } from "../../util/functions/secureFetch";
 import { slugify } from "../../util/functions/utils";
 import { UserContext } from "../../util/functions/UserContext";
 import { canEditProjectWebsite } from "../../util/functions/projectPermissions";
+import HoverButton from "../../util/components/HoverButton";
 
 /**
  * Represents an archived project in the Admin Tab -> Archive Editor
@@ -467,29 +468,28 @@ export default function ProjectArchivePanel(props) {
   return (
     <>
       {canEdit && (
-        <Popup
-          content={newArchive ? "Create public display" : "Edit public display"}
-          className="universal-tooltip"
-          position="top center"
-          trigger={
-            <span>
-              <DatabaseTableEditor
-                initialState={initialState}
-                submissionModalMessages={submissionModalMessages}
-                submitRoute={submitRouter}
-                formFieldArray={formFieldArray}
-                header={newArchive ? "Create Website" : "Edit Website"}
-                button={newArchive ? "plus" : "edit"}
-                callback={() => {
-                  loadArchiveData(props.project);
-                }}
-                viewOnly={props.viewOnly}
-                preSubmit={preSubmit}
-                errors={errors}
-              />
-            </span>
+        <HoverButton
+          content={
+            newArchive
+              ? "Create Public Project Profile"
+              : "Edit Public Project Profile"
           }
-        />
+        >
+          <DatabaseTableEditor
+            initialState={initialState}
+            submissionModalMessages={submissionModalMessages}
+            submitRoute={submitRouter}
+            formFieldArray={formFieldArray}
+            header={newArchive ? "Create Website" : "Edit Website"}
+            button={newArchive ? "plus" : "edit"}
+            callback={() => {
+              loadArchiveData(props.project);
+            }}
+            viewOnly={props.viewOnly}
+            preSubmit={preSubmit}
+            errors={errors}
+          />
+        </HoverButton>
       )}
     </>
   );

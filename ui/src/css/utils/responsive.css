@@ -168,5 +168,6 @@ body.dark-mode .responsive-table-wrapper::-webkit-scrollbar-thumb {
 @media only screen and (max-width: 767px) {
   .stackable-hide-header .mobile-only-label {
     display: inline;
+    font-weight: bold;
   }
 }
