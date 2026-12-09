@@ -390,3 +390,10 @@ VALUES
         'Workflow automation system',
         3
     );
+
+-- These teams previously had NULL semesters despite their students being assigned.
+-- Keep their project IDs and match their existing student semester groups.
+UPDATE projects SET semester = 3, status = 'candidate'
+WHERE project_id = '6_nextwave';
+UPDATE projects SET semester = 2, status = 'in progress'
+WHERE project_id IN ('9_ecoedge', '10_trendtide');

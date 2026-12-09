@@ -838,3 +838,57 @@ VALUES
         DATETIME(strftime('%Y', DATE('now')) || '-02-04 19:15:00'),
         DATETIME(strftime('%Y', DATE('now')) || '-01-10 18:15:00')
         );
+
+-- Four real students per project. Update existing accounts with recognizable
+-- game/anime character names instead of inserting a fifth student whose ID
+-- may be absent from a partially refreshed database.
+UPDATE users SET fname = 'Makoto', lname = 'Niijima', email = 'makoto.niijima@example.edu' WHERE system_id = 'cr8473';
+UPDATE users SET fname = 'Kurisu', lname = 'Makise', email = 'kurisu.makise@example.edu' WHERE system_id = 'nb9374';
+UPDATE users SET fname = 'Futaba', lname = 'Sakura', email = 'futaba.sakura@example.edu' WHERE system_id = 'sc8924';
+UPDATE users SET fname = 'Naoto', lname = 'Shirogane', email = 'naoto.shirogane@example.edu' WHERE system_id = 'sv9373';
+UPDATE users SET fname = 'Kaito', lname = 'Momota', email = 'kaito.momota@example.edu' WHERE system_id = 'bs9047';
+UPDATE users SET fname = 'Rin', lname = 'Tohsaka', email = 'rin.tohsaka@example.edu' WHERE system_id = 'fb7283';
+UPDATE users SET fname = 'Kyoko', lname = 'Kirigiri', email = 'kyoko.kirigiri@example.edu' WHERE system_id = 'bno009';
+UPDATE users SET fname = 'Rintaro', lname = 'Okabe', email = 'rintaro.okabe@example.edu' WHERE system_id = 'zef827';
+
+-- Current accounts have rolling recent logins; historical students have logins
+-- inside their actual previous-semester window. Previous login precedes last login.
+UPDATE users SET
+  last_login = CASE
+    WHEN type = 'student' AND semester_group = 1 THEN
+      DATETIME((SELECT end_date FROM semester_group WHERE semester_id = 1),
+               printf('-%d days', 12 + (rowid % 14)), '+12 hours')
+    WHEN type = 'student' AND semester_group = 3 THEN
+      DATETIME('now', printf('-%d hours', 1 + (rowid % 24)))
+    ELSE DATETIME('now', printf('-%d hours', 1 + (rowid % 12)))
+  END,
+  prev_login = CASE
+    WHEN type = 'student' AND semester_group = 1 THEN
+      DATETIME((SELECT end_date FROM semester_group WHERE semester_id = 1),
+               printf('-%d days', 17 + (rowid % 14)), '+8 hours')
+    WHEN type = 'student' AND semester_group = 3 THEN
+      DATETIME('now', printf('-%d days', 3 + (rowid % 3)))
+    ELSE DATETIME('now', printf('-%d days', 3 + (rowid % 4)))
+  END;
+
+-- Populate tooltip data and new dashboard preference fields while retaining
+-- individual dark/light mode and other existing dashboard preferences.
+UPDATE users SET profile_info = json_set(
+  COALESCE(NULLIF(profile_info, ''), '{}'),
+  '$.recent_activity_view', json('true'),
+  '$.additional_info', CASE
+     WHEN type = 'student' AND rowid % 5 = 0 THEN 'Frontend work, accessibility reviews, and sprint planning'
+     WHEN type = 'student' AND rowid % 5 = 1 THEN 'Backend APIs, automated tests, and documentation'
+     WHEN type = 'student' AND rowid % 5 = 2 THEN 'UI prototypes and team communication'
+     WHEN type = 'coach' THEN 'Faculty coach for senior project teams'
+     ELSE '' END,
+  '$.preferred_contact', CASE
+    WHEN rowid % 7 = 0 THEN json_object('method', '', 'label', '', 'value', '')
+    WHEN rowid % 5 = 0 THEN json_object('method', 'other', 'label', 'Discord', 'value', lower(fname) || '.' || lower(lname))
+    WHEN rowid % 5 = 2 THEN json_object('method', 'phone', 'label', 'Phone', 'value', '(585) 555-01' || printf('%02d', rowid % 100))
+    ELSE json_object('method', 'email', 'label', 'Email', 'value', email)
+  END
+);
+-- Keep one explicit disabled-preference account for toggle regression testing.
+UPDATE users SET profile_info = json_set(profile_info, '$.recent_activity_view', json('false'))
+WHERE system_id = 'myeyes';
