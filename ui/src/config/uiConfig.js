@@ -40,7 +40,7 @@ const uiConfig = {
     },
     loggedIn: {
       copyright: "Rochester Institute of Technology, All Rights Reserved",
-      version: "1.9.1",
+      version: "1.10.0",
       githubLink:
         "https://github.com/RIT-Software-Engineering/RIT-SE-Senior-Project",
     },
