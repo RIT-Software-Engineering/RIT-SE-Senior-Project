@@ -140,6 +140,18 @@ select.dropdown--orange {
   width: 100%;
 }
 
+div.menu.transition.visible.dropdown-menu {
+  border-radius: 8px;
+  border: 1px solid #000;
+}
+
+.dropdown-menu > .item {
+  background-color: #ecebec;
+  border: none;
+  font-size: 20px !important;
+  font-weight: 500 !important;
+}
+
 .search-bar input {
   border: 1px solid #7c878e !important;
   border-radius: 0 !important;

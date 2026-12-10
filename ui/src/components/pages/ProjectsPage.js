@@ -281,7 +281,7 @@ function ProjectsPage() {
               closeOnChange={false}
               style={{ marginRight: 0 }}
             >
-              <Dropdown.Menu>
+              <Dropdown.Menu className="dropdown-menu">
                 {availableSemesters.map((semester) => (
                   <Dropdown.Item
                     key={semester}
