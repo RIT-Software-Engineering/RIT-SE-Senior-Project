@@ -38,13 +38,18 @@
   background-color: var(--bg-primary);
   color: var(--text-primary);
   padding: var(--default-padding);
-  border-radius: 0px;
+  border-bottom: 2px solid var(--border-gray-light);
+  border-right: 2px solid var(--border-gray-light);
+  border-radius: 1px;
 }
 
 /* Dark mode styles for Announcement */
 body.dark-mode .announcement-container-wrapper {
   background-color: var(--bg-primary);
   color: var(--text-primary);
+  border-bottom: 2px solid var(--border-gray-light);
+  border-right: 2px solid var(--border-gray-light);
+  border-radius: 1px;
 }
 
 body.dark-mode .announcement {
