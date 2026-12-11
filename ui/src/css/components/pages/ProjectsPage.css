@@ -152,6 +152,12 @@ div.menu.transition.visible.dropdown-menu {
   font-weight: 500 !important;
 }
 
+.dropdown-menu .item .ui.checkbox,
+.dropdown-menu .item .ui.checkbox label {
+  width: 100% !important;
+  display: block;
+}
+
 .search-bar input {
   border: 1px solid #7c878e !important;
   border-radius: 0 !important;

@@ -268,14 +268,12 @@ function ProjectsPage() {
             className="search-bar"
             placeholder="Search"
             icon={
-              searchBarValue ? (
+              searchBarValue && (
                 <Icon
                   name="close"
                   link
                   onClick={() => setSearchBarValue("")}
                 ></Icon>
-              ) : (
-                <></>
               )
             }
             value={searchBarValue}
@@ -309,7 +307,7 @@ function ProjectsPage() {
                     <Checkbox
                       label={semester}
                       checked={selectedSemesters.includes(semester)}
-                      onClick={(e) => e.stopPropagation()}
+                      style={{ pointerEvents: "none" }}
                       onChange={() => {}}
                     />
                   </Dropdown.Item>
