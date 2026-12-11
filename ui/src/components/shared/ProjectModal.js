@@ -74,6 +74,7 @@ function ProjectModal({ project, open, onClose }) {
     <Modal
       className="project-modal"
       open={open}
+      closeIcon={true}
       onClose={() => {
         onClose();
         setCarouselIndex(0);
@@ -91,9 +92,6 @@ function ProjectModal({ project, open, onClose }) {
         <span>
           {getFormattedDate(project.start_date)} -{" "}
           {getFormattedDate(project.end_date)}
-          <button className="close" onClick={onClose}>
-            <Icon name="close" />
-          </button>
         </span>
       </Modal.Header>
 
