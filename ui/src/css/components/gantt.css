@@ -378,27 +378,26 @@ body.dark-mode .action-bar {
 }
 
 body.dark-mode .action-bar.proposal-row-yellow {
-  border-color: var(--action-bar-proposal-yellow);
   color: var(--text-primary);
 }
 
 body.dark-mode .action-bar.proposal-row-red {
-  border-color: var(--action-bar-proposal-red);
   color: var(--text-primary);
 }
 
 body.dark-mode .action-bar.proposal-row-blue {
-  border-color: var(--action-bar-proposal-blue);
   color: var(--text-primary);
 }
 
 body.dark-mode .action-bar.proposal-row-green {
-  border-color: var(--action-bar-proposal-green);
   color: var(--text-primary);
 }
 
 body.dark-mode .action-bar.proposal-row-gray {
-  border-color: var(--action-bar-proposal-gray);
+  color: var(--text-primary);
+}
+
+body.dark-mode .action-bar.proposal-row-purple {
   color: var(--text-primary);
 }
 
