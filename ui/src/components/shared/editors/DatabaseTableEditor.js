@@ -820,7 +820,7 @@ export default function DatabaseTableEditor(props) {
       className="unsaved-modal"
       onClose={() => setUnsavedModalOpen(false)}
       closeOnDimmerClick={false}
-      closeIcon
+      closeIcon={false}
     >
       <Modal.Header>Unsaved Changes</Modal.Header>
       <Modal.Content>
