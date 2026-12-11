@@ -142,7 +142,7 @@
 .action-bar > p {
   padding-left: var(--default-br);
   position: sticky;
-  left: 200px;
+  left: 5px;
 }
 
 .action-bar {
