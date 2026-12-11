@@ -13,7 +13,7 @@ const redeployDatabase = require("./db_setup");
  */
 async function startServer() {
   // Uncomment to reset the database during development.
-  await redeployDatabase();
+  //await redeployDatabase();
 
   // This is here because saml_routes needs to be initialized after the express.urlencoded() middleware to be able to process Shibboleth logins
   const routing = require("./server/routing/index");
@@ -23,10 +23,28 @@ async function startServer() {
   app.use(errorHandler); // Handles all backend errors, MUST BE IMPLEMENTED LAST
   app.listen(port);
 }
-console.log(__dirname);
 ("use strict");
 // Leave importing dotenv as the topmost thing
-require("dotenv").config({ path: require("path").join(__dirname, ".env") });
+const fs = require("fs");
+const path = require("path");
+const dotenv = require("dotenv");
+
+const envPaths = [
+  path.join(__dirname, ".env"),
+  path.join(__dirname, "..", ".env"),
+];
+
+const envPath = envPaths.find((file) => fs.existsSync(file));
+
+if (!envPath) {
+  console.error("No .env file found in:", envPaths);
+} else {
+  const result = dotenv.config({ path: envPath });
+
+  if (result.error) {
+    console.error("Failed to load .env:", result.error.message);
+  }
+}
 
 // Imports
 const express = require("express");
@@ -35,7 +53,6 @@ const app = express();
 const fileupload = require("express-fileupload");
 const cookieParser = require("cookie-parser");
 const errorHandler = require("./server/error_handler");
-const path = require("path");
 // Constants
 const port = process.env.PORT;
 
