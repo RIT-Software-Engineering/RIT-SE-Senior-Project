@@ -26,6 +26,7 @@ Actions represent deliverables within each project, which can be assigned and co
    ![Action Colors](images/actioncolors.png)
 
 3. For green actions with a strikethrough, actions have to be fully completed to be displayed as such. Complete an action and verify that this state changes correctly.
+
    ![Completed Team Action](images/completedteamaction.png)
 
 4. Actions that are greyed out are actions that have not been completed and are actions whose start date exists in the future. If no action matches this description, [edit an action](#editing) to start and end at a later date, and it should change to gray accordingly for those who can view it. Alongside this, these grayed out actions cannot be submitted, and in place of a submission button is a submission blocking text and the date when one can submit.
