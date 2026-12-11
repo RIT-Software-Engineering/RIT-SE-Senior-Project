@@ -182,7 +182,7 @@ VALUES
     ),
     (
         '6_nextwave',
-        'submitted',
+        'candidate',
         'NextWave AR-Based Shopping Assistant for Retail Innovation',
         'WaveTech Innovations',
         'John Smith',
@@ -208,7 +208,7 @@ VALUES
         NULL,
         NULL,
         'AR shopping assistant',
-        NULL
+        3
     ),
     (
         '7_carecraze',
@@ -272,7 +272,7 @@ VALUES
     ),
     (
         '9_ecoedge',
-        'submitted',
+        'in progress',
         'EcoEdge Carbon Footprint Tracking and Sustainability Reporting',
         'GreenEdge Solutions',
         'John Smith',
@@ -298,11 +298,11 @@ VALUES
         NULL,
         NULL,
         'Corporate carbon tracking',
-        NULL
+        2
     ),
     (
         '10_trendtide',
-        'submitted',
+        'in progress',
         'TrendTide Real-Time Market Trend Prediction Dashboard',
         'TideAnalytics',
         'Rachel Thompson',
@@ -328,7 +328,7 @@ VALUES
         NULL,
         NULL,
         'Market trend dashboard',
-        NULL
+        2
     ),
     (
         '11_vitavibe',
@@ -390,10 +390,3 @@ VALUES
         'Workflow automation system',
         3
     );
-
--- These teams previously had NULL semesters despite their students being assigned.
--- Keep their project IDs and match their existing student semester groups.
-UPDATE projects SET semester = 3, status = 'candidate'
-WHERE project_id = '6_nextwave';
-UPDATE projects SET semester = 2, status = 'in progress'
-WHERE project_id IN ('9_ecoedge', '10_trendtide');
