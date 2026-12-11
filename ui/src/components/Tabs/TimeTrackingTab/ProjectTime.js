@@ -313,7 +313,11 @@ export default function ProjectTime(props) {
                           props.proj.display_name || props.proj.title
                         }
                         semesterName={props.semester.name}
-                        user={openLog.submittedBy}
+                        user={
+                          openLog.log.mock_id
+                            ? `${openLog.log.name} as ${openLog.log.mock_name}`
+                            : openLog.log.name
+                        }
                         timeLog={openLog.log}
                         userId={openLog.log.system_id}
                         id={openLog.log.time_log_id}
