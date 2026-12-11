@@ -143,19 +143,30 @@ select.dropdown--orange {
 div.menu.transition.visible.dropdown-menu {
   border-radius: 8px;
   border: 1px solid #000;
+  width: 400px;
 }
 
 .dropdown-menu > .item {
   background-color: #ecebec;
   border: none;
-  font-size: 20px !important;
-  font-weight: 500 !important;
+}
+
+div.menu.transition.visible.dropdown-menu > .item {
+  border: none;
 }
 
 .dropdown-menu .item .ui.checkbox,
 .dropdown-menu .item .ui.checkbox label {
   width: 100% !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
   display: block;
+}
+
+.ui.selection.active.dropdown .menu,
+.ui.selection.active.dropdown:focus .menu,
+.ui.selection.active.dropdown:hover .menu {
+  border: 1px solid #d9d9d9 !important;
 }
 
 .search-bar input {
