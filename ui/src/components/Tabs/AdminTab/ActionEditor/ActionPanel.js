@@ -331,11 +331,11 @@ export default function ActionPanel(props) {
     {
       type: "dropdown",
       label: "Type",
-      placeHolder: "Action Target",
       name: action_target,
       options: DROPDOWN_ITEMS.actionTarget,
       required: true,
       disabled: isEdit,
+      upward: false,
     },
   ];
   if (selectedType) {

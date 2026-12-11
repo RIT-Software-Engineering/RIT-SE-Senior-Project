@@ -355,6 +355,11 @@ body.dark-mode .ui.toggle.checkbox label:after {
   scroll-behavior: auto;
 }
 
+.action-panel-modal > .content,
+.action-panel-modal .ui.form {
+  overflow: visible;
+}
+
 /* Fix for sticky modals like ActionModal */
 .ui.modal.sticky {
   position: fixed !important;
