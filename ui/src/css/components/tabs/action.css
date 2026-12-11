@@ -4,22 +4,25 @@
   justify-content: flex-start;
 }
 
-.ui.table tbody tr.action-row-clickable:hover > td {
+.ui.table tbody tr.action-row-clickable {
   box-shadow:
-    inset 0 1px 0 0 var(--text-primary),
-    inset 0 -1px 0 0 var(--text-primary);
+    inset 6px 0 0 0 var(--action-bar-proposal-yellow),
+    inset 0 -0 0 0 var(--action-bar-proposal-yellow);
+}
+
+.ui.table tbody tr.action-row-clickable:hover > td {
+  background-color: var(--bg-hover);
 }
 
 .ui.table tbody tr.action-row-clickable:hover > td:first-child {
+  background-color: var(--bg-hover);
   box-shadow:
-    inset 1px 1px 0 0 var(--text-primary),
-    inset 0 -1px 0 0 var(--text-primary);
+    inset 6px 0 0 0 var(--action-bar-proposal-yellow),
+    inset 0 -0 0 0 var(--action-bar-proposal-yellow);
 }
 
 .ui.table tbody tr.action-row-clickable:hover > td:last-child {
-  box-shadow:
-    inset -1px 1px 0 0 var(--text-primary),
-    inset 0 -1px 0 0 var(--text-primary);
+  background-color: var(--bg-hover);
 }
 
 .action-profile {
