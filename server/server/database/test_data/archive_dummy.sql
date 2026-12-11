@@ -104,7 +104,7 @@ VALUES
     'AgroSense Pro aggregates telemetry from IoT field moisture sensors and hyper-local weather forecasts. Agronomists use its automated valve schedules to reduce water waste and optimize crop yields across large acreage.',
     'agtech, IoT, sustainability, agriculture', 'agrosense-pro', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    '',
     0,
     1
     ),
@@ -194,7 +194,7 @@ VALUES
     'RoboArm Ops analyzes servo motor vibration and thermal telemetry on automotive assembly lines to predict bearing wear before unscheduled downtime halts production.',
     'manufacturing, Industry 4.0, predictive maintenance, robotics', 'roboarm-ops', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    '',
     0,
     1
     ),
@@ -347,7 +347,7 @@ VALUES
     'retail tech, computer vision, inventory management, operations', 'shelfsense-retail', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
     '',
-    0,
+    1,
     0
     ),
 
@@ -409,8 +409,8 @@ VALUES
     'LectureSync Edu lets university students anonymously flag confusing lecture slides in real time and submit muddy-point questions, helping professors pause and clarify complex concepts.',
     'edtech, higher education, classroom engagement, SaaS', 'lecturesync-edu', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
-    0,
+    '',
+    1,
     0
     ),
 
@@ -436,8 +436,8 @@ VALUES
     'IncidentOps SRE automates war-room Slack channels, service dependency lookups, and status-page updates during production outages, compiling blameless post-mortem timelines automatically.',
     'DevOps, site reliability, incident management, cloud', 'incidentops-sre', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-2 year')) || '-12-31'),
-    0,
+    '',
+    1,
     0
     ),
 
@@ -517,8 +517,8 @@ VALUES
     'MemoDeck Study schedules clinical pharmacology and anatomy review cards using cognitive forgetting curves, helping medical students retain high-yield board exam concepts.',
     'edtech, medical education, spaced repetition, mobile app', 'memodeck-study', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-2 year')) || '-12-31'),
-    0,
+    '',
+    1,
     0
     ),
 
