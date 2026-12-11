@@ -235,3 +235,7 @@ div.menu.transition.visible.dropdown-menu {
 .dark-mode .search-bar input::placeholder {
   color: #aaaaaa;
 }
+
+.dark-mode .search-bar .icon {
+  color: #aaaaaa;
+}
