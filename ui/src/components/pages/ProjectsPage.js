@@ -267,6 +267,17 @@ function ProjectsPage() {
           <Input
             className="search-bar"
             placeholder="Search"
+            icon={
+              searchBarValue ? (
+                <Icon
+                  name="close"
+                  link
+                  onClick={() => setSearchBarValue("")}
+                ></Icon>
+              ) : (
+                <></>
+              )
+            }
             value={searchBarValue}
             onChange={_.debounce(handleSearchChange, 500, {
               leading: true,
