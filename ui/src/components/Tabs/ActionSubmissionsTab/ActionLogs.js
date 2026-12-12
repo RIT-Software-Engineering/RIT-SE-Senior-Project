@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect, useContext, useRef } from "react";
 import { Button } from "semantic-ui-react";
 import {
   formatDateTime,
@@ -50,6 +50,7 @@ export default function ActionLogs(props) {
   const [myProjects, setMyProjectsData] = useState([]);
   const [activeSemesters, setActiveSemesters] = useState({});
   const [openSubmissionIdx, setOpenSubmissionIdx] = useState(null);
+  const [openSubmission, setOpenSubmission] = useState(null);
 
   const unassignedStudentsStr = "Unassigned students";
 
@@ -213,6 +214,14 @@ export default function ActionLogs(props) {
   let semesterPanels = [];
   let initialActive = {};
   let initialActiveProjects = {};
+
+  function ClickTrigger() {
+    const ref = useRef(null);
+    useEffect(() => {
+      ref.current?.click();
+    }, []);
+    return <span ref={ref} style={{ display: "none" }} />;
+  }
 
   const generateWeeks = (startDate, endDate) => {
     const weeks = [];
@@ -436,7 +445,7 @@ export default function ActionLogs(props) {
                   style={{ cursor: "pointer" }}
                   onClick={() => {
                     setHoverRow(null);
-                    setOpenSubmissionIdx(idx);
+                    setOpenSubmission({ idx, key: Date.now() });
                   }}
                   onMouseEnter={(e) => {
                     setHoverRow({
@@ -509,22 +518,19 @@ export default function ActionLogs(props) {
           />
         </div>
 
-        {openSubmissionIdx !== null && actionLogs[openSubmissionIdx] && (
+        {openSubmission !== null && actionLogs[openSubmission.idx] && (
           <SubmissionViewerModal
-            open
+            key={openSubmission.key}
             projectName={
-              actionLogs[openSubmissionIdx].display_name ||
-              actionLogs[openSubmissionIdx].title
+              actionLogs[openSubmission.idx].display_name ||
+              actionLogs[openSubmission.idx].title
             }
             semesterName={
-              onlySemesters[actionLogs[openSubmissionIdx].semester]?.name
+              onlySemesters[actionLogs[openSubmission.idx].semester]?.name
             }
-            action={actionLogs[openSubmissionIdx]}
-            target={actionLogs[openSubmissionIdx].action_target}
-            trigger={<span style={{ display: "none" }} />}
-            isOpenCallback={(isOpen) => {
-              if (!isOpen) setOpenSubmissionIdx(null);
-            }}
+            action={actionLogs[openSubmission.idx]}
+            target={actionLogs[openSubmission.idx].action_target}
+            trigger={<ClickTrigger />}
           />
         )}
 
@@ -539,7 +545,7 @@ export default function ActionLogs(props) {
 
             return (
               <Popup
-                open
+                Open
                 className="universal-tooltip"
                 position="bottom left"
                 offset={[0, 8]}

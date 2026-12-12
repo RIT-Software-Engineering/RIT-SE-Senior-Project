@@ -95,7 +95,7 @@ export function QuestionFeedback({
             const isErrored = errorFields.has(name);
             return (
               <div key={`${index}:${students_index}`} className="peer-header">
-                {!isInline && (
+                {!isInline && hasStudents && (
                   <Header textAlign="left" as={hasQuestions ? "h4" : "h3"}>
                     <ProfileCircle name={student} size="tiny" showFullName />
                   </Header>

@@ -101,6 +101,16 @@ function Header() {
               >
                 SPONSOR A PROJECT
               </Button>
+              {signedIn && (
+                <Button
+                  className="ui button"
+                  onClick={() => {
+                    history.push("/dashboard");
+                  }}
+                >
+                  DASHBOARD
+                </Button>
+              )}
             </>
           }
         </div>
@@ -233,7 +243,6 @@ function Header() {
         <Menu.Item>
           <Button
             fluid
-            style={{ color: "white", backgroundColor: "#1B1C1D" }}
             onClick={() => {
               setVisible(false);
               history.push("/");
@@ -245,7 +254,6 @@ function Header() {
         <Menu.Item>
           <Button
             fluid
-            style={{ color: "white", backgroundColor: "#1B1C1D" }}
             onClick={() => {
               setVisible(false);
               history.push("/projects");
@@ -270,7 +278,6 @@ function Header() {
         <Menu.Item>
           <Button
             fluid
-            style={{ color: "white", backgroundColor: "#1B1C1D" }}
             onClick={() => {
               setVisible(false);
               history.push("/sponsor");
@@ -282,7 +289,6 @@ function Header() {
         <Menu.Item>
           <Button
             fluid
-            style={{ color: "white", backgroundColor: "#1B1C1D" }}
             onClick={() => {
               setVisible(false);
               setProfileModalOpen(true);
@@ -308,14 +314,7 @@ function Header() {
             <Modal
               closeOnDimmerClick={false}
               className={"sticky"}
-              trigger={
-                <Button
-                  fluid
-                  style={{ color: "white", backgroundColor: "#1B1C1D" }}
-                >
-                  Dev Sign in/out
-                </Button>
-              }
+              trigger={<Button fluid>Dev Sign in/out</Button>}
               header="Sign in/Sign Out"
               content={{
                 content: <DevSignInModalContent />,

@@ -247,7 +247,16 @@ export default function ActionModal(props) {
   const closeSubmissionModal = () => {
     switch (submissionModalOpen) {
       case MODAL_STATUS.SUCCESS:
+        setNotes("");
         setErrors([]);
+        setErrorFields(new Set());
+        setFormTouched(false);
+        setReadyToMark(false);
+        setUnsavedModalOpen(false);
+        setPendingCloseAction(null);
+        setSubmissionModalResponse(
+          "We were unable to receive your submission.",
+        );
         setSubmissionModalOpen(MODAL_STATUS.CLOSED);
         break;
       case MODAL_STATUS.FAIL:

@@ -42,19 +42,16 @@
 }
 
 .ui.table tbody tr.time-row-clickable:hover > td {
-  box-shadow:
-    inset 0 1px 0 0 var(--text-primary),
-    inset 0 -1px 0 0 var(--text-primary);
+  background-color: var(--bg-hover);
 }
 .ui.table tbody tr.time-row-clickable:hover > td:first-child {
+  background-color: var(--bg-hover);
   box-shadow:
-    inset 1px 1px 0 0 var(--text-primary),
-    inset 0 -1px 0 0 var(--text-primary);
+    inset 6px 0 0 0 var(--action-bar-proposal-yellow),
+    inset 0 -0 0 0 var(--action-bar-proposal-yellow);
 }
 .ui.table tbody tr.time-row-clickable:hover > td:last-child {
-  box-shadow:
-    inset -1px 1px 0 0 var(--text-primary),
-    inset 0 -1px 0 0 var(--text-primary);
+  background-color: var(--bg-hover);
 }
 
 @media only screen and (max-width: 767px) {
@@ -74,7 +71,6 @@
     box-shadow: none !important;
   }
   .ui.table tbody tr[class*="time-row-clickable"]:hover {
-    outline: 1px solid var(--text-primary);
     outline-offset: -1px;
   }
 }

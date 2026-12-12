@@ -94,6 +94,11 @@
   transition: all 0.25s ease;
 }
 
+#sidebar .ui.button {
+  background-color: #1b1c1d;
+  color: var(--bg-primary);
+}
+
 .header-span {
   display: inline-flex;
   align-items: center;

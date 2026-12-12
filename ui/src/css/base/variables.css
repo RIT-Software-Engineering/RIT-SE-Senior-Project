@@ -13,7 +13,7 @@
 
   --border-color: black;
   --border-gray: #666666;
-  --border-gray-light: #f0f0f0;
+  --border-gray-light: #eaeaea;
 
   --default-br: 0.5em;
   --default-padding: 0.5em;
@@ -59,6 +59,7 @@
 
   --border-color: #444444;
   --border-light: #555555;
+  --border-gray-light: #2f2f2f;
 
   --text-primary: white;
 

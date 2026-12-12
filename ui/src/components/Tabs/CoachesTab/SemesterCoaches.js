@@ -11,6 +11,7 @@ import {
 } from "semantic-ui-react";
 import { USERTYPES } from "../../util/functions/constants";
 import ViewProjectMembers from "./ViewProjectMembers";
+import _ from "lodash";
 
 export default function SemesterCoaches({ coaches, semesterId }) {
   const content = (coach) => {
@@ -56,7 +57,7 @@ export default function SemesterCoaches({ coaches, semesterId }) {
                                 <span className="mobile-only-label">
                                   Status:{" "}
                                 </span>{" "}
-                                {project.status}
+                                <span>{_.startCase(project.status)}</span>
                               </TableCell>
                               <TableCell>
                                 <span className="mobile-only-label">

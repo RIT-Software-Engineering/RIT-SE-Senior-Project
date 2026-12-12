@@ -839,18 +839,6 @@ VALUES
         DATETIME(strftime('%Y', DATE('now')) || '-01-10 18:15:00')
         );
 
--- Four real students per project. Update existing accounts with recognizable
--- game/anime character names instead of inserting a fifth student whose ID
--- may be absent from a partially refreshed database.
-UPDATE users SET fname = 'Makoto', lname = 'Niijima', email = 'makoto.niijima@example.edu' WHERE system_id = 'cr8473';
-UPDATE users SET fname = 'Kurisu', lname = 'Makise', email = 'kurisu.makise@example.edu' WHERE system_id = 'nb9374';
-UPDATE users SET fname = 'Futaba', lname = 'Sakura', email = 'futaba.sakura@example.edu' WHERE system_id = 'sc8924';
-UPDATE users SET fname = 'Naoto', lname = 'Shirogane', email = 'naoto.shirogane@example.edu' WHERE system_id = 'sv9373';
-UPDATE users SET fname = 'Kaito', lname = 'Momota', email = 'kaito.momota@example.edu' WHERE system_id = 'bs9047';
-UPDATE users SET fname = 'Rin', lname = 'Tohsaka', email = 'rin.tohsaka@example.edu' WHERE system_id = 'fb7283';
-UPDATE users SET fname = 'Kyoko', lname = 'Kirigiri', email = 'kyoko.kirigiri@example.edu' WHERE system_id = 'bno009';
-UPDATE users SET fname = 'Rintaro', lname = 'Okabe', email = 'rintaro.okabe@example.edu' WHERE system_id = 'zef827';
-
 -- Current accounts have rolling recent logins; historical students have logins
 -- inside their actual previous-semester window. Previous login precedes last login.
 UPDATE users SET
