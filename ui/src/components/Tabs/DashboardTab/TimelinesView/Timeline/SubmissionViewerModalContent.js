@@ -12,6 +12,7 @@ import { SecureFetch } from "../../../../util/functions/secureFetch";
 import { formatDate } from "../../../../util/functions/utils";
 import EvalReview from "../../../../util/components/EvalReview";
 import ProfileCircle from "../../../../util/components/ProfileCircle";
+import _ from "lodash";
 
 export default function SubmissionViewerModalContent({
   action,
@@ -126,7 +127,7 @@ export default function SubmissionViewerModalContent({
           <b>Semester/Project:</b> {semesterName} – {projectName}
         </p>
         <p>
-          <b>Submission Type:</b> {target}
+          <b>Submission Type:</b> {_.startCase(target)}
         </p>
       </div>
 
