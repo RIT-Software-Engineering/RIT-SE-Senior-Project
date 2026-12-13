@@ -294,11 +294,6 @@ export default function ProjectTime(props) {
                                     {contact.label}: {contact.value}
                                   </div>
                                 )}
-                                {info && (
-                                  <div className="profile-hover">
-                                    Additional Info: {info}
-                                  </div>
-                                )}
 
                                 {log.work_comment && (
                                   <>
