@@ -47,8 +47,8 @@
 .ui.table tbody tr.time-row-clickable:hover > td:first-child {
   background-color: var(--bg-hover);
   box-shadow:
-    inset 6px 0 0 0 var(--action-bar-proposal-yellow),
-    inset 0 -0 0 0 var(--action-bar-proposal-yellow);
+    inset 4px 0 0 0 var(--action-bar-proposal-gray),
+    inset 0 -0 0 0 var(--action-bar-proposal-gray);
 }
 .ui.table tbody tr.time-row-clickable:hover > td:last-child {
   background-color: var(--bg-hover);

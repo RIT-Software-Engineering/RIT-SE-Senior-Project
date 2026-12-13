@@ -161,6 +161,17 @@ export default function ProjectTime(props) {
                                   });
                                   loadContactInfo(timeLog.system_id);
                                 }}
+                                onMouseMove={(e) => {
+                                  const x = e.clientX;
+                                  const y = e.clientY;
+
+                                  setHoverRow((prev) => {
+                                    if (prev?.log !== timeLog) {
+                                      return { log: timeLog, x, y };
+                                    }
+                                    return { ...prev, x, y };
+                                  });
+                                }}
                                 onMouseLeave={() => setHoverRow(null)}
                                 onClick={() => {
                                   setHoverRow(null);
@@ -262,7 +273,7 @@ export default function ProjectTime(props) {
                             open
                             className="universal-tooltip"
                             position="bottom left"
-                            offset={[0, 8]}
+                            offset={[-20, 10]}
                             trigger={
                               <span
                                 style={{
