@@ -32,6 +32,7 @@ export default function ToolTip(props) {
   const [actionModalOpen, setActionModalOpen] = useState(false);
   const [popupOpen, setPopupOpen] = useState(false);
   const [contactInfo, setContactInfo] = useState({});
+  const [viewedSubmission, setViewedSubmission] = useState(null);
 
   var [hasMockedSubmission, setHasMockedSubmission] = useState(false);
 
@@ -233,47 +234,40 @@ export default function ToolTip(props) {
                   className="tool-submission"
                   key={submission.action_log_id}
                 >
-                  <SubmissionViewerModal
-                    action={submission}
-                    title={props.action?.action_title}
-                    target={props.action?.action_target}
-                    semesterName={props.semesterName}
-                    projectName={props.projectName}
-                    isOpenCallback={isOpenCallback}
+                  <Popup
+                    on="hover"
+                    className="universal-tooltip"
                     trigger={
-                      <Popup
-                        on="hover"
-                        className="universal-tooltip"
-                        trigger={trigger}
-                        onOpen={() => loadContactInfo(submission.system_id)}
-                        content={
+                      <div onClick={() => setViewedSubmission(submission)}>
+                        {trigger}
+                      </div>
+                    }
+                    onOpen={() => loadContactInfo(submission.system_id)}
+                    content={
+                      <div>
+                        {submission.name}
+                        {contact?.value && (
                           <div>
-                            {submission.name}
-                            {contact?.value && (
-                              <div>
-                                {contact.label}: {contact.value}
-                              </div>
-                            )}
-                            {info && (
-                              <div className="profile-hover">
-                                Additional Info: {info}
-                              </div>
-                            )}
-
-                            {noteText && (
-                              <>
-                                <div
-                                  style={{
-                                    borderTop: "1px solid var(--border-color)",
-                                    margin: "4px -16px",
-                                  }}
-                                />
-                                <div>Note: {noteText}</div>
-                              </>
-                            )}
+                            {contact.label}: {contact.value}
                           </div>
-                        }
-                      />
+                        )}
+                        {info && (
+                          <div className="profile-hover">
+                            Additional Info: {info}
+                          </div>
+                        )}
+                        {noteText && (
+                          <>
+                            <div
+                              style={{
+                                borderTop: "1px solid var(--border-color)",
+                                margin: "4px -16px",
+                              }}
+                            />
+                            <div>Note: {noteText}</div>
+                          </>
+                        )}
+                      </div>
                     }
                   />
                 </span>
@@ -351,6 +345,16 @@ export default function ToolTip(props) {
             }}
           />
         )}
+        {viewedSubmission && (
+          <SubmissionViewerModal
+            action={viewedSubmission}
+            target={props.action?.action_target}
+            semesterName={props.semesterName}
+            projectName={props.projectName}
+            defaultOpen
+            onClosed={() => setViewedSubmission(null)}
+          />
+        )}
       </>
     );
   }
@@ -411,6 +415,16 @@ export default function ToolTip(props) {
               props.onActionModalClose?.();
             }
           }}
+        />
+      )}
+      {viewedSubmission && (
+        <SubmissionViewerModal
+          action={viewedSubmission}
+          target={props.action?.action_target}
+          semesterName={props.semesterName}
+          projectName={props.projectName}
+          defaultOpen
+          onClosed={() => setViewedSubmission(null)}
         />
       )}
     </>

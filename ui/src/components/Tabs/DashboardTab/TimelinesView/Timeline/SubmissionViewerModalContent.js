@@ -48,6 +48,12 @@ export default function SubmissionViewerModalContent({
       .then((res) => res.json())
       .then((data) => {
         if (data?.length > 0) {
+          console.log(
+            "form_data raw:",
+            data[0].form_data,
+            "files:",
+            data[0].files,
+          );
           const formData = JSON.parse(data[0].form_data.toString());
           const fileData = data[0].files ? data[0].files.split(",") : [];
           const notesData = data[0].notes ? data[0].notes.split(",") : [];
