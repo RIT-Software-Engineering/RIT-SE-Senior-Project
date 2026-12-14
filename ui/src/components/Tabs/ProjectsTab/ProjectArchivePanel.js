@@ -407,11 +407,10 @@ export default function ProjectArchivePanel(props) {
       ),
     },
     {
-      type: "input",
+      type: "link",
       label: "URL",
-      placeholder: "URL",
       name: "url",
-      disabled: true,
+      href: !newArchive ? initialState.url : null,
     },
     {
       type: "checkbox",

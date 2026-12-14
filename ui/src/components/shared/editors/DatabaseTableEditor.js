@@ -313,6 +313,23 @@ export default function DatabaseTableEditor(props) {
       continue;
     if (!field.hidden) {
       switch (field.type) {
+        case "link":
+          fieldComponents.push(
+            <Form.Field key={field.name}>
+              <label>{field.label}</label>
+              {field.href && (
+                <a
+                  href={field.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ display: "block", overflowWrap: "anywhere" }}
+                >
+                  {formData[field.name]}
+                </a>
+              )}
+            </Form.Field>,
+          );
+          break;
         case "input":
           if (
             (formData.action_target === "peer_evaluation" ||

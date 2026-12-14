@@ -178,9 +178,13 @@ export default function WebsiteViewerModal(props) {
               archive.url_slug !== null && archive?.url_slug !== "" && (
                 <div>
                   <Icon name="linkify" />{" "}
-                  <Link to={`/projects/${archive.url_slug}`}>
-                    {`${baseProjectURL}${archive.url_slug}`}
-                  </Link>
+                  <a
+                    href={`/projects/${archive.url_slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {`${window.location.origin}/projects/${archive.url_slug}`}
+                  </a>
                 </div>
               )
             }
