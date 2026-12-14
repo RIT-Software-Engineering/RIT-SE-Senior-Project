@@ -307,7 +307,7 @@ export default function ActionPanel(props) {
         SUBMISSION_ERROR: "There were invalid inputs. Please try again.",
       }
     : {
-        SUCCESS: "The action has been Edited.",
+        SUCCESS: "The action has been edited.",
         FAIL: "We were unable to receive your edits.",
         SUBMISSION_ERROR: "There were invalid inputs. Please try again.",
       };
