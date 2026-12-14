@@ -285,6 +285,7 @@ export default function SponsorEditor(props) {
   let editor = (
     <DatabaseTableEditor
       preSubmit={preSubmit}
+      viewOnly={props.viewOnly}
       initialState={initialState}
       submissionModalMessages={submissionModalMessages}
       submitRoute={submitRoute}
@@ -296,6 +297,7 @@ export default function SponsorEditor(props) {
         <Proposals
           noAccordion
           viewOnly
+          viewOnlyArchive={props.viewOnly}
           proposalData={sponsorProjectData}
           semesterData={semesterData}
         />,
@@ -354,6 +356,7 @@ export default function SponsorEditor(props) {
                 <Proposals
                   noAccordion
                   viewOnly
+                  viewOnlyArchive={props.viewOnly}
                   proposalData={sponsorProjectData}
                   semesterData={semesterData}
                 />
