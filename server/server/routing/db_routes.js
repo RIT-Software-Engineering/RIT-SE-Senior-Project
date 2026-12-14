@@ -3158,7 +3158,7 @@ module.exports = (db) => {
             THEN action_log.notes
             ELSE NULL
           END AS notes,
-          actions.action_title, actions.due_date,
+          actions.action_title, actions.start_date, actions.due_date,
           (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.system_id) name,
           (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.mock_id) mock_name,
           (SELECT users.type FROM users WHERE users.system_id = action_log.system_id) AS user_type,
@@ -3170,7 +3170,7 @@ module.exports = (db) => {
         break;
       case ROLES.COACH:
       case ROLES.ADMIN:
-        getActionLogQuery = `SELECT action_log.*, actions.action_title, actions.due_date,
+        getActionLogQuery = `SELECT action_log.*, actions.action_title, actions.start_date, actions.due_date,
                         (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.system_id) AS name,
                         (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.mock_id) AS mock_name,
                         (SELECT users.type FROM users WHERE users.system_id = action_log.system_id) AS user_type,
@@ -3218,6 +3218,7 @@ module.exports = (db) => {
               ELSE NULL
             END AS notes,
             actions.action_target, actions.action_title, actions.semester,
+            actions.start_date, actions.due_date,
             projects.display_name, projects.title,
             (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.system_id) name,
             (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.mock_id) mock_name,
@@ -3244,6 +3245,7 @@ module.exports = (db) => {
         case ROLES.COACH:
           getActionLogQuery = `SELECT action_log.action_log_id, action_log.submission_datetime AS submission_datetime, action_log.action_template, action_log.system_id, action_log.mock_id,  action_log.project, action_log.notes,
               actions.action_target, actions.action_title, actions.semester,
+              actions.start_date, actions.due_date,
               projects.display_name, projects.title,
               (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.system_id) name,
               (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.mock_id) mock_name,
@@ -3261,6 +3263,7 @@ module.exports = (db) => {
         case ROLES.ADMIN:
           getActionLogQuery = `SELECT action_log.action_log_id, action_log.submission_datetime AS submission_datetime, action_log.action_template, action_log.system_id, action_log.mock_id,  action_log.project, action_log.notes,
               actions.action_target, actions.action_title, actions.semester,
+              actions.start_date, actions.due_date,
               projects.display_name, projects.title,
               (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.system_id) name,
               (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.mock_id) mock_name,

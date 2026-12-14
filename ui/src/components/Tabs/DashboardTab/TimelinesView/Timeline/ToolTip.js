@@ -35,19 +35,20 @@ export default function ToolTip(props) {
 
   var [hasMockedSubmission, setHasMockedSubmission] = useState(false);
 
-  let isLate = (due, submitted) => {
-    if (!due || !submitted) return false;
-    const dueDate = formatDate(due);
-    const submitDate = formatDate(submitted);
-    return new Date(submitDate) > new Date(dueDate);
+  let daysLate = (due, submitted) => {
+    if (!due || !submitted) return 0;
+
+    const dueDate = Date.parse(`${String(due).slice(0, 10)}T00:00:00Z`);
+    const submitDate = Date.parse(
+      `${String(submitted).slice(0, 10)}T00:00:00Z`,
+    );
+
+    if (!Number.isFinite(dueDate) || !Number.isFinite(submitDate)) return 0;
+
+    return Math.max(0, Math.round((submitDate - dueDate) / 86400000));
   };
 
-  let daysLate = (due, submitted) => {
-    const dueDate = formatDate(due);
-    const submitDate = formatDate(submitted);
-    const diffInMs = new Date(submitDate) - new Date(dueDate);
-    return Math.floor(diffInMs / (1000 * 60 * 60 * 24));
-  };
+  let isLate = (due, submitted) => daysLate(due, submitted) > 0;
 
   let renderIsLate = (submission) => {
     return (
