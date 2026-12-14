@@ -87,26 +87,27 @@ export default function DatabaseTableEditor(props) {
       case MODAL_STATUS.SUBMISSION_ERROR:
         return {
           header: "Invalid Submission",
-          content: (
-            <>
-              <p>Please fix the following errors:</p>
 
-              <ul>
+          content: (
+            <div style={{ padding: "4px 20px 12px" }}>
+              <p style={{ margin: "0 0 12px" }}>
+                Please fix the following errors:
+              </p>
+              <ul
+                style={{
+                  margin: 0,
+                  paddingLeft: "24px",
+                  lineHeight: "1.6",
+                }}
+              >
                 {errors.map((err) => (
                   <li key={err.name}>{err.message}</li>
                 ))}
               </ul>
-            </>
+            </div>
           ),
+
           actions: [
-            {
-              content: "Cancel",
-              positive: false,
-              onClick: (event) => {
-                setSubmissionModalOpen(MODAL_STATUS.CLOSED);
-                handleCancel(event);
-              },
-            },
             {
               header: "Submission Error",
               content: "Try again",
