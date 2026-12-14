@@ -453,7 +453,6 @@ html body .ui.page.modals.dimmer > .ui.modal.your-custom-modal {
   right: auto !important;
   transform: translateX(-50%) !important;
   margin: 2rem 0 !important;
-  position: fixed !important;
   bottom: auto !important;
   width: auto !important;
   max-width: 80vw !important;
