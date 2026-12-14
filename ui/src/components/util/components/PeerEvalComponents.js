@@ -94,7 +94,10 @@ export function QuestionFeedback({
             const name = `Feedback-${sentenceToCamelCase(question)}-${hasStudents ? student : "Anon"}`;
             const isErrored = errorFields.has(name);
             return (
-              <div key={`${index}:${students_index}`} className="peer-header">
+              <div
+                key={`${index}:${students_index}`}
+                className="peer-header ui form"
+              >
                 {!isInline && hasStudents && (
                   <Header textAlign="left" as={hasQuestions ? "h4" : "h3"}>
                     <ProfileCircle name={student} size="tiny" showFullName />
