@@ -117,6 +117,7 @@ export default function StudentEditPanel(props) {
       name: "semesterProject",
       options: semesterProjectDropdownOptions,
       nullValue: NULL_VALUE,
+      hiddenWhen: (formData) => formData.type !== USERTYPES.STUDENT,
     },
     {
       type: "activeCheckbox",
