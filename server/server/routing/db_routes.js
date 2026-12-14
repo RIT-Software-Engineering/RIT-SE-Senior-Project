@@ -1617,10 +1617,10 @@ module.exports = (db) => {
       let files = req.files;
       let files_uploaded = [];
 
-      let poster_full = archive.poster_full ?? "";
-      let poster_thumb = archive.poster_thumb ?? "";
-      let archive_image = archive.archive_image ?? "";
-      let video = archive.video ?? "";
+      let poster_full = body.poster_full ?? "";
+      let poster_thumb = body.poster_thumb ?? "";
+      let archive_image = body.archive_image ?? "";
+      let video = body.video ?? "";
 
       if (!(files === undefined || files === null)) {
         if (files.poster_full) {
@@ -4026,7 +4026,7 @@ module.exports = (db) => {
       });
   });
 
-  db_router.get("/getArchiveFromProject", (req, res) => {
+  db_router.get("/getArchiveFromProject", (req, res, next) => {
     let query = `SELECT * FROM archive WHERE archive.project_id=?`;
     let params = [req.query.project_id];
     db.query(query, params)
