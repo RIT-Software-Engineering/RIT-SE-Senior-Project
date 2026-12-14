@@ -41,7 +41,7 @@
 
 ### Time Tracking
 
-1. For every additional [time log](#time-logs) the resultant total hours and average hours should be updated. Confirm this by adding or deleting a large variety of time logs for some students in a specific project of your choosing. Below is an example table, and note that the values should dynamically update.
+1. For every additional [time log](#time-logs) the resultant total hours should be updated. Weekly Average Hours only accounts for hours logged for before the current week. Confirm this by adding or deleting a large variety of time logs for some students in a specific project of your choosing. Below is an example table, and note that the values should dynamically update.
    ![Time Log Table](images/timelogtable.png)
 
 2. Additionally, the Time Log Report should dynamically update and correctly show when time logs were made by students.  
