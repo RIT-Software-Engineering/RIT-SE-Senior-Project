@@ -72,6 +72,34 @@ function buildSubmissionDownloadName({
   return segments.join("_") + increment + ext;
 }
 
+const getTodayWorkDate = () => {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+
+  const values = Object.fromEntries(
+    parts.map(({ type, value }) => [type, value]),
+  );
+
+  return `${values.year}-${values.month}-${values.day}`;
+};
+
+const calendarDayNumber = (date) => {
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return NaN;
+  }
+
+  const milliseconds = Date.parse(`${date}T00:00:00Z`);
+
+  return Number.isFinite(milliseconds) &&
+    new Date(milliseconds).toISOString().slice(0, 10) === date
+    ? milliseconds / 86400000
+    : NaN;
+};
+
 const DB_CONFIG = require("../database/db_config");
 const CONFIG = require("../config/config");
 const { nanoid } = require("nanoid");
@@ -817,34 +845,22 @@ module.exports = (db) => {
 
       // Validate that the work date is not in the future
       // This prevents users from logging time for dates that haven't occurred yet
-      const workDate = new Date(req.body.date);
-      const currentDate = new Date();
-      const currentDateOnly = new Date(
-        currentDate.getFullYear(),
-        currentDate.getMonth(),
-        currentDate.getDate(),
-      );
-      const workDateOnly = new Date(
-        workDate.getFullYear(),
-        workDate.getMonth(),
-        workDate.getDate(),
-      );
 
-      if (workDateOnly > currentDateOnly) {
-        const error = new Error("Cannot log time for future dates");
-        error.statusCode = 400;
-        return next(error);
+      const workDay = calendarDayNumber(req.body.date);
+      const daysAgo = calendarDayNumber(getTodayWorkDate()) - workDay;
+
+      if (!Number.isFinite(workDay)) {
+        return res.status(400).send("Invalid Date of Work");
       }
 
-      // Validate that the work date is within the past 14 days (2 weeks)
-      // This maintains the existing business rule about recent time logging
-      const twoWeeksAgo = new Date(currentDateOnly);
-      twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 14);
+      if (daysAgo < 0) {
+        return res.status(400).send("Cannot log time for future dates");
+      }
 
-      if (workDateOnly < twoWeeksAgo) {
-        const error = new Error("Cannot log time for dates older than 14 days");
-        error.statusCode = 400;
-        return next(error);
+      if (daysAgo > 14) {
+        return res
+          .status(400)
+          .send("Cannot log time for dates older than 14 days");
       }
 
       let mock_id = req.user.mock ? req.user.mock.system_id : "";
