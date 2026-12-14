@@ -32,7 +32,7 @@
 4. A “future project” is again similar in functionality to the previous but it indicates that the project’s details are more solidified and that the project will most likely be a candidate for an upcoming semester. For [view only students](users.md#view-only-students) these future projects will appear in their projects tab.
    ![Project Statuses 4](images/projectstatuses4.png)
 
-5. A “candidate” project should physically appear green and again details should still be visible and editable but the project is not operational so the project should yet to appear in the dashboard of assigned members.
+5. A “candidate” project should physically appear purple and again details should still be visible and editable but the project is not operational so the project should yet to appear in the dashboard of assigned members.
    ![Project Statuses 5](images/projectstatuses5.png)
 
 6. An “in progress” project is a live and on going project which finally displays on the “Dashboard” tab of its assigned members. Members can now [complete actions](actions.md#completing) within the project and [log time](logging.md#time-logs) within the project. “In progress” Projects should also appear yellow in project views.
