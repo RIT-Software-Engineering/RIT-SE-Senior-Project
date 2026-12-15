@@ -36,6 +36,6 @@ sudo systemctl start nginx
 echo "Stopping pm2"
 # Kill pm2 instead of just stopping if there are changes to .env
 # sudo pm2 kill
-sudo pm2 stop prod
+sudo pm2 stop dev
 echo "Starting pm2"
-sudo pm2 start /home/website/RIT-SE-Senior-Project/ecosystem.prod.config.js
+sudo pm2 start /home/website-test/RIT-SE-Senior-Project/ecosystem.dev.config.js
