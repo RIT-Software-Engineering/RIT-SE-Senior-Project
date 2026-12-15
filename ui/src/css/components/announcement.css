@@ -41,6 +41,7 @@
   border-bottom: 2px solid var(--border-gray-light);
   border-right: 2px solid var(--border-gray-light);
   border-radius: 1px;
+  border-bottom-right-radius: 6px;
 }
 
 /* Dark mode styles for Announcement */
@@ -50,6 +51,7 @@ body.dark-mode .announcement-container-wrapper {
   border-bottom: 2px solid var(--border-gray-light);
   border-right: 2px solid var(--border-gray-light);
   border-radius: 1px;
+  border-bottom-right-radius: 6px;
 }
 
 body.dark-mode .announcement {
