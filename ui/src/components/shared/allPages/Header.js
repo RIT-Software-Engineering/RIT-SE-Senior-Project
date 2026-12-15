@@ -93,6 +93,18 @@ function Header() {
               >
                 ALL PROJECTS
               </Button>
+              {signedIn ? (
+                <Button
+                  className="ui button"
+                  onClick={() => {
+                    history.push("/dashboard");
+                  }}
+                >
+                  DASHBOARD
+                </Button>
+              ) : (
+                <></>
+              )}
               <Button
                 className="ui button"
                 onClick={() => {

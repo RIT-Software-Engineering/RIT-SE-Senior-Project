@@ -219,7 +219,6 @@ function ProjectsPage() {
       new Date(project.start_date)
         .toLocaleDateString("en-US", {
           month: "long",
-          day: "numeric",
           year: "numeric",
           timeZone: "UTC",
         })
@@ -228,7 +227,6 @@ function ProjectsPage() {
       new Date(project.end_date)
         .toLocaleDateString("en-US", {
           month: "long",
-          day: "numeric",
           year: "numeric",
           timeZone: "UTC",
         })
@@ -267,6 +265,15 @@ function ProjectsPage() {
           <Input
             className="search-bar"
             placeholder="Search"
+            icon={
+              searchBarValue && (
+                <Icon
+                  name="close"
+                  link
+                  onClick={() => setSearchBarValue("")}
+                ></Icon>
+              )
+            }
             value={searchBarValue}
             onChange={_.debounce(handleSearchChange, 500, {
               leading: true,
@@ -281,7 +288,7 @@ function ProjectsPage() {
               closeOnChange={false}
               style={{ marginRight: 0 }}
             >
-              <Dropdown.Menu>
+              <Dropdown.Menu className="dropdown-menu">
                 {availableSemesters.map((semester) => (
                   <Dropdown.Item
                     key={semester}
@@ -298,7 +305,7 @@ function ProjectsPage() {
                     <Checkbox
                       label={semester}
                       checked={selectedSemesters.includes(semester)}
-                      onClick={(e) => e.stopPropagation()}
+                      style={{ pointerEvents: "none" }}
                       onChange={() => {}}
                     />
                   </Dropdown.Item>
