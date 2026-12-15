@@ -74,6 +74,7 @@ const uiConfig = {
       end: 11,
     },
   },
+  defaultTheme: "light",
 };
 
 export default uiConfig;

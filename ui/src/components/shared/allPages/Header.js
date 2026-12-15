@@ -18,7 +18,8 @@ function Header() {
   const history = useHistory();
   const [visible, setVisible] = useState(false);
   const { user } = useContext(UserContext);
-  const darkModePreference = user?.profile_info?.dark_mode ?? "browser";
+  const darkModePreference =
+    user?.profile_info?.dark_mode ?? uiConfig.defaultTheme;
 
   const [darkMode, setDarkMode] = useState(() =>
     resolveDarkMode(darkModePreference),

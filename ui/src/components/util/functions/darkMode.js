@@ -1,3 +1,5 @@
+import uiConfig from "../../../config/uiConfig";
+
 export const normalizeDarkModePreference = (preference) => {
   const value = String(preference).trim();
 
@@ -9,7 +11,11 @@ export const normalizeDarkModePreference = (preference) => {
     return "light";
   }
 
-  return "browser";
+  if (value === "browser") {
+    return "browser";
+  }
+
+  return uiConfig.defaultTheme;
 };
 
 export const resolveDarkMode = (preference) => {
