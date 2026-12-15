@@ -41,7 +41,11 @@ export default function TimeLog(props) {
               tracker2.push(x);
             }
           }
-          setSemesters(tracker2);
+          setSemesters(
+            tracker2.sort(
+              (a, b) => new Date(b.end_date) - new Date(a.end_date),
+            ),
+          );
           //Get projects
           setProjects(project);
         }
