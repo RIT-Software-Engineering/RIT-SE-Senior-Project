@@ -103,3 +103,16 @@
 .action-pop {
   z-index: 100;
 }
+
+.action-buttons-cell .ui.button {
+  position: relative;
+  z-index: 0;
+}
+
+.action-buttons-cell .ui.button:hover {
+  z-index: 1;
+}
+
+.action-buttons-cell .ui.button:focus-within {
+  z-index: 2;
+}
