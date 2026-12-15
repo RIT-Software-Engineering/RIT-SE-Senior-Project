@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Popup, Button } from "semantic-ui-react";
+import { Popup, Button, Modal } from "semantic-ui-react";
 import { ACTION_TARGETS } from "../../../util/functions/constants";
 import { formatDateNoOffset } from "../../../util/functions/utils";
 import ActionPanel from "./ActionPanel";
@@ -15,7 +15,8 @@ const submissionTypeMap = {
 
 function ActionToolTip(props) {
   const [closeOnDocClick, setCloseOnDocClick] = useState(true);
-  const [popupContext, setPopupContext] = useState(null);
+  const [offsetX, setOffsetX] = useState(0);
+  //const [open, setOpen] = React.useState(false);
 
   // solely exists as a weird workaround so that when a modal is open the tooltip popup doesn't close when
   // clicking elements on the modal
@@ -95,22 +96,20 @@ function ActionToolTip(props) {
       className="universal-tooltip"
       trigger={props.trigger}
       on="click"
-      context={popupContext}
-      position="top center"
-      basic
-      style={{ transform: "translateY(50%)" }}
-      onOpen={(event) => {
-        if (event && event.clientX !== undefined) {
-          setPopupContext({
-            getBoundingClientRect: () => ({
-              width: 0,
-              height: 0,
-              top: event.clientY,
-              bottom: event.clientY,
-              left: event.clientX,
-              right: event.clientX,
-            }),
-          });
+      offset={[offsetX, 0]}
+      onOpen={(event, data) => {
+        if (props.containerRef) {
+          try {
+            // purpose is to get the mouse's position relative to the start of the bar
+            let barOffset = data.trigger.ref.current.offsetLeft; // dist from bar start to gantt start
+            let containerScroll = props.containerRef?.current.scrollLeft; // dist from gantt start to left edge of visible container (scroll)
+            let mouseXWithinContainer =
+              event.clientX -
+              props.containerRef?.current.getBoundingClientRect().left; // mouse dist from left (within container)
+            setOffsetX(containerScroll - barOffset + mouseXWithinContainer);
+          } catch (e) {
+            console.log("tooltip positioning", e);
+          }
         }
       }}
     />
