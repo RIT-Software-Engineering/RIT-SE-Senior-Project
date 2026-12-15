@@ -94,6 +94,18 @@
   transition: all 0.25s ease;
 }
 
+#navbar .ui.button:focus,
+#navbar .ui.button.active {
+  outline: none;
+  text-decoration: underline 3px;
+  text-underline-offset: 5px;
+}
+
+#navbar .ui.button.active {
+  background-color: transparent;
+  color: white;
+}
+
 #sidebar .ui.button {
   background-color: #1b1c1d;
   color: var(--bg-primary);

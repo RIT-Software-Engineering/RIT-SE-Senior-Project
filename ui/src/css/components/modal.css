@@ -340,7 +340,7 @@ body.dark-mode .ui.toggle.checkbox input:checked ~ label:after {
 }
 
 body.dark-mode .ui.toggle.checkbox .box:after,
-body.dark-mode .ui.toggle.checkbox label:after {
+body.drk-mode .ui.toggle.checkbox label:after {
   border: 1px solid var(--border-light) !important;
   background-color: var(--text-primary) !important;
 }
@@ -353,6 +353,10 @@ body.dark-mode .ui.toggle.checkbox label:after {
 /* Reset scroll position */
 .ui.modal.transition.visible > .content {
   scroll-behavior: auto;
+}
+
+.ui.modal > .content {
+  overflow: visible !important;
 }
 
 /* Fix for sticky modals like ActionModal */

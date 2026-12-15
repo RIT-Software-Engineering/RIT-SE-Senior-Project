@@ -93,11 +93,7 @@
 
 6. “Outstanding” and “creative” represent outstanding and creative projects awards and checking off these boxes will create a respective award icon on the specific project. (Note at the time of creation the icons are the same but hovering over them should display the award type)
    ![Archive Editor 6](images/archiveeditor6.png)
-
-7. The priority field represents the order in which the project appears in the “Exemplary Projects” section (the “featured” checkbox has to be activated for this to work). For example, putting in a value of 1 should make it so that the project always appears first in the “Exemplary Projects” section of the home page.
-   ![Archive Editor 7](images/archiveeditor7.png)
-
-8. At the very bottom of the modal there are “inactive” and “locked” checkboxes.  
+7. At the very bottom of the modal there are “inactive” and “locked” checkboxes.  
    ![Archive Editor 8](images/archiveeditor8.png)
    The inactive checkbox is a visibility toggle and when set to on, the application will no longer publicly display the project (it will still be visible to respective signed in users). Activating the locked checkbox should prevent [students](authentication.md#validating-student-sign-in) from editing the specific project website.
    ![Archive Editor 9](images/archiveeditor9.png)

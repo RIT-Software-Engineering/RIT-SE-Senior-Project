@@ -1,5 +1,5 @@
 import React, { useState, useContext, useEffect } from "react";
-import { useHistory } from "react-router-dom";
+import { useHistory, useLocation } from "react-router-dom";
 import { Button, Modal, Sidebar, Menu, Icon } from "semantic-ui-react";
 import DevSignInModalContent from "../../util/components/DevSignInModalContent";
 import "../../../css/containers/header.css";
@@ -16,6 +16,7 @@ import SELogoLightMode from "../../../Assets/gccis_light.png";
 
 function Header() {
   const history = useHistory();
+  const location = useLocation();
   const [visible, setVisible] = useState(false);
   const { user } = useContext(UserContext);
   const darkModePreference = user?.profile_info?.dark_mode ?? "browser";
@@ -71,6 +72,11 @@ function Header() {
     }
   };
 
+  const isActive = (path) =>
+    path === "/"
+      ? location.pathname === "/"
+      : location.pathname.startsWith(path);
+
   const renderNavButtons = () => {
     return (
       <>
@@ -78,7 +84,7 @@ function Header() {
           {
             <>
               <Button
-                className="ui button"
+                className={`ui button ${isActive("/") ? "active" : ""}`}
                 onClick={() => {
                   history.push("/");
                 }}
@@ -86,7 +92,7 @@ function Header() {
                 HOME
               </Button>
               <Button
-                className="ui button"
+                className={`ui button ${isActive("/projects") ? "active" : ""}`}
                 onClick={() => {
                   history.push("/projects");
                 }}
@@ -106,7 +112,7 @@ function Header() {
                 <></>
               )}
               <Button
-                className="ui button"
+                className={`ui button ${isActive("/sponsor") ? "active" : ""}`}
                 onClick={() => {
                   history.push("/sponsor");
                 }}
@@ -115,7 +121,7 @@ function Header() {
               </Button>
               {signedIn && (
                 <Button
-                  className="ui button"
+                  className={`ui button ${isActive("/dashboard") ? "active" : ""}`}
                   onClick={() => {
                     history.push("/dashboard");
                   }}

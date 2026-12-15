@@ -306,6 +306,7 @@ export default function DatabaseTableEditor(props) {
   );
   for (let i = 0; i < formFieldArray.length; i++) {
     let field = formFieldArray[i];
+    if (field.hiddenWhen?.(formData)) continue;
     if (
       requiresTypeFirst &&
       !formData.action_target &&
@@ -838,7 +839,7 @@ export default function DatabaseTableEditor(props) {
       className="unsaved-modal"
       onClose={() => setUnsavedModalOpen(false)}
       closeOnDimmerClick={false}
-      closeIcon
+      closeIcon={false}
     >
       <Modal.Header>Unsaved Changes</Modal.Header>
       <Modal.Content>

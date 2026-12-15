@@ -56,6 +56,8 @@ export default function ActionLogs(props) {
 
   const [hoverRow, setHoverRow] = useState(null);
   const [contactInfo, setContactInfo] = useState({});
+  const [actionStates, setActionStates] = useState({});
+  const fetchedProjects = useRef(new Set());
 
   const loadContactInfo = (systemId) => {
     if (!systemId || contactInfo[systemId] !== undefined) return;
@@ -95,6 +97,34 @@ export default function ActionLogs(props) {
         alert("Failed to get action log data " + error);
       });
   };
+
+  useEffect(() => {
+    const projectIds = [
+      ...new Set(actionLogs.map((log) => log.project).filter(Boolean)),
+    ].filter((id) => !fetchedProjects.current.has(String(id)));
+
+    if (projectIds.length === 0) return;
+
+    projectIds.forEach((id) => fetchedProjects.current.add(String(id)));
+
+    Promise.all(
+      projectIds.map((id) =>
+        SecureFetch(
+          `${config.url.API_GET_TIMELINE_ACTIONS}?project_id=${encodeURIComponent(id)}`,
+        )
+          .then((r) => (r.ok ? r.json() : []))
+          .then((actions) =>
+            actions.map((a) => [`${id}:${a.action_id}`, a.state]),
+          )
+          .catch(() => []),
+      ),
+    ).then((results) => {
+      setActionStates((prev) => ({
+        ...prev,
+        ...Object.fromEntries(results.flat()),
+      }));
+    });
+  }, [actionLogs]);
 
   const getTimeData = (page) => {
     SecureFetch(
@@ -215,13 +245,11 @@ export default function ActionLogs(props) {
   let initialActive = {};
   let initialActiveProjects = {};
 
-  function ClickTrigger() {
-    const ref = useRef(null);
-    useEffect(() => {
-      ref.current?.click();
-    }, []);
-    return <span ref={ref} style={{ display: "none" }} />;
-  }
+  const clickTriggerRef = useRef(null);
+
+  useEffect(() => {
+    if (openSubmission) clickTriggerRef.current?.click();
+  }, [openSubmission]);
 
   const generateWeeks = (startDate, endDate) => {
     const weeks = [];
@@ -435,27 +463,46 @@ export default function ActionLogs(props) {
               let showNewSubmissionHighlight =
                 new Date(action.submission_datetime) > prevLogin;
 
+              const state =
+                actionStates[`${action.project}:${action.action_template}`];
+              const stateClass = ["green", "yellow", "red"].includes(state)
+                ? ` action-log-state-${state}`
+                : "";
               return (
                 <TableRow
                   key={idx}
                   // Using same color schema as in-progress projects
                   className={`action-row-clickable${
                     showNewSubmissionHighlight ? " action-row-highlight" : ""
-                  }`}
+                  }${stateClass}`}
                   style={{ cursor: "pointer" }}
                   onClick={() => {
                     setHoverRow(null);
                     setOpenSubmission({ idx, key: Date.now() });
                   }}
                   onMouseEnter={(e) => {
-                    setHoverRow({
-                      idx,
-                      x: e.clientX,
-                      y: e.clientY,
-                      el: e.currentTarget,
-                    });
+                    setHoverRow({ idx, x: e.clientX, y: e.clientY });
                     loadContactInfo(action.system_id);
                     loadNote(action.action_log_id);
+                  }}
+                  onMouseMove={(e) => {
+                    const x = e.clientX;
+                    const y = e.clientY;
+
+                    setHoverRow((prev) => {
+                      if (prev?.idx !== idx) {
+                        return { idx, x, y };
+                      }
+
+                      if (
+                        Math.abs(prev.x - x) < 4 &&
+                        Math.abs(prev.y - y) < 4
+                      ) {
+                        return prev;
+                      }
+
+                      return { ...prev, x, y };
+                    });
                   }}
                   onMouseLeave={() => setHoverRow(null)}
                 >
@@ -530,7 +577,7 @@ export default function ActionLogs(props) {
             }
             action={actionLogs[openSubmission.idx]}
             target={actionLogs[openSubmission.idx].action_target}
-            trigger={<ClickTrigger />}
+            trigger={<span ref={clickTriggerRef} style={{ display: "none" }} />}
           />
         )}
 
@@ -545,10 +592,10 @@ export default function ActionLogs(props) {
 
             return (
               <Popup
-                Open
+                open
                 className="universal-tooltip"
                 position="bottom left"
-                offset={[0, 8]}
+                offset={[-20, 10]}
                 trigger={
                   <span
                     style={{
@@ -567,11 +614,6 @@ export default function ActionLogs(props) {
                     {contact?.value && (
                       <div>
                         {contact.label}: {contact.value}
-                      </div>
-                    )}
-                    {info && (
-                      <div className="profile-hover">
-                        Additional Info: {info}
                       </div>
                     )}
 
