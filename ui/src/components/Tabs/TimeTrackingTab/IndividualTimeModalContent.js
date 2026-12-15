@@ -1,6 +1,6 @@
 import React from "react";
 import { Button, Divider } from "semantic-ui-react";
-import { formatDate, formatDateTime } from "../../util/functions/utils";
+import { formatDateNoOffset, formatDateTime } from "../../util/functions/utils";
 
 export default function IndividualTimeModalContent({
   timeLog,
@@ -16,7 +16,7 @@ export default function IndividualTimeModalContent({
         <b>Semester/Project:</b> {semesterName} - {projectName}
       </p>
       <p>
-        <b>Date of Work:</b> {formatDate(timeLog.work_date)}
+        <b>Date of Work:</b> {formatDateNoOffset(timeLog.work_date)}
       </p>
       <p>
         <b>Total Hours:</b> {timeLog.time_amount}

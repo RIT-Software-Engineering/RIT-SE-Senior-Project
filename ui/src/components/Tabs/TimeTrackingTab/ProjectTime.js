@@ -11,7 +11,7 @@ import {
   TableHeaderCell,
   TableRow,
 } from "semantic-ui-react";
-import { formatDate, formatDateTime } from "../../util/functions/utils";
+import { formatDateNoOffset, formatDateTime } from "../../util/functions/utils";
 import { SecureFetch } from "../../util/functions/secureFetch";
 import { config } from "../../util/functions/constants";
 import { UserContext } from "../../util/functions/UserContext";
@@ -198,7 +198,7 @@ export default function ProjectTime(props) {
                                   <span className="mobile-only-label">
                                     Date of Work:{" "}
                                   </span>
-                                  {formatDate(timeLog.work_date)}
+                                  {formatDateNoOffset(timeLog.work_date)}
                                 </TableCell>
                                 <TableCell>
                                   <span className="mobile-only-label">

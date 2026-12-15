@@ -302,6 +302,13 @@ export default function ProjectArchivePanel(props) {
               }
             });
         }
+      })
+      .catch((error) => {
+        console.error(
+          "Failed to load archive data for project:",
+          props.project?.project_id,
+          error,
+        );
       });
   };
 
@@ -407,11 +414,10 @@ export default function ProjectArchivePanel(props) {
       ),
     },
     {
-      type: "input",
+      type: "link",
       label: "URL",
-      placeholder: "URL",
       name: "url",
-      disabled: true,
+      href: !newArchive ? initialState.url : null,
     },
     {
       type: "checkbox",
@@ -482,8 +488,10 @@ export default function ProjectArchivePanel(props) {
             formFieldArray={formFieldArray}
             header={newArchive ? "Create Website" : "Edit Website"}
             button={newArchive ? "plus" : "edit"}
-            callback={() => {
-              loadArchiveData(props.project);
+            callback={(success) => {
+              if (success) {
+                loadArchiveData();
+              }
             }}
             viewOnly={props.viewOnly}
             preSubmit={preSubmit}

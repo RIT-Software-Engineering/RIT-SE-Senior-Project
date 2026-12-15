@@ -72,6 +72,34 @@ function buildSubmissionDownloadName({
   return segments.join("_") + increment + ext;
 }
 
+const getTodayWorkDate = () => {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+
+  const values = Object.fromEntries(
+    parts.map(({ type, value }) => [type, value]),
+  );
+
+  return `${values.year}-${values.month}-${values.day}`;
+};
+
+const calendarDayNumber = (date) => {
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return NaN;
+  }
+
+  const milliseconds = Date.parse(`${date}T00:00:00Z`);
+
+  return Number.isFinite(milliseconds) &&
+    new Date(milliseconds).toISOString().slice(0, 10) === date
+    ? milliseconds / 86400000
+    : NaN;
+};
+
 const DB_CONFIG = require("../database/db_config");
 const CONFIG = require("../config/config");
 const { nanoid } = require("nanoid");
@@ -817,34 +845,22 @@ module.exports = (db) => {
 
       // Validate that the work date is not in the future
       // This prevents users from logging time for dates that haven't occurred yet
-      const workDate = new Date(req.body.date);
-      const currentDate = new Date();
-      const currentDateOnly = new Date(
-        currentDate.getFullYear(),
-        currentDate.getMonth(),
-        currentDate.getDate(),
-      );
-      const workDateOnly = new Date(
-        workDate.getFullYear(),
-        workDate.getMonth(),
-        workDate.getDate(),
-      );
 
-      if (workDateOnly > currentDateOnly) {
-        const error = new Error("Cannot log time for future dates");
-        error.statusCode = 400;
-        return next(error);
+      const workDay = calendarDayNumber(req.body.date);
+      const daysAgo = calendarDayNumber(getTodayWorkDate()) - workDay;
+
+      if (!Number.isFinite(workDay)) {
+        return res.status(400).send("Invalid Date of Work");
       }
 
-      // Validate that the work date is within the past 14 days (2 weeks)
-      // This maintains the existing business rule about recent time logging
-      const twoWeeksAgo = new Date(currentDateOnly);
-      twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 14);
+      if (daysAgo < 0) {
+        return res.status(400).send("Cannot log time for future dates");
+      }
 
-      if (workDateOnly < twoWeeksAgo) {
-        const error = new Error("Cannot log time for dates older than 14 days");
-        error.statusCode = 400;
-        return next(error);
+      if (daysAgo > 14) {
+        return res
+          .status(400)
+          .send("Cannot log time for dates older than 14 days");
       }
 
       let mock_id = req.user.mock ? req.user.mock.system_id : "";
@@ -1617,10 +1633,10 @@ module.exports = (db) => {
       let files = req.files;
       let files_uploaded = [];
 
-      let poster_full = archive.poster_full ?? "";
-      let poster_thumb = archive.poster_thumb ?? "";
-      let archive_image = archive.archive_image ?? "";
-      let video = archive.video ?? "";
+      let poster_full = body.poster_full ?? "";
+      let poster_thumb = body.poster_thumb ?? "";
+      let archive_image = body.archive_image ?? "";
+      let video = body.video ?? "";
 
       if (!(files === undefined || files === null)) {
         if (files.poster_full) {
@@ -3158,7 +3174,7 @@ module.exports = (db) => {
             THEN action_log.notes
             ELSE NULL
           END AS notes,
-          actions.action_title, actions.due_date,
+          actions.action_title, actions.start_date, actions.due_date,
           (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.system_id) name,
           (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.mock_id) mock_name,
           (SELECT users.type FROM users WHERE users.system_id = action_log.system_id) AS user_type,
@@ -3170,7 +3186,7 @@ module.exports = (db) => {
         break;
       case ROLES.COACH:
       case ROLES.ADMIN:
-        getActionLogQuery = `SELECT action_log.*, actions.action_title, actions.due_date,
+        getActionLogQuery = `SELECT action_log.*, actions.action_title, actions.start_date, actions.due_date,
                         (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.system_id) AS name,
                         (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.mock_id) AS mock_name,
                         (SELECT users.type FROM users WHERE users.system_id = action_log.system_id) AS user_type,
@@ -3218,6 +3234,7 @@ module.exports = (db) => {
               ELSE NULL
             END AS notes,
             actions.action_target, actions.action_title, actions.semester,
+            actions.start_date, actions.due_date,
             projects.display_name, projects.title,
             (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.system_id) name,
             (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.mock_id) mock_name,
@@ -3244,6 +3261,7 @@ module.exports = (db) => {
         case ROLES.COACH:
           getActionLogQuery = `SELECT action_log.action_log_id, action_log.submission_datetime AS submission_datetime, action_log.action_template, action_log.system_id, action_log.mock_id,  action_log.project, action_log.notes,
               actions.action_target, actions.action_title, actions.semester,
+              actions.start_date, actions.due_date,
               projects.display_name, projects.title,
               (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.system_id) name,
               (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.mock_id) mock_name,
@@ -3261,6 +3279,7 @@ module.exports = (db) => {
         case ROLES.ADMIN:
           getActionLogQuery = `SELECT action_log.action_log_id, action_log.submission_datetime AS submission_datetime, action_log.action_template, action_log.system_id, action_log.mock_id,  action_log.project, action_log.notes,
               actions.action_target, actions.action_title, actions.semester,
+              actions.start_date, actions.due_date,
               projects.display_name, projects.title,
               (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.system_id) name,
               (SELECT group_concat(users.fname || ' ' || users.lname) FROM users WHERE users.system_id = action_log.mock_id) mock_name,
@@ -4023,7 +4042,7 @@ module.exports = (db) => {
       });
   });
 
-  db_router.get("/getArchiveFromProject", (req, res) => {
+  db_router.get("/getArchiveFromProject", (req, res, next) => {
     let query = `SELECT * FROM archive WHERE archive.project_id=?`;
     let params = [req.query.project_id];
     db.query(query, params)
