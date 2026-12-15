@@ -1,5 +1,8 @@
 #!/bin/bash
 
+echo "Backing up db..."
+cp ./server/server/database/senior_project.db "./server/server/database/senior_project_backup_$(date +%Y%m%d_%H%M%S).db"
+
 # Plan on doing your own git stuff when redeploying
 # echo "Updating code..."
 # sudo git pull
