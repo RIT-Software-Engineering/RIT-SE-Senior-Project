@@ -71,7 +71,7 @@ function HomePage() {
           featuredProjectsPerSlide === 1
             ? 0
             : index === 0
-              ? 0
+              ? 25
               : index === 2
                 ? -25
                 : 0,
