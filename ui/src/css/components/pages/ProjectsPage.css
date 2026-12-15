@@ -88,6 +88,7 @@
   background: none !important;
   padding: none !important;
   cursor: pointer !important;
+  -webkit-appearance: none;
 }
 
 .dropdown--orange:focus {
