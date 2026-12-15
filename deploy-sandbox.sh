@@ -14,15 +14,15 @@ git log -1
 
 
 echo "Moving nginx config to /etc/nginx/conf.d/"
-sudo cp /home/website/RIT-SE-Senior-Project/nginx/senior-project.conf /etc/nginx/conf.d/
+sudo cp /home/website-test/RIT-SE-Senior-Project/nginx/senior-project.conf /etc/nginx/conf.d/
 echo "Moving tls_params config to ~/../../etc/nginx/conf.d/"
-sudo cp /home/website/RIT-SE-Senior-Project/nginx/tls_params /etc/nginx/
+sudo cp /home/website-test/RIT-SE-Senior-Project/nginx/tls_params /etc/nginx/
 
 echo "Installing dependencies"
-cd /home/website/RIT-SE-Senior-Project/server
+cd /home/website-test/RIT-SE-Senior-Project/server
 sudo npm install
 
-cd /home/website/RIT-SE-Senior-Project/ui
+cd /home/website-test/RIT-SE-Senior-Project/ui
 sudo npm install --legacy-peer-deps
 echo "Building react app"
 sudo npm run-script build
