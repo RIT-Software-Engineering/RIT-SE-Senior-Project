@@ -11,7 +11,7 @@ import {
   TableHeaderCell,
   TableRow,
 } from "semantic-ui-react";
-import { formatDate, formatDateTime } from "../../util/functions/utils";
+import { formatDateNoOffset, formatDateTime } from "../../util/functions/utils";
 import { SecureFetch } from "../../util/functions/secureFetch";
 import { config } from "../../util/functions/constants";
 import { UserContext } from "../../util/functions/UserContext";
@@ -161,6 +161,17 @@ export default function ProjectTime(props) {
                                   });
                                   loadContactInfo(timeLog.system_id);
                                 }}
+                                onMouseMove={(e) => {
+                                  const x = e.clientX;
+                                  const y = e.clientY;
+
+                                  setHoverRow((prev) => {
+                                    if (prev?.log !== timeLog) {
+                                      return { log: timeLog, x, y };
+                                    }
+                                    return { ...prev, x, y };
+                                  });
+                                }}
                                 onMouseLeave={() => setHoverRow(null)}
                                 onClick={() => {
                                   setHoverRow(null);
@@ -198,7 +209,7 @@ export default function ProjectTime(props) {
                                   <span className="mobile-only-label">
                                     Date of Work:{" "}
                                   </span>
-                                  {formatDate(timeLog.work_date)}
+                                  {formatDateNoOffset(timeLog.work_date)}
                                 </TableCell>
                                 <TableCell>
                                   <span className="mobile-only-label">
@@ -262,7 +273,7 @@ export default function ProjectTime(props) {
                             open
                             className="universal-tooltip"
                             position="bottom left"
-                            offset={[0, 8]}
+                            offset={[-20, 10]}
                             trigger={
                               <span
                                 style={{
@@ -281,11 +292,6 @@ export default function ProjectTime(props) {
                                 {contact?.value && (
                                   <div>
                                     {contact.label}: {contact.value}
-                                  </div>
-                                )}
-                                {info && (
-                                  <div className="profile-hover">
-                                    Additional Info: {info}
                                   </div>
                                 )}
 

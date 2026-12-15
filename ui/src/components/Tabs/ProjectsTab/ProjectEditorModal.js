@@ -20,6 +20,25 @@ const PROJECT_STATUSES = {
   ARCHIVED: "archive",
 };
 
+const getWebsiteHref = (website) => {
+  if (typeof website !== "string" || !website.trim()) return null;
+
+  const value = website.trim();
+
+  if (/^[a-z][a-z0-9+.-]*:/i.test(value) && !/^https?:\/\//i.test(value)) {
+    return null;
+  }
+
+  try {
+    const url = new URL(
+      /^https?:\/\//i.test(value) ? value : `https://${value}`,
+    );
+    return ["http:", "https:"].includes(url.protocol) ? url.href : null;
+  } catch {
+    return null;
+  }
+};
+
 export const formattedAttachments = (project) => {
   return project?.attachments?.split(", ").map((attachment) => {
     return {
@@ -350,7 +369,18 @@ export default function ProjectEditorModal(props) {
     },
     {
       type: "input",
-      label: "website",
+      label: getWebsiteHref(initialState.website) ? (
+        <a
+          href={getWebsiteHref(initialState.website)}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(event) => event.stopPropagation()}
+        >
+          website
+        </a>
+      ) : (
+        "website"
+      ),
       placeHolder: "website",
       name: "website",
     },

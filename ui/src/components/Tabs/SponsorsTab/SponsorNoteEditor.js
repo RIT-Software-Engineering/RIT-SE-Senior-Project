@@ -61,6 +61,7 @@ export default function SponsorNoteEditor(props) {
             rootNote = (
               <SponsorNote
                 note={notesMap[noteGroup][0]}
+                noEdit={props.viewOnly}
                 isRoot={true}
                 noteGroup={notesMap[noteGroup]}
                 callback={getSponsorNotesData}

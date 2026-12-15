@@ -32,7 +32,7 @@
 4. A “future project” is again similar in functionality to the previous but it indicates that the project’s details are more solidified and that the project will most likely be a candidate for an upcoming semester. For [view only students](users.md#view-only-students) these future projects will appear in their projects tab.
    ![Project Statuses 4](images/projectstatuses4.png)
 
-5. A “candidate” project should physically appear green and again details should still be visible and editable but the project is not operational so the project should yet to appear in the dashboard of assigned members.
+5. A “candidate” project should physically appear purple and again details should still be visible and editable but the project is not operational so the project should yet to appear in the dashboard of assigned members.
    ![Project Statuses 5](images/projectstatuses5.png)
 
 6. An “in progress” project is a live and on going project which finally displays on the “Dashboard” tab of its assigned members. Members can now [complete actions](actions.md#completing) within the project and [log time](logging.md#time-logs) within the project. “In progress” Projects should also appear yellow in project views.
@@ -164,7 +164,10 @@
 8. Pressing submit will save the changes made and we can verify the changes by [mocking in](admin.md#mocking-users) as any of the newly assigned coaches and viewing their assigned projects in the “Projects” tab.
    ![Member Assignment 7](images/memberassignment7.png)
 
-9. To assign a coach from a project simply press the “x” button next to a coaches name in the project edit modal.
-   ![Member Assignment 8](images/memberassignment8.png)
+9. Should a project have more than one coach assigned to it, a student on that project should be able to see both coaches from their profile like so.
+   ![Member Assignment 7.5](images/memberassignmentcoaches.png)
 
-10. Again, submit the changes made and verify that the coach can no longer see the project in their dashboard by either signing in or mocking in as the unassigned coach.
+10. To assign a coach from a project simply press the “x” button next to a coaches name in the project edit modal.
+    ![Member Assignment 8](images/memberassignment8.png)
+
+11. Again, submit the changes made and verify that the coach can no longer see the project in their dashboard by either signing in or mocking in as the unassigned coach.

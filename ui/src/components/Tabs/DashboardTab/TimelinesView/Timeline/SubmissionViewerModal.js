@@ -4,9 +4,22 @@ import SubmissionViewerModalContent from "./SubmissionViewerModalContent";
 import { Button } from "semantic-ui-react";
 
 export default function SubmissionViewerModal(props) {
-  const [open, setOpen] = useState(false);
-  const { action, target, semesterName, projectName, noSubmission, trigger } =
-    props;
+  const {
+    action,
+    target,
+    semesterName,
+    projectName,
+    noSubmission,
+    trigger,
+    defaultOpen,
+    onClosed,
+  } = props;
+  const [open, setOpen] = useState(!trigger || !!defaultOpen);
+
+  const handleClose = () => {
+    setOpen(false);
+    onClosed?.();
+  };
 
   return (
     <ModalWrapper
@@ -14,14 +27,14 @@ export default function SubmissionViewerModal(props) {
       mountNode={document.body}
       open={open}
       onOpen={() => setOpen(true)}
-      onClose={() => setOpen(false)}
-      closeOnDimmerClick={false}
-      closeOnEscape={false}
+      onClose={handleClose}
+      closeOnDimmerClick={true}
+      closeOnEscape={true}
       size="large" // for peer evaluations
       trigger={trigger && <div onClick={() => setOpen(true)}> {trigger} </div>}
-      title={`Submission for ${action.action_title} (${target[0]?.toUpperCase()}${target?.substring(1)} Action)`}
+      title={`Submission for ${action.action_title} (${target?.[0]?.toUpperCase()}${target?.substring(1)} Action)`}
       actions={[
-        <Button key="close" onClick={() => setOpen(false)}>
+        <Button key="close" onClick={handleClose}>
           Close
         </Button>,
       ]}

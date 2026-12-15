@@ -32,22 +32,24 @@ export default function ToolTip(props) {
   const [actionModalOpen, setActionModalOpen] = useState(false);
   const [popupOpen, setPopupOpen] = useState(false);
   const [contactInfo, setContactInfo] = useState({});
+  const [viewedSubmission, setViewedSubmission] = useState(null);
 
   var [hasMockedSubmission, setHasMockedSubmission] = useState(false);
 
-  let isLate = (due, submitted) => {
-    if (!due || !submitted) return false;
-    const dueDate = formatDate(due);
-    const submitDate = formatDate(submitted);
-    return new Date(submitDate) > new Date(dueDate);
+  let daysLate = (due, submitted) => {
+    if (!due || !submitted) return 0;
+
+    const dueDate = Date.parse(`${String(due).slice(0, 10)}T00:00:00Z`);
+    const submitDate = Date.parse(
+      `${String(submitted).slice(0, 10)}T00:00:00Z`,
+    );
+
+    if (!Number.isFinite(dueDate) || !Number.isFinite(submitDate)) return 0;
+
+    return Math.max(0, Math.round((submitDate - dueDate) / 86400000));
   };
 
-  let daysLate = (due, submitted) => {
-    const dueDate = formatDate(due);
-    const submitDate = formatDate(submitted);
-    const diffInMs = new Date(submitDate) - new Date(dueDate);
-    return Math.floor(diffInMs / (1000 * 60 * 60 * 24));
-  };
+  let isLate = (due, submitted) => daysLate(due, submitted) > 0;
 
   let renderIsLate = (submission) => {
     return (
@@ -233,47 +235,40 @@ export default function ToolTip(props) {
                   className="tool-submission"
                   key={submission.action_log_id}
                 >
-                  <SubmissionViewerModal
-                    action={submission}
-                    title={props.action?.action_title}
-                    target={props.action?.action_target}
-                    semesterName={props.semesterName}
-                    projectName={props.projectName}
-                    isOpenCallback={isOpenCallback}
+                  <Popup
+                    on="hover"
+                    className="universal-tooltip"
                     trigger={
-                      <Popup
-                        on="hover"
-                        className="universal-tooltip"
-                        trigger={trigger}
-                        onOpen={() => loadContactInfo(submission.system_id)}
-                        content={
+                      <div onClick={() => setViewedSubmission(submission)}>
+                        {trigger}
+                      </div>
+                    }
+                    onOpen={() => loadContactInfo(submission.system_id)}
+                    content={
+                      <div>
+                        {submission.name}
+                        {contact?.value && (
                           <div>
-                            {submission.name}
-                            {contact?.value && (
-                              <div>
-                                {contact.label}: {contact.value}
-                              </div>
-                            )}
-                            {info && (
-                              <div className="profile-hover">
-                                Additional Info: {info}
-                              </div>
-                            )}
-
-                            {noteText && (
-                              <>
-                                <div
-                                  style={{
-                                    borderTop: "1px solid var(--border-color)",
-                                    margin: "4px -16px",
-                                  }}
-                                />
-                                <div>Note: {noteText}</div>
-                              </>
-                            )}
+                            {contact.label}: {contact.value}
                           </div>
-                        }
-                      />
+                        )}
+                        {info && (
+                          <div className="profile-hover">
+                            Additional Info: {info}
+                          </div>
+                        )}
+                        {noteText && (
+                          <>
+                            <div
+                              style={{
+                                borderTop: "1px solid var(--border-color)",
+                                margin: "4px -16px",
+                              }}
+                            />
+                            <div>Note: {noteText}</div>
+                          </>
+                        )}
+                      </div>
                     }
                   />
                 </span>
@@ -351,6 +346,16 @@ export default function ToolTip(props) {
             }}
           />
         )}
+        {viewedSubmission && (
+          <SubmissionViewerModal
+            action={viewedSubmission}
+            target={props.action?.action_target}
+            semesterName={props.semesterName}
+            projectName={props.projectName}
+            defaultOpen
+            onClosed={() => setViewedSubmission(null)}
+          />
+        )}
       </>
     );
   }
@@ -411,6 +416,16 @@ export default function ToolTip(props) {
               props.onActionModalClose?.();
             }
           }}
+        />
+      )}
+      {viewedSubmission && (
+        <SubmissionViewerModal
+          action={viewedSubmission}
+          target={props.action?.action_target}
+          semesterName={props.semesterName}
+          projectName={props.projectName}
+          defaultOpen
+          onClosed={() => setViewedSubmission(null)}
         />
       )}
     </>

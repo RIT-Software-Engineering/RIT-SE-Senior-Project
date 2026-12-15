@@ -26,34 +26,27 @@
   background: #ff999c;
   text-decoration: line-through;
 } */
-
+/* default accenat for clickable rows */
 .time-row-new {
+  --row-accent: var(--action-bar-proposal-yellow);
   font-weight: bold;
-  box-shadow:
-    inset 6px 0 0 0 var(--action-bar-proposal-yellow),
-    inset 0 -0 0 0 var(--action-bar-proposal-yellow);
+  box-shadow: inset 6px 0 0 0 var(--row-accent);
 }
 
 .time-row-deleted {
-  box-shadow:
-    inset 6px 0 0 0 var(--action-bar-proposal-red),
-    inset 0 -0 0 0 var(--action-bar-proposal-red);
+  --row-accent: var(--action-bar-proposal-red);
   text-decoration: line-through;
+  box-shadow: inset 6px 0 0 0 var(--row-accent);
 }
 
 .ui.table tbody tr.time-row-clickable:hover > td {
   background-color: var(--bg-hover);
 }
+
 .ui.table tbody tr.time-row-clickable:hover > td:first-child {
   background-color: var(--bg-hover);
-  box-shadow:
-    inset 6px 0 0 0 var(--action-bar-proposal-yellow),
-    inset 0 -0 0 0 var(--action-bar-proposal-yellow);
+  box-shadow: inset 6px 0 0 0 var(--row-accent);
 }
-.ui.table tbody tr.time-row-clickable:hover > td:last-child {
-  background-color: var(--bg-hover);
-}
-
 @media only screen and (max-width: 767px) {
   .ui.table tbody tr[class*="time-row-new"] {
     box-shadow: none !important;

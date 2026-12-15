@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { Button, Modal, Icon, Pagination } from "semantic-ui-react";
 import { config } from "../util/functions/constants";
 import ErrorPage from "../pages/ErrorPage";
@@ -296,9 +296,13 @@ function UniqueProjectPage({ projectData }) {
                 // display project page link if slug has been defined
                 project.url_slug !== null && project?.url_slug !== "" && (
                   <div>
-                    <Link to={`/projects/${project.url_slug}`}>
+                    <a
+                      href={`/projects/${project.url_slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {`${baseProjectURL}${project.url_slug}`}
-                    </Link>
+                    </a>
                   </div>
                 )
               }

@@ -54,7 +54,21 @@ export default function ActionEditor(props) {
       }
       semesterMap[actionData.semester].push(actionData);
     }
-    for (const [key, value] of Object.entries(semesterMap)) {
+
+    const sortedSemesters = Object.entries(semesterMap).sort(([a], [b]) => {
+      const semesterA = props.semesterData.find(
+        (s) => String(s.semester_id) === a,
+      );
+      const semesterB = props.semesterData.find(
+        (s) => String(s.semester_id) === b,
+      );
+
+      return (
+        new Date(semesterB?.end_date || 0) - new Date(semesterA?.end_date || 0)
+      );
+    });
+
+    for (const [key, value] of sortedSemesters) {
       semesterPanels.push(
         <ActionTable
           autoLoadSubmissions

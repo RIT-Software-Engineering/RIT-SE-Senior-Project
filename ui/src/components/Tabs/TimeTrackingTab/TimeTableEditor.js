@@ -9,7 +9,35 @@ import { UserContext } from "../../util/functions/UserContext";
 import "./../../../css/components/tabs/time.css";
 
 const MODAL_STATUS = { SUCCESS: "success", FAIL: "fail", CLOSED: false };
-const { differenceInWeeks } = require("date-fns");
+
+const getTodayWorkDate = () => {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+
+  const values = Object.fromEntries(
+    parts.map(({ type, value }) => [type, value]),
+  );
+
+  return `${values.year}-${values.month}-${values.day}`;
+};
+
+const calendarDayNumber = (date) => {
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return NaN;
+  }
+
+  const milliseconds = Date.parse(`${date}T00:00:00Z`);
+
+  return Number.isFinite(milliseconds) &&
+    new Date(milliseconds).toISOString().slice(0, 10) === date
+    ? milliseconds / 86400000
+    : NaN;
+};
+
 export default function TimeTableEditor(props) {
   let initialState = props.initialState;
   let submissionModalMessages = props.submissionModalMessages;
@@ -84,28 +112,19 @@ export default function TimeTableEditor(props) {
       }
     }
     // Validate date is not empty, within past 14 days, and not in the future
-    const workDate = new Date(dataToSubmit["date"]);
-    const currentDate = new Date();
-    const currentDateOnly = new Date(
-      currentDate.getFullYear(),
-      currentDate.getMonth(),
-      currentDate.getDate(),
-    );
-    const workDateOnly = new Date(
-      workDate.getFullYear(),
-      workDate.getMonth(),
-      workDate.getDate(),
-    );
 
-    if (
-      !dataToSubmit["date"] ||
-      differenceInWeeks(currentDateOnly, workDateOnly) >= 2 ||
-      workDateOnly > currentDateOnly
-    ) {
+    const selectedDate = dataToSubmit["date"];
+    const selectedDay = calendarDayNumber(selectedDate);
+    const daysAgo = calendarDayNumber(getTodayWorkDate()) - selectedDay;
+
+    if (!Number.isFinite(selectedDay) || daysAgo < 0 || daysAgo > 14) {
       let errorMessage;
-      if (!dataToSubmit["date"]) {
+
+      if (!selectedDate) {
         errorMessage = "You must enter a Date of Work.";
-      } else if (workDateOnly > currentDateOnly) {
+      } else if (!Number.isFinite(selectedDay)) {
+        errorMessage = "You must enter a valid Date of Work.";
+      } else if (daysAgo < 0) {
         errorMessage = "You cannot log time for future dates.";
       } else {
         errorMessage = "You must enter a Date of Work within the past 14 days.";
@@ -114,6 +133,7 @@ export default function TimeTableEditor(props) {
       if (!errors.includes(errorMessage)) {
         errors.push(errorMessage);
       }
+
       invalid = true;
     }
 
@@ -336,7 +356,7 @@ export default function TimeTableEditor(props) {
           break;
         case "date":
           // Get today's date in YYYY-MM-DD format for max attribute
-          const today = new Date().toISOString().split("T")[0];
+          const today = getTodayWorkDate();
           fieldComponents.push(
             <Form.Field key={field.name}>
               <Form.Input

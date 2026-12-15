@@ -9,9 +9,13 @@ import {
 } from "semantic-ui-react";
 import { ACTION_TARGETS, config } from "../../../../util/functions/constants";
 import { SecureFetch } from "../../../../util/functions/secureFetch";
-import { formatDate } from "../../../../util/functions/utils";
+import {
+  formatDate,
+  formatDateNoOffset,
+} from "../../../../util/functions/utils";
 import EvalReview from "../../../../util/components/EvalReview";
 import ProfileCircle from "../../../../util/components/ProfileCircle";
+import _ from "lodash";
 
 export default function SubmissionViewerModalContent({
   action,
@@ -24,7 +28,6 @@ export default function SubmissionViewerModalContent({
   const [files, setFiles] = useState([]);
   const [notes, setNotes] = useState([]);
   const [noSub, setNoSub] = useState(true);
-  const [due, setDue] = useState(null);
   const [late, setLate] = useState(false);
   const [day, setDay] = useState(0);
   // const contentRef = useRef(null);
@@ -47,6 +50,12 @@ export default function SubmissionViewerModalContent({
       .then((res) => res.json())
       .then((data) => {
         if (data?.length > 0) {
+          console.log(
+            "form_data raw:",
+            data[0].form_data,
+            "files:",
+            data[0].files,
+          );
           const formData = JSON.parse(data[0].form_data.toString());
           const fileData = data[0].files ? data[0].files.split(",") : [];
           const notesData = data[0].notes ? data[0].notes.split(",") : [];
@@ -79,7 +88,6 @@ export default function SubmissionViewerModalContent({
       .then((dueData) => {
         if (!dueData?.length) return;
         const dueDateTime = new Date(dueData[0].due_date);
-        setDue(dueDateTime);
 
         const submitDate = new Date(action.submission_datetime?.split(" ")[0]);
         const isLate = submitDate > dueDateTime;
@@ -117,16 +125,16 @@ export default function SubmissionViewerModalContent({
       {/* Action Card Header Info*/}
       <div style={{ marginBottom: "1.5em" }}>
         <p>
-          <b>Starts:</b> {formatDate(action.start_date)}
+          <b>Starts:</b> {formatDateNoOffset(action.start_date)}
         </p>
         <p>
-          <b>Due:</b> {formatDate(action.due_date)}
+          <b>Due:</b> {formatDateNoOffset(action.due_date)}
         </p>
         <p>
           <b>Semester/Project:</b> {semesterName} – {projectName}
         </p>
         <p>
-          <b>Submission Type:</b> {target}
+          <b>Submission Type:</b> {_.startCase(target)}
         </p>
       </div>
 

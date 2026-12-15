@@ -35,8 +35,9 @@ Actions represent deliverables within each project, which can be assigned and co
 5. Actions with a red background are actions that have not been completed and have due dates that have already been past. If no actions appear to be red, edit an action to start and end at dates in the past, and it should change to red accordingly for those who can view it.
    ![Overdue Action](images/overdueaction.png)
 
-6. Break periods are purple and are only visible on the calendar view if one doesn’t exist, edit an action to a [break period](announcements.md#breaks).
-   ![Break Period Action](images/breakperiodaction.png)
+6. Break periods are purple and are only visible on the gantt and calendar views. If one doesn’t exist, edit an action to a [break period](announcements.md#breaks).
+   ![Break Period Action in gantt](images/gantt1.png)
+   ![Break Period Action in calendar](images/breakperiodaction.png)
 
 ## Completing
 

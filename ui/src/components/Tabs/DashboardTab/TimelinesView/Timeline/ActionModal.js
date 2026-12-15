@@ -534,7 +534,6 @@ export default function ActionModal(props) {
       className="unsaved-modal"
       closeOnDimmerClick={false}
       closeOnEscape={false}
-      closeIcon
       onClose={onActionCancel}
     >
       <Modal.Header>Unsaved Changes</Modal.Header>

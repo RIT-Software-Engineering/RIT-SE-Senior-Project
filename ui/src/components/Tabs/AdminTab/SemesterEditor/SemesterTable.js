@@ -13,35 +13,37 @@ import "../../../../css/utils/responsive.css";
 
 export default function SemesterTable(props) {
   const renderSemester = () => {
-    return props.semesters.map((semester, i) => {
-      return (
-        <TableRow key={i}>
-          <TableCell>{`${semester.name} (ID: ${semester.semester_id})`}</TableCell>
-          <TableCell>
-            <span className="mobile-only-label">Department: </span>
-            {semester.dept}
-          </TableCell>
-          <TableCell>
-            <span className="mobile-only-label">Start Date: </span>
-            {formatDateNoOffset(semester.start_date)}
-          </TableCell>
-          <TableCell>
-            <span className="mobile-only-label">End Date: </span>
-            {formatDateNoOffset(semester.end_date)}
-          </TableCell>
+    return [...props.semesters]
+      .sort((a, b) => new Date(b.end_date) - new Date(a.end_date))
+      .map((semester, i) => {
+        return (
+          <TableRow key={i}>
+            <TableCell>{`${semester.name} (ID: ${semester.semester_id})`}</TableCell>
+            <TableCell>
+              <span className="mobile-only-label">Department: </span>
+              {semester.dept}
+            </TableCell>
+            <TableCell>
+              <span className="mobile-only-label">Start Date: </span>
+              {formatDateNoOffset(semester.start_date)}
+            </TableCell>
+            <TableCell>
+              <span className="mobile-only-label">End Date: </span>
+              {formatDateNoOffset(semester.end_date)}
+            </TableCell>
 
-          <TableCell>
-            <SemesterPanel
-              semester={semester}
-              semesterData={props.semesterData}
-              header={`Currently Editing "${semester.name} (${semester.semester_id})"`}
-              key={"editSemester-" + i}
-              callback={props.callback}
-            />
-          </TableCell>
-        </TableRow>
-      );
-    });
+            <TableCell>
+              <SemesterPanel
+                semester={semester}
+                semesterData={props.semesterData}
+                header={`Currently Editing "${semester.name} (${semester.semester_id})"`}
+                key={"editSemester-" + i}
+                callback={props.callback}
+              />
+            </TableCell>
+          </TableRow>
+        );
+      });
   };
 
   return (

@@ -385,12 +385,11 @@ export default function ArchivePanel(props) {
       label: "priority ***INTEGERS ONLY",
     },
     {
-      // Slug can only be set during initial archive submission.
-      // Afterwards, display the complete public URL.
-      type: "input",
+      type: props.newArchive ? "input" : "link",
       label: props.newArchive ? "URL Slug (this can not be changed)" : "URL",
       placeholder: props.newArchive ? "URL Slug" : "URL",
       name: props.newArchive ? "url_slug" : "url",
+      href: !props.newArchive ? initialState.url : null,
       disabled: !props.newArchive,
     },
     {

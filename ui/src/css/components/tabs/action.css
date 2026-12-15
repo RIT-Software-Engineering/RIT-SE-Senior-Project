@@ -4,36 +4,46 @@
   justify-content: flex-start;
 }
 
-.ui.table tbody tr.action-row-clickable {
-  box-shadow:
-    inset 6px 0 0 0 var(--action-bar-proposal-yellow),
-    inset 0 -0 0 0 var(--action-bar-proposal-yellow);
+.action-table {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
 }
 
-.ui.table tbody tr.action-row-clickable:hover > td {
+.action-row-clickable {
+  --row-accent: var(--action-bar-proposal-gray);
+}
+
+.action-log-state-green {
+  --row-accent: var(--action-bar-proposal-green);
+}
+.action-log-state-yellow {
+  --row-accent: var(--action-bar-proposal-yellow);
+}
+.action-log-state-red {
+  --row-accent: var(--action-bar-proposal-red);
+}
+
+.ui.table tbody tr[class*="action-log-state-"] {
+  box-shadow: inset 6px 0 0 0 var(--row-accent);
+}
+
+.action-row-highlight {
+  font-weight: bold;
+}
+
+.ui.table tbody tr.action-row-clickable:hover > td,
+.ui.table tbody tr.action-row-clickable:hover > td:last-child {
   background-color: var(--bg-hover);
 }
 
 .ui.table tbody tr.action-row-clickable:hover > td:first-child {
   background-color: var(--bg-hover);
-  box-shadow:
-    inset 6px 0 0 0 var(--action-bar-proposal-yellow),
-    inset 0 -0 0 0 var(--action-bar-proposal-yellow);
-}
-
-.ui.table tbody tr.action-row-clickable:hover > td:last-child {
-  background-color: var(--bg-hover);
+  box-shadow: inset 6px 0 0 0 var(--row-accent);
 }
 
 .action-profile {
   margin-left: 4px;
-}
-
-.action-row-highlight {
-  box-shadow:
-    inset 6px 0 0 0 var(--action-bar-proposal-yellow),
-    inset 0 -0 0 0 var(--action-bar-proposal-yellow);
-  font-weight: bold;
 }
 
 .action-state-green {
@@ -61,9 +71,13 @@
 }
 
 @media only screen and (max-width: 767px) {
-  .ui.table tbody tr[class*="action-row-"] {
+  .ui.table tbody tr.action-row-highlight {
     box-shadow: none !important;
-    border-left: 6px solid var(--action-bar-proposal-yellow) !important;
+    border-left: 6px solid var(--row-accent) !important;
+  }
+
+  .ui.table tbody tr.action-row-clickable:hover > td:first-child {
+    box-shadow: none !important;
   }
 }
 
