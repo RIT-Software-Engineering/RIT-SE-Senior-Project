@@ -1,6 +1,6 @@
 const uiConfig = {
   app: {
-    name: "Senior Project",
+    name: "Senior Project Portal",
     orgName: "RIT Software Engineering",
     departmentName: "Golisano College of Computing & Information Sciences",
     url: {
