@@ -33,6 +33,7 @@ export default function ToolTip(props) {
   const [popupOpen, setPopupOpen] = useState(false);
   const [contactInfo, setContactInfo] = useState({});
   const [viewedSubmission, setViewedSubmission] = useState(null);
+  const [popupContext, setPopupContext] = useState(null);
 
   var [hasMockedSubmission, setHasMockedSubmission] = useState(false);
 
@@ -371,28 +372,19 @@ export default function ToolTip(props) {
         wide={hasMockedSubmission}
         className="universal-tooltip"
         offset={[offsetX, 0]}
+        position="top center"
         trigger={props.trigger}
         on="click"
-        onOpen={(event, data) => {
-          console.log("POPUP OPEN");
+        onOpen={(event) => {
           setPopupOpen(true);
-          if (props.containerRef) {
-            try {
-              // purpose is to get the mouse's position relative to the start of the bar
-              let barOffset = data.trigger.ref.current.offsetLeft; // dist from bar start to gantt start
-              let containerScroll = props.containerRef?.current.scrollLeft; // dist from gantt start to left edge of visible container (scroll)
-              let mouseXWithinContainer =
-                event.clientX -
-                props.containerRef?.current.getBoundingClientRect().left; // mouse dist from left (within container)
-              setOffsetX(containerScroll - barOffset + mouseXWithinContainer);
-            } catch (e) {
-              console.log("tooltip positioning", e);
-            }
+          if (event && event.currentTarget) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const buttonCenterX = rect.left + rect.width / 2;
+            setOffsetX(event.clientX - buttonCenterX);
           }
           loadSubmission(props.projectId, props.action?.action_id);
         }}
-        onClose={(event, data) => {
-          console.log("POPUP CLOSE", event, data);
+        onClose={() => {
           setPopupOpen(false);
         }}
       />
