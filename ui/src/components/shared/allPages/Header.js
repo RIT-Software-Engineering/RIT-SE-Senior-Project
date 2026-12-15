@@ -19,7 +19,8 @@ function Header() {
   const location = useLocation();
   const [visible, setVisible] = useState(false);
   const { user } = useContext(UserContext);
-  const darkModePreference = user?.profile_info?.dark_mode ?? "browser";
+  const darkModePreference =
+    user?.profile_info?.dark_mode ?? uiConfig.defaultTheme;
 
   const [darkMode, setDarkMode] = useState(() =>
     resolveDarkMode(darkModePreference),
@@ -99,18 +100,6 @@ function Header() {
               >
                 ALL PROJECTS
               </Button>
-              {signedIn ? (
-                <Button
-                  className="ui button"
-                  onClick={() => {
-                    history.push("/dashboard");
-                  }}
-                >
-                  DASHBOARD
-                </Button>
-              ) : (
-                <></>
-              )}
               <Button
                 className={`ui button ${isActive("/sponsor") ? "active" : ""}`}
                 onClick={() => {

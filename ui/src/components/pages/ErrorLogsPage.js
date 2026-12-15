@@ -6,6 +6,7 @@ import { SecureFetch } from "../util/functions/secureFetch";
 import { config, USERTYPES } from "../util/functions/constants";
 import ErrorLogs from "../Tabs/ErrorsTab/ErrorLogs";
 import "./../../css/components/pages/ErrorLogsPage.css";
+import uiConfig from "../../config/uiConfig";
 
 function ErrorLogsPage() {
   const { user, setUser } = useContext(UserContext);
@@ -36,12 +37,16 @@ function ErrorLogsPage() {
         try {
           parsedProfileInfo = responseUser.profile_info
             ? JSON.parse(responseUser.profile_info.toString())
-            : { additional_info: "", dark_mode: "browser", gantt_view: true };
+            : {
+                additional_info: "",
+                dark_mode: uiConfig.defaultTheme,
+                gantt_view: true,
+              };
         } catch (error) {
           console.error("Error parsing profile_info:", error);
           parsedProfileInfo = {
             additional_info: "",
-            dark_mode: "browser",
+            dark_mode: uiConfig.defaultTheme,
             gantt_view: true,
           };
         }

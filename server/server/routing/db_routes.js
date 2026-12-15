@@ -136,6 +136,7 @@ const {
   recordErrorLogDeleteAudit,
   recordActionSubmissionCreateAudit,
 } = require("../audit/audit_events");
+const { default: uiConfig } = require("../../../ui/src/config/uiConfig");
 
 function lookupNewlyInsertedId(db, table, idColumn, whereFields) {
   const columns = Object.keys(whereFields);
@@ -153,7 +154,7 @@ function lookupNewlyInsertedId(db, table, idColumn, whereFields) {
 const DEFAULT_PROFILE_INFO = {
   additional_info: "",
   preferred_contact: { method: "email", label: "", value: "" },
-  dark_mode: "browser",
+  dark_mode: uiConfig.defaultTheme,
   gantt_view: true,
   calendar_view: false,
   relevant_actions_view: true,

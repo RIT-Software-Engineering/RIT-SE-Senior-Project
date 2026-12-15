@@ -23,6 +23,7 @@ import AuditLogs from "../Tabs/AuditLogsTab/AuditLogs";
 import RecentActivity from "../Tabs/DashboardTab/RecentActivity/RecentActivity";
 import { isSemesterActive } from "../util/functions/utils";
 import "./../../css/utils/helpers.css";
+import uiConfig from "../../config/uiConfig";
 
 export default function DashboardPage() {
   const { user, setUser, setIsAuditTabActive } = useContext(UserContext);
@@ -57,7 +58,7 @@ export default function DashboardPage() {
             ? JSON.parse(responseUser.profile_info.toString())
             : {
                 additional_info: "",
-                dark_mode: "browser",
+                dark_mode: uiConfig.defaultTheme,
                 gantt_view: true,
                 recent_activity_view: true,
                 relevant_actions_view: true,
@@ -66,7 +67,7 @@ export default function DashboardPage() {
           console.error("Error parsing profile_info:", error);
           parsedProfileInfo = {
             additional_info: "",
-            dark_mode: "browser",
+            dark_mode: uiConfig.defaultTheme,
             gantt_view: true,
             recent_activity_view: true,
             relevant_actions_view: true,
