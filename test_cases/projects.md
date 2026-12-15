@@ -164,7 +164,10 @@
 8. Pressing submit will save the changes made and we can verify the changes by [mocking in](admin.md#mocking-users) as any of the newly assigned coaches and viewing their assigned projects in the “Projects” tab.
    ![Member Assignment 7](images/memberassignment7.png)
 
-9. To assign a coach from a project simply press the “x” button next to a coaches name in the project edit modal.
-   ![Member Assignment 8](images/memberassignment8.png)
+9. Should a project have more than one coach assigned to it, a student on that project should be able to see both coaches from their profile like so.
+   ![Member Assignment 7.5](images/memberassignmentcoaches.png)
 
-10. Again, submit the changes made and verify that the coach can no longer see the project in their dashboard by either signing in or mocking in as the unassigned coach.
+10. To assign a coach from a project simply press the “x” button next to a coaches name in the project edit modal.
+    ![Member Assignment 8](images/memberassignment8.png)
+
+11. Again, submit the changes made and verify that the coach can no longer see the project in their dashboard by either signing in or mocking in as the unassigned coach.
