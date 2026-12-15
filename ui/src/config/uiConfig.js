@@ -77,4 +77,4 @@ const uiConfig = {
   defaultTheme: "light",
 };
 
-export default uiConfig;
+module.exports = uiConfig;

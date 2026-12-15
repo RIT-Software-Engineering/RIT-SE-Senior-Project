@@ -136,7 +136,8 @@ const {
   recordErrorLogDeleteAudit,
   recordActionSubmissionCreateAudit,
 } = require("../audit/audit_events");
-const { default: uiConfig } = require("../../../ui/src/config/uiConfig");
+
+const uiConfig = require("../../../ui/src/config/uiConfig");
 
 function lookupNewlyInsertedId(db, table, idColumn, whereFields) {
   const columns = Object.keys(whereFields);
