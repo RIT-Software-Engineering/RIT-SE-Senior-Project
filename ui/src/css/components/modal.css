@@ -455,8 +455,22 @@ body.dark-mode .semantic-centered-modal {
 html body .ui.page.modals.dimmer > .ui.modal.your-custom-modal {
   left: 50% !important;
   right: auto !important;
-  transform: translateX(-50%) !important;
   margin: 2rem 0 !important;
+  transform: translateX(-50%);
+  bottom: auto !important;
+  width: auto !important;
+  max-width: 80vw !important;
+}
+
+html
+  body
+  .ui.page.modals.dimmer
+  > .ui.modal.your-custom-modal
+  > ui.fixed-positioning {
+  left: 50% !important;
+  right: auto !important;
+  margin: 2rem 0 !important;
+  transform: translateX(-50%);
   bottom: auto !important;
   width: auto !important;
   max-width: 80vw !important;
@@ -613,4 +627,6 @@ body.dark-mode .ui.dimmer > .ui.modal.sticky {
   max-height: none !important;
   overflow: visible !important;
   display: block !important;
+
+  right: -1.8rem !important;
 }

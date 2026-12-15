@@ -70,7 +70,7 @@ export default function ModalWrapper({
       closeOnDimmerClick={false}
       closeOnEscape={closeOnEscape}
       closeIcon={closeIcon}
-      className={`${className} your-custom-modal semantic-centered-modal`}
+      className={`${className} ui-fixed-positioning semantic-centered-modal `}
       trigger={trigger}
       dimmer="blurring"
       centered={false}
