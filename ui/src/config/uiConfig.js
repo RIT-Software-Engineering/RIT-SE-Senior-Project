@@ -26,7 +26,7 @@ const uiConfig = {
       allowDismiss: true,
       showOverdueActions: true,
       showActionSubmissions: true,
-      includeCurrentUser: false,
+      includeCurrentUser: true,
     },
   },
   logoPath:

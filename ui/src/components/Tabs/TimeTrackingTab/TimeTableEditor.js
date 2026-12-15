@@ -526,7 +526,7 @@ export default function TimeTableEditor(props) {
         closeOnDimmerClick={false}
         className={"sticky"}
         closeIcon={true}
-        trigger={user.role === "coach" ? null : trigger}
+        trigger={user.role === "student" ? trigger : null}
         onClose={() => {
           setOpen(false);
         }}
