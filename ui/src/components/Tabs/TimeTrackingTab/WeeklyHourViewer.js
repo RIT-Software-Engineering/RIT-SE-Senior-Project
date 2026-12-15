@@ -69,11 +69,14 @@ export default function WeeklyHourViewer(props) {
       closeOnDimmerClick={false}
       size={"fullscreen"}
       className={"sticky"}
-      closeIcon={true}
+      closeIcon={false}
       onOpen={() => {
         setOpen(true);
       }}
       open={open}
+      onclose={() => {
+        setOpen(false);
+      }}
       trigger={
         <div>
           {props.trigger || (
