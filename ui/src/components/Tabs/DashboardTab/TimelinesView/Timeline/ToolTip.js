@@ -239,6 +239,7 @@ export default function ToolTip(props) {
                   <Popup
                     on="hover"
                     className="universal-tooltip"
+                    eventsEnabled={!props.containerRef}
                     trigger={
                       <div onClick={() => setViewedSubmission(submission)}>
                         {trigger}
@@ -366,6 +367,7 @@ export default function ToolTip(props) {
       <Popup
         open={popupOpen}
         header={props.action?.action_title}
+        eventsEnabled={!props.containerRef}
         content={content()}
         closeOnDocumentClick={closeOnDocClick}
         closeOnEscape={true}
