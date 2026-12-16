@@ -237,19 +237,15 @@ function HomePage() {
   }, [projects]);
 
   const getCurrentProjects = (projects) => {
-    const currentProjects = [];
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
-    projects.forEach((project) => {
-      if (!project.end_date || project.end_date === "") {
-        currentProjects.push(project);
-      } else {
-        const today = new Date(`T00:00:00`);
-        if (today <= project.end_date) {
-          currentProjects.push(project);
-        }
-      }
+    return projects.filter((project) => {
+      if (!project.end_date) return true;
+
+      const endDate = new Date(`${project.end_date}T00:00:00`);
+      return endDate >= today;
     });
-    return currentProjects;
   };
 
   return (
