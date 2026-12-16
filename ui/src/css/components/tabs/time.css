@@ -69,13 +69,13 @@
 }
 
 .time-table-cell .proposal-row-yellow {
-  --state-color: #fbbd08;
+  --state-color: var(--action-bar-proposal-yellow);
 }
 .time-table-cell .proposal-row-red {
-  --state-color: #db2828;
+  --state-color: var(--action-bar-proposal-red);
 }
 .time-table-cell .proposal-row-gray {
-  --state-color: #767676;
+  --state-color: var(--action-bar-proposal-grau);
 }
 
 .time-table-cell .proposal-row-yellow,
