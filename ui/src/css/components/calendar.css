@@ -26,6 +26,12 @@
   color: var(--text-primary);
 }
 
+body:has(.ui.modal.active) .calendar-day-popup,
+body:has(.ui.modal.active) [data-popper-placement]:has(> .calendar-day-popup) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 .nav-button {
   background: none;
   border: none;

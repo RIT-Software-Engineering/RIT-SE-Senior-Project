@@ -13,6 +13,7 @@ export function Calendar(props) {
   const [currentMonth, setCurrentMonth] = useState(currentDate.getMonth());
   const [currentYear, setCurrentYear] = useState(currentDate.getFullYear());
   const isDarkMode = document.body.classList.contains("dark-mode");
+  const [expandedDay, setExpandedDay] = useState(null);
 
   // Update month/year when currentDate changes
   useEffect(() => {
@@ -269,6 +270,7 @@ export function Calendar(props) {
       const actionsForDay = getActionsForDay(day);
       const breakPeriod = getBreaksForDay(actionsForDay);
       const maxVisibleActions = 3;
+      const dayKey = `${currentYear}-${currentMonth}-${day}`;
 
       const dayClasses = [
         "calendar-day",
@@ -332,6 +334,24 @@ export function Calendar(props) {
             ).length > maxVisibleActions ? (
               <Popup
                 on="click"
+                open={expandedDay === dayKey}
+                onOpen={() => setExpandedDay(dayKey)}
+                onClose={(e) => {
+                  const selector = ".universal-tooltip, .ui.modal, .ui.modals";
+                  const path = (e?.nativeEvent ?? e)?.composedPath?.() ?? [];
+
+                  if (
+                    e?.target?.closest?.(selector) ||
+                    path.some(
+                      (node) =>
+                        node instanceof Element && node.matches(selector),
+                    )
+                  ) {
+                    return;
+                  }
+
+                  setExpandedDay((prev) => (prev === dayKey ? null : prev));
+                }}
                 exclusive={false}
                 basic
                 keepInViewPort={true}
