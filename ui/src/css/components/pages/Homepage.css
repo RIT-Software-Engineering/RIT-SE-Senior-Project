@@ -203,10 +203,10 @@
   z-index: 4;
 }
 
-.pagination-arrow-right:hover,
-.pagination-arrow-left:hover,
-.pagination-arrow-right-secondary:hover,
-.pagination-arrow-left-secondary:hover {
+.pagination-arrow-right:not(:disabled):hover,
+.pagination-arrow-left:not(:disabled):hover,
+.pagination-arrow-right-secondary:not(:disabled):hover,
+.pagination-arrow-left-secondary:not(:disabled):hover {
   cursor: pointer;
   color: #f76902;
   transition: all 0.25s ease;
@@ -263,9 +263,9 @@
   color: white;
 }
 
-.dark-mode .pagination-arrow-left:hover,
-.dark-mode .pagination-arrow-right:hover,
-.dark-mode .pagination-arrow-left-secondary:hover,
-.dark-mode .pagination-arrow-right-secondary:hover {
+.dark-mode .pagination-arrow-left:not(:disabled):hover,
+.dark-mode .pagination-arrow-right:not(:disabled):hover,
+.dark-mode .pagination-arrow-left-secondary:not(:disabled):hover,
+.dark-mode .pagination-arrow-right-secondary:not(:disabled):hover {
   color: #f76902;
 }

@@ -145,7 +145,7 @@ function Header() {
               closeOnDimmerClick={false}
               className={"dev-sign-in-modal"}
               trigger={
-                <Button className={buttonClassName} style={{ height: "43px" }}>
+                <Button className={buttonClassName}>
                   <Icon name="sign-in" />
                   {devSignInBtnText}
                 </Button>

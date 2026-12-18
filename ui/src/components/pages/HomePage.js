@@ -149,18 +149,37 @@ function HomePage() {
     (currentProjectSlide + 1) * currentProjectsPerSlide,
   );
   const totalFeaturedSlides = featuredProjects.length;
+
   const visibleFeaturedProjects =
-    featuredProjects.length > 0
-      ? Array.from(
-          {
-            length: Math.min(featuredProjectsPerSlide, featuredProjects.length),
-          },
-          (_, i) =>
-            featuredProjects[
-              (featuredProjectSlide + i) % featuredProjects.length
-            ],
-        )
-      : [];
+    featuredProjects.length === 0
+      ? []
+      : featuredProjectsPerSlide === 1
+        ? [featuredProjects[featuredProjectSlide % featuredProjects.length]]
+        : featuredProjects.length === 1
+          ? [null, featuredProjects[0], null]
+          : featuredProjects.length === 2
+            ? [
+                featuredProjects[(featuredProjectSlide + 1) % 2],
+                featuredProjects[featuredProjectSlide % 2],
+                null,
+              ]
+            : featuredProjects.length > 0
+              ? Array.from(
+                  {
+                    length: Math.min(
+                      featuredProjectsPerSlide,
+                      featuredProjects.length,
+                    ),
+                  },
+                  (_, i) =>
+                    featuredProjects[
+                      (featuredProjectSlide + i) % featuredProjects.length
+                    ],
+                )
+              : [];
+
+  const disableFeaturedArrows = totalFeaturedSlides <= featuredProjectsPerSlide;
+  const disableCurrentArrows = totalCurrentSlides <= 1;
 
   /*
    * When the page initially loads, fetches random featured archives.
@@ -265,97 +284,129 @@ function HomePage() {
               )}
             </div>
           </div>
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
-          >
+
+          {totalFeaturedSlides !== 0 && (
             <div
-              className="projects-carousel-wrapper"
-              style={{ paddingTop: "75px", paddingBottom: "75px" }}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+              }}
             >
-              <div className="projects-carousel-content">
-                <button
-                  className="pagination-arrow-left"
-                  onClick={() => {
-                    setFeaturedSlideDirection(-1);
-                    setFeaturedProjectSlide(
-                      (prev) =>
-                        (prev - 1 + totalFeaturedSlides) % totalFeaturedSlides,
-                    );
-                  }}
-                >
-                  <Icon name="arrow alternate circle left outline" />
-                </button>
-
-                <div className="exemplary-projects-carousel">
-                  <AnimatePresence
-                    mode="popLayout"
-                    initial={false}
-                    custom={{ direction: featuredSlideDirection }}
-                  >
-                    {visibleFeaturedProjects.map((featuredProject, index) => {
-                      const key = featuredProject.archive_id;
-
-                      let cardClass;
-                      if (featuredProjectsPerSlide === 1) {
-                        cardClass = "card-exemplary";
-                      } else {
-                        cardClass =
-                          index === 0
-                            ? "card-exemplary-left"
-                            : index === 2
-                              ? "card-exemplary-right"
-                              : "card-exemplary";
-                      }
-
-                      return (
-                        <motion.div
-                          layout="position"
-                          key={key}
-                          custom={{ direction: featuredSlideDirection, index }}
-                          variants={featuredCardAnimations}
-                          initial="enter"
-                          animate="center"
-                          exit="exit"
-                          style={{ transformStyle: "preserve-3d" }}
-                        >
-                          <ProjectCard
-                            project={featuredProject}
-                            onClick={() => setSelectedProject(featuredProject)}
-                            cardClass={cardClass}
-                          />
-                        </motion.div>
+              <div
+                className="projects-carousel-wrapper"
+                style={{ paddingTop: "75px", paddingBottom: "75px" }}
+              >
+                <div className="projects-carousel-content">
+                  <button
+                    className="pagination-arrow-left"
+                    disabled={disableFeaturedArrows}
+                    onClick={() => {
+                      setFeaturedSlideDirection(-1);
+                      setFeaturedProjectSlide(
+                        (prev) =>
+                          (prev - 1 + totalFeaturedSlides) %
+                          totalFeaturedSlides,
                       );
-                    })}
-                  </AnimatePresence>
-                </div>
+                    }}
+                  >
+                    <Icon name="arrow alternate circle left outline" />
+                  </button>
 
-                <button
-                  className="pagination-arrow-right"
-                  onClick={() => {
-                    setFeaturedSlideDirection(1);
-                    setFeaturedProjectSlide(
-                      (prev) => (prev + 1) % totalFeaturedSlides,
-                    );
-                  }}
-                >
-                  <Icon name="arrow alternate circle right outline" />
-                </button>
+                  <div className="exemplary-projects-carousel">
+                    <AnimatePresence
+                      mode="popLayout"
+                      initial={false}
+                      custom={{ direction: featuredSlideDirection }}
+                    >
+                      {visibleFeaturedProjects.map((featuredProject, index) => {
+                        if (!featuredProject) {
+                          return (
+                            <div
+                              className={
+                                index === 0
+                                  ? "card-exemplary-left"
+                                  : "card-exemplary-right"
+                              }
+                              style={{
+                                visibility: "hidden",
+                                pointerEvents: "none",
+                              }}
+                            ></div>
+                          );
+                        }
+                        const key =
+                          featuredProject.id ??
+                          featuredProject._id ??
+                          featuredProject.archive_id ??
+                          featuredProject.title;
+
+                        let cardClass;
+                        if (featuredProjectsPerSlide === 1) {
+                          cardClass = "card-exemplary";
+                        } else {
+                          cardClass =
+                            index === 0
+                              ? "card-exemplary-left"
+                              : index === 2
+                                ? "card-exemplary-right"
+                                : "card-exemplary";
+                        }
+
+                        return (
+                          <motion.div
+                            layout="position"
+                            key={key}
+                            custom={{
+                              direction: featuredSlideDirection,
+                              index,
+                            }}
+                            variants={featuredCardAnimations}
+                            initial="enter"
+                            animate="center"
+                            exit="exit"
+                            style={{ transformStyle: "preserve-3d" }}
+                          >
+                            <ProjectCard
+                              project={featuredProject}
+                              onClick={() =>
+                                setSelectedProject(featuredProject)
+                              }
+                              cardClass={cardClass}
+                            />
+                          </motion.div>
+                        );
+                      })}
+                    </AnimatePresence>
+                  </div>
+
+                  <button
+                    className="pagination-arrow-right"
+                    disabled={disableFeaturedArrows}
+                    onClick={() => {
+                      setFeaturedSlideDirection(1);
+                      setFeaturedProjectSlide(
+                        (prev) => (prev + 1) % totalFeaturedSlides,
+                      );
+                    }}
+                  >
+                    <Icon name="arrow alternate circle right outline" />
+                  </button>
+                </div>
+                <div className="gradient-overlay-left"></div>
+                <div className="gradient-overlay-right"></div>
               </div>
-              <div className="gradient-overlay-left"></div>
-              <div className="gradient-overlay-right"></div>
+              <div
+                className="ui header"
+                style={{ marginTop: -40, marginBottom: 20 }}
+              >
+                {featuredProjectSlide + 1} of {totalFeaturedSlides}
+              </div>
             </div>
-            <div
-              className="ui header"
-              style={{ marginTop: -40, marginBottom: 20 }}
-            >
-              {featuredProjectSlide + 1} of {totalFeaturedSlides}
-            </div>
-          </div>
+          )}
         </div>
+
+        {totalFeaturedSlides == 0 && <div style={{ padding: 30 }} />}
 
         <div className="ui invisible divider"></div>
         <div className="row secondaryInfoRow ui homepage-panel">
@@ -387,77 +438,84 @@ function HomePage() {
               alignItems: "center",
             }}
           >
-            {currentProjectsHTML && (
-              <InnerHTML
-                html={currentProjectsHTML}
-                className="ui homepage-panel header"
-                style={{ paddingTop: 15, paddingBottom: 25 }}
-              />
-            )}
-            <div className="projects-carousel-wrapper">
-              <div className="current-projects-carousel">
-                <button
-                  className="pagination-arrow-left-secondary"
-                  onClick={() => {
-                    if (totalCurrentSlides <= 1) return;
-                    setCurrentSlideDirection(-1);
-                    setCurrentProjectSlide(
-                      (prev) =>
-                        (prev - 1 + totalCurrentSlides) % totalCurrentSlides,
-                    );
-                  }}
-                >
-                  <Icon name="arrow alternate circle left outline" />
-                </button>
+            {currentProjects.length !== 0 && (
+              <>
+                {currentProjectsHTML && (
+                  <InnerHTML
+                    html={currentProjectsHTML}
+                    className="ui homepage-panel header"
+                    style={{ paddingTop: 15, paddingBottom: 25 }}
+                  />
+                )}
+                <div className="projects-carousel-wrapper">
+                  <div className="current-projects-carousel">
+                    <button
+                      className="pagination-arrow-left-secondary"
+                      disabled={disableCurrentArrows}
+                      onClick={() => {
+                        if (totalCurrentSlides <= 1) return;
+                        setCurrentSlideDirection(-1);
+                        setCurrentProjectSlide(
+                          (prev) =>
+                            (prev - 1 + totalCurrentSlides) %
+                            totalCurrentSlides,
+                        );
+                      }}
+                    >
+                      <Icon name="arrow alternate circle left outline" />
+                    </button>
 
-                <AnimatePresence mode="wait" custom={currentSlideDirection}>
-                  <motion.div
-                    className="current-projects-carousel"
-                    key={currentProjectSlide}
-                  >
-                    {visibleCurrentProjects.map((currentProject, index) => (
+                    <AnimatePresence mode="wait" custom={currentSlideDirection}>
                       <motion.div
-                        key={currentProject.id}
-                        custom={currentSlideDirection}
-                        variants={currentSlideAnimations}
-                        initial="enter"
-                        whileInView="center"
-                        viewport={{ once: true, amount: 0.5 }}
-                        exit="exit"
-                        transition={{
-                          duration: 0.4,
-                          ease: "easeInOut",
-                          delay: index * 0.1,
-                        }}
+                        className="current-projects-carousel"
+                        key={currentProjectSlide}
                       >
-                        <ProjectCard
-                          project={currentProject}
-                          onClick={() => setSelectedProject(currentProject)}
-                        />
+                        {visibleCurrentProjects.map((currentProject, index) => (
+                          <motion.div
+                            key={currentProject.id}
+                            custom={currentSlideDirection}
+                            variants={currentSlideAnimations}
+                            initial="enter"
+                            whileInView="center"
+                            viewport={{ once: true, amount: 0.5 }}
+                            exit="exit"
+                            transition={{
+                              duration: 0.4,
+                              ease: "easeInOut",
+                              delay: index * 0.1,
+                            }}
+                          >
+                            <ProjectCard
+                              project={currentProject}
+                              onClick={() => setSelectedProject(currentProject)}
+                            />
+                          </motion.div>
+                        ))}
                       </motion.div>
-                    ))}
-                  </motion.div>
-                </AnimatePresence>
+                    </AnimatePresence>
 
-                <button
-                  className="pagination-arrow-right-secondary"
-                  onClick={() => {
-                    setCurrentSlideDirection(1);
-                    setCurrentProjectSlide(
-                      (prev) => (prev + 1) % totalCurrentSlides,
-                    );
-                  }}
+                    <button
+                      className="pagination-arrow-right-secondary"
+                      disabled={disableCurrentArrows}
+                      onClick={() => {
+                        setCurrentSlideDirection(1);
+                        setCurrentProjectSlide(
+                          (prev) => (prev + 1) % totalCurrentSlides,
+                        );
+                      }}
+                    >
+                      <Icon name="arrow alternate circle right outline" />
+                    </button>
+                  </div>
+                </div>
+                <div
+                  className="ui header"
+                  style={{ marginTop: 20, marginBottom: 25 }}
                 >
-                  <Icon name="arrow alternate circle right outline" />
-                </button>
-              </div>
-            </div>
-            <div
-              className="ui header"
-              style={{ marginTop: 20, marginBottom: 25 }}
-            >
-              {currentProjectSlide + 1} of {totalCurrentSlides}
-            </div>
+                  {currentProjectSlide + 1} of {totalCurrentSlides}
+                </div>
+              </>
+            )}
             <div class="row">
               <button
                 id="allProjectsBtn"
