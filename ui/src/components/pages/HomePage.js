@@ -297,11 +297,7 @@ function HomePage() {
                     custom={{ direction: featuredSlideDirection }}
                   >
                     {visibleFeaturedProjects.map((featuredProject, index) => {
-                      const key =
-                        featuredProject.id ??
-                        featuredProject._id ??
-                        featuredProject.project_id ??
-                        featuredProject.title;
+                      const key = featuredProject.archive_id;
 
                       let cardClass;
                       if (featuredProjectsPerSlide === 1) {
