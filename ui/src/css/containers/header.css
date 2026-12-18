@@ -61,6 +61,8 @@
 }
 
 #navbar .ui.button {
+  height: 43px;
+  margin-right: 1rem;
   color: white;
   background-color: transparent;
   border: none;
@@ -83,6 +85,7 @@
 }
 
 #navbar .ui.button-secondary {
+  height: 43px;
   color: white;
   background-color: #f76902;
   border: none;
