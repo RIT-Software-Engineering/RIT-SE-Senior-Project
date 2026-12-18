@@ -335,11 +335,7 @@ function HomePage() {
                             ></div>
                           );
                         }
-                        const key =
-                          featuredProject.id ??
-                          featuredProject._id ??
-                          featuredProject.archive_id ??
-                          featuredProject.title;
+                        const key = featuredProject.archive_id;
 
                         let cardClass;
                         if (featuredProjectsPerSlide === 1) {
