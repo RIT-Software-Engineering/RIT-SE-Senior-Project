@@ -150,17 +150,28 @@ function HomePage() {
   );
   const totalFeaturedSlides = featuredProjects.length;
   const visibleFeaturedProjects =
-    featuredProjects.length > 0
-      ? Array.from(
-          {
-            length: Math.min(featuredProjectsPerSlide, featuredProjects.length),
-          },
-          (_, i) =>
-            featuredProjects[
-              (featuredProjectSlide + i) % featuredProjects.length
-            ],
-        )
-      : [];
+    featuredProjects.length === 0
+      ? []
+      : featuredProjects.length === 2
+        ? [
+            featuredProjects[(featuredProjectSlide + 1) % 2],
+            featuredProjects[featuredProjectSlide % 2],
+            null,
+          ]
+        : featuredProjects.length > 0
+          ? Array.from(
+              {
+                length: Math.min(
+                  featuredProjectsPerSlide,
+                  featuredProjects.length,
+                ),
+              },
+              (_, i) =>
+                featuredProjects[
+                  (featuredProjectSlide + i) % featuredProjects.length
+                ],
+            )
+          : [];
 
   /*
    * When the page initially loads, fetches random featured archives.
@@ -297,10 +308,25 @@ function HomePage() {
                     custom={{ direction: featuredSlideDirection }}
                   >
                     {visibleFeaturedProjects.map((featuredProject, index) => {
+                      if (!featuredProject) {
+                        return (
+                          <div
+                            className={
+                              index === 0
+                                ? "card-exemplary-left"
+                                : "card-exemplary-right"
+                            }
+                            style={{
+                              visibility: "hidden",
+                              pointerEvents: "none",
+                            }}
+                          ></div>
+                        );
+                      }
                       const key =
                         featuredProject.id ??
                         featuredProject._id ??
-                        featuredProject.project_id ??
+                        featuredProject.archive_id ??
                         featuredProject.title;
 
                       let cardClass;
