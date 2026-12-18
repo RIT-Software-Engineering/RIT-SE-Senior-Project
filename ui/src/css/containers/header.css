@@ -119,6 +119,10 @@
   align-items: center;
 }
 
+#navbar .ui.button .header-span * {
+  cursor: inherit;
+}
+
 .header-profile {
   margin-left: 8px;
   padding-top: 2px;
