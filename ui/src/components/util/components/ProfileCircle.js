@@ -6,6 +6,26 @@ import { SecureFetch } from "../functions/secureFetch";
 import { config } from "../functions/constants";
 import { UserContext } from "../functions/UserContext";
 
+const profileRequests = new WeakMap();
+
+function getProfile(viewer, id) {
+  if (!profileRequests.has(viewer)) profileRequests.set(viewer, new Map());
+  const profiles = profileRequests.get(viewer);
+  const cached = profiles.get(id);
+  if (cached && cached.expires > Date.now()) return cached.request;
+
+  const request = SecureFetch(
+    `${config.url.API_GET_ADDITIONAL_INFO}?system_id=${encodeURIComponent(id)}`,
+  )
+    .then((response) => response.json())
+    .catch((error) => {
+      profiles.delete(id);
+      throw error;
+    });
+  profiles.set(id, { request, expires: Date.now() + 30000 });
+  return request;
+}
+
 export default function ProfileCircle(props) {
   const {
     user,
@@ -48,25 +68,23 @@ export default function ProfileCircle(props) {
     allowInfo ||
     (!!user?.system_id && user.system_id === viewer?.user);
 
+  const [hovered, setHovered] = useState(false);
+  const id = user?.system_id;
+
   useEffect(() => {
-    if (!user?.system_id || !canSeeInfo) return;
+    if (!hovered || !id || !canSeeInfo || !viewer) return;
     let cancelled = false;
-
-    SecureFetch(
-      `${config.url.API_GET_ADDITIONAL_INFO}?system_id=${user.system_id}`,
-    )
-      .then((r) => r.json())
+    getProfile(viewer, id)
       .then((data) => {
-        if (!cancelled) setAdditionalInfo(data);
+        if (!cancelled) setAdditionalInfo({ data, viewer, id });
       })
-      .catch((err) =>
-        console.error("Error fetching additional user info:", err),
+      .catch((error) =>
+        console.error("Error fetching additional user info:", error),
       );
-
     return () => {
       cancelled = true;
     };
-  }, [user?.system_id, canSeeInfo]);
+  }, [hovered, id, canSeeInfo, viewer]);
 
   function randColorFromName(name) {
     const hash = Array.from(name).reduce(
@@ -171,16 +189,23 @@ export default function ProfileCircle(props) {
     </div>
   );
 
-  const contact = additionalInfo?.contact;
-  const info = additionalInfo?.additional_info;
+  const data =
+    additionalInfo?.viewer === viewer && additionalInfo?.id === id
+      ? additionalInfo?.data
+      : null;
+  const contact = data?.contact;
+  const info = data?.additional_info;
 
-  if (!canSeeInfo || !user?.system_id || (!contact?.value && !info)) {
+  if (!canSeeInfo || !id) {
     return profileElement;
   }
 
   return (
     <Popup
       on="hover"
+      open={hovered && Boolean(contact?.value || info)}
+      onOpen={() => setHovered(true)}
+      onClose={() => setHovered(false)}
       trigger={profileElement}
       className="universal-tooltip"
       content={

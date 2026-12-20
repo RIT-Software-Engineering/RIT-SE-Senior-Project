@@ -12,7 +12,13 @@ import HoverButton from "../../util/components/HoverButton";
  *      Notable props: newArchive, indicates whether a project has been added to archives or not
  */
 export default function ProjectArchivePanel(props) {
-  const [newArchive, setNewArchive] = useState(null);
+  const [archiveStatus, setArchiveStatus] = useState(null);
+  const newArchive =
+    archiveStatus?.project === props.project
+      ? archiveStatus.isNew
+      : !props.project?.has_archive;
+  const setNewArchive = (isNew) =>
+    setArchiveStatus({ project: props.project, isNew });
   const { user } = useContext(UserContext);
   const isStudent = user?.role === USERTYPES.STUDENT;
   const canEdit =
@@ -313,11 +319,9 @@ export default function ProjectArchivePanel(props) {
       {canEdit && (
         <HoverButton
           content={
-            newArchive === null
-              ? "Manage Public Project Profile"
-              : newArchive
-                ? "Create Public Project Profile"
-                : "Edit Public Project Profile"
+            newArchive
+              ? "Create Public Project Profile"
+              : "Edit Public Project Profile"
           }
         >
           <DatabaseTableEditor
@@ -327,9 +331,7 @@ export default function ProjectArchivePanel(props) {
             submitRoute={submitRouter}
             formFieldArray={formFieldArray}
             header={newArchive ? "Create Website" : "Edit Website"}
-            button={
-              newArchive === null ? "globe" : newArchive ? "plus" : "edit"
-            }
+            button={newArchive ? "plus" : "edit"}
             callback={(success) => {
               if (success) {
                 setNewArchive(false);

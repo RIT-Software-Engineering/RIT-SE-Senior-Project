@@ -78,19 +78,17 @@ export default function AdminView(props) {
           setSearchCoaches([]);
           setSearchStudents([]);
         });
-
-      const handleClickOutside = (event) => {
-        if (ref && !ref.current.contains(event.target) && isOpen) {
-          setIsOpen(false);
-        }
-      };
-
-      document.addEventListener("click", handleClickOutside);
-      return () => {
-        document.removeEventListener("click", handleClickOutside);
-      };
     }
-  }, [user, ref, isOpen]);
+  }, [user.role, user.user]);
+
+  useEffect(() => {
+    if (!isOpen || user.role !== USERTYPES.ADMIN) return;
+    const handleClickOutside = (event) => {
+      if (ref.current && !ref.current.contains(event.target)) setIsOpen(false);
+    };
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
+  }, [user.role, isOpen]);
 
   const changeView = () => {
     // changes view for admin to another user
