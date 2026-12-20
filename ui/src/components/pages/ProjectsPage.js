@@ -1,7 +1,14 @@
 import { useState, useEffect } from "react";
 import ProjectCard from "../shared/ProjectCard.js";
 import ProjectModal from "../shared/ProjectModal.js";
-import { Checkbox, Dropdown, Icon, Input, Pagination } from "semantic-ui-react";
+import {
+  Checkbox,
+  Dropdown,
+  Icon,
+  Input,
+  Pagination,
+  Form,
+} from "semantic-ui-react";
 import { config } from "../util/functions/constants";
 import { SecureFetch } from "../util/functions/secureFetch";
 import { decode } from "html-entities";
@@ -11,15 +18,6 @@ import "../../css/components/pages/ProjectsPage.css";
 import "../../css/components/shared/projectCard.css";
 
 const PROJECTS_PER_PAGE = 9;
-
-//based on zero-indexing
-const SPRING_SEMESTER_START_MONTH = uiConfig.terms.spring.start;
-const SUMMER_SEMESTER_START_MONTH = uiConfig.terms.summer.start;
-const FALL_SEMESTER_START_MONTH = uiConfig.terms.fall.start;
-
-const SPRING_SEMESTER_END_MONTH = uiConfig.terms.spring.end;
-const SUMMER_SEMESTER_END_MONTH = uiConfig.terms.summer.end;
-const FALL_SEMESTER_END_MONTH = uiConfig.terms.fall.end;
 
 /**
  * Projects page visible on main page of the website without signing in.
@@ -33,6 +31,8 @@ function ProjectsPage() {
   const [selectedStatus, setSelectedStatus] = useState("");
   const [selectedAward, setSelectedAward] = useState("");
   const [selectedProject, setSelectedProject] = useState(null);
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
 
   useEffect(() => {
     getAllProjects();
@@ -57,8 +57,6 @@ function ProjectsPage() {
       })
       .then((data) => {
         setAllProjects(data.projects);
-        const semesters = getProjectDateRange(data.projects);
-        setAvailableSemesters(semesters);
       })
       .catch((error) => {
         console.error(error);
@@ -76,129 +74,9 @@ function ProjectsPage() {
     return decode(synopsis).replace(/\r\n|\r/g, "\n");
   };
 
-  const getMonthName = (num) => {
-    const name = new Date(2000, num).toLocaleString("en-US", { month: "long" });
-    return name;
-  };
-
-  const getProjectDateRange = (projects) => {
-    const semesters = new Set();
-
-    projects.forEach((project) => {
-      const start = new Date(`${project.start_date}T00:00:00`);
-      const startMonth = start.getMonth();
-
-      let end;
-      let endMonth;
-
-      if (!project.end_date || project.end_date == "") {
-        end = new Date();
-        const todayMonth = end.getMonth();
-
-        if (todayMonth <= SPRING_SEMESTER_END_MONTH) {
-          endMonth = SPRING_SEMESTER_END_MONTH;
-        } else if (todayMonth <= SUMMER_SEMESTER_END_MONTH) {
-          endMonth = SUMMER_SEMESTER_END_MONTH;
-        } else {
-          endMonth = FALL_SEMESTER_END_MONTH;
-        }
-        end.setMonth(endMonth);
-      } else {
-        end = new Date(`${project.end_date}T00:00:00`);
-        endMonth = end.getMonth();
-      }
-
-      if (startMonth === SPRING_SEMESTER_START_MONTH) {
-        semesters.add(
-          `${getMonthName(SPRING_SEMESTER_START_MONTH)} ${start.getFullYear()} - ${getMonthName(SPRING_SEMESTER_END_MONTH)} ${start.getFullYear()}`,
-        );
-      } else if (startMonth === SUMMER_SEMESTER_START_MONTH) {
-        semesters.add(
-          `${getMonthName(SUMMER_SEMESTER_START_MONTH)} ${start.getFullYear()} - ${getMonthName(SUMMER_SEMESTER_END_MONTH)} ${start.getFullYear()}`,
-        );
-      } else if (startMonth === FALL_SEMESTER_START_MONTH) {
-        semesters.add(
-          `${getMonthName(FALL_SEMESTER_START_MONTH)} ${start.getFullYear()} - ${getMonthName(FALL_SEMESTER_END_MONTH)} ${start.getFullYear()}`,
-        );
-      }
-
-      if (endMonth === SPRING_SEMESTER_END_MONTH) {
-        semesters.add(
-          `${getMonthName(SPRING_SEMESTER_START_MONTH)} ${start.getFullYear()} - ${getMonthName(SPRING_SEMESTER_END_MONTH)} ${start.getFullYear()}`,
-        );
-      } else if (endMonth === SUMMER_SEMESTER_END_MONTH) {
-        semesters.add(
-          `${getMonthName(SUMMER_SEMESTER_START_MONTH)} ${start.getFullYear()} - ${getMonthName(SUMMER_SEMESTER_END_MONTH)} ${start.getFullYear()}`,
-        );
-      } else if (endMonth === FALL_SEMESTER_END_MONTH) {
-        semesters.add(
-          `${getMonthName(FALL_SEMESTER_START_MONTH)} ${start.getFullYear()} - ${getMonthName(FALL_SEMESTER_END_MONTH)} ${start.getFullYear()}`,
-        );
-      }
-    });
-
-    return [...semesters].sort().reverse();
-  };
-
   const filteredProjects = allProjects.filter((project) => {
     const start = new Date(`${project.start_date}T00:00:00`);
     const end = new Date(`${project.end_date}T00:00:00`);
-    const startMonth = start.getMonth();
-    const endMonth = end.getMonth();
-
-    let matchesSemester = false;
-
-    if (startMonth === SPRING_SEMESTER_START_MONTH) {
-      if (
-        selectedSemesters.includes(
-          `${getMonthName(SPRING_SEMESTER_START_MONTH)} ${start.getFullYear()} - ${getMonthName(SPRING_SEMESTER_END_MONTH)} ${start.getFullYear()}`,
-        )
-      ) {
-        matchesSemester = true;
-      }
-    } else if (startMonth === SUMMER_SEMESTER_START_MONTH) {
-      if (
-        selectedSemesters.includes(
-          `${getMonthName(SUMMER_SEMESTER_START_MONTH)} ${start.getFullYear()} - ${getMonthName(SUMMER_SEMESTER_END_MONTH)} ${start.getFullYear()}`,
-        )
-      ) {
-        matchesSemester = true;
-      }
-    } else if (startMonth === FALL_SEMESTER_START_MONTH) {
-      if (
-        selectedSemesters.includes(
-          `${getMonthName(FALL_SEMESTER_START_MONTH)} ${start.getFullYear()} - ${getMonthName(FALL_SEMESTER_END_MONTH)} ${start.getFullYear()}`,
-        )
-      ) {
-        matchesSemester = true;
-      }
-    }
-
-    if (endMonth === SPRING_SEMESTER_END_MONTH) {
-      if (
-        selectedSemesters.includes(
-          `${getMonthName(SPRING_SEMESTER_START_MONTH)} ${start.getFullYear()} - ${getMonthName(SPRING_SEMESTER_END_MONTH)} ${start.getFullYear()}`,
-        )
-      ) {
-        matchesSemester = true;
-      }
-    } else if (endMonth === SUMMER_SEMESTER_END_MONTH) {
-      if (
-        selectedSemesters.includes(
-          `${getMonthName(SUMMER_SEMESTER_START_MONTH)} ${start.getFullYear()} - ${getMonthName(SUMMER_SEMESTER_END_MONTH)} ${start.getFullYear()}`,
-        )
-      ) {
-        matchesSemester = true;
-      }
-    } else if (endMonth === FALL_SEMESTER_END_MONTH) {
-      if (
-        selectedSemesters.includes(
-          `${getMonthName(FALL_SEMESTER_START_MONTH)} ${start.getFullYear()} - ${getMonthName(FALL_SEMESTER_END_MONTH)} ${start.getFullYear()}`,
-        )
-      ) {
-        matchesSemester = true;
-      }
-    }
 
     const matchesAward =
       selectedAward === "any" ||
@@ -233,7 +111,7 @@ function ProjectsPage() {
         .toLowerCase()
         .includes(searchBarValue.toLowerCase());
 
-    return matchesSemester && matchesAward && matchesStatus && matchesSearch;
+    return matchesAward && matchesStatus && matchesSearch;
   });
 
   const totalPages = Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE);
@@ -281,48 +159,25 @@ function ProjectsPage() {
           />
 
           <div className="dropdown-filters">
-            <Dropdown
-              className="dropdown--orange"
-              text="Terms"
-              selection
-              closeOnChange={false}
-              style={{ marginRight: 0 }}
-            >
-              <Dropdown.Menu className="dropdown-menu">
-                {availableSemesters.map((semester) => (
-                  <Dropdown.Item
-                    key={semester}
-                    value={semester}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedSemesters((prev) =>
-                        prev.includes(semester)
-                          ? prev.filter((s) => s !== semester)
-                          : [...prev, semester],
-                      );
-                    }}
-                  >
-                    <Checkbox
-                      label={semester}
-                      checked={selectedSemesters.includes(semester)}
-                      style={{ pointerEvents: "none" }}
-                      onChange={() => {}}
-                    />
-                  </Dropdown.Item>
-                ))}
-              </Dropdown.Menu>
-            </Dropdown>
-            <select
-              className="dropdown--orange"
-              value={selectedStatus}
-              onChange={(e) => setSelectedStatus(e.target.value)}
-            >
-              <option value="" disabled>
-                Status
-              </option>
-              <option value="any">All</option>
-              <option value="current">Current</option>
-            </select>
+            <Form style={{ display: "flex", flexDirection: "row", gap: 10 }}>
+              <Form.Input
+                fluid
+                label="Start Date"
+                placeholder="MM/DD/YYYY"
+                value={startDate}
+                onChange={(e) => setStartDate(e)}
+                style={{ width: 120 }}
+              />
+              <Form.Input
+                fluid
+                label="End Date"
+                placeholder="MM/DD/YYYY"
+                value={endDate}
+                onChange={(e) => setEndDate(e)}
+                style={{ width: 120 }}
+              />
+            </Form>
+
             <select
               className="dropdown--orange"
               value={selectedAward}
