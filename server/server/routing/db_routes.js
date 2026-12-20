@@ -1090,7 +1090,8 @@ module.exports = (db) => {
   db_router.get("/getArchiveProjects", (req, res, next) => {
     const { resultLimit, offset } = req.query;
     let skipNum = offset * resultLimit;
-    let projectsQuery = `SELECT * FROM ${DB_CONFIG.tableNames.archive} WHERE
+    const columns = req.query.slugsOnly === "true" ? "url_slug" : "*";
+    let projectsQuery = `SELECT ${columns} FROM ${DB_CONFIG.tableNames.archive} WHERE
             oid NOT IN (SELECT oid FROM ${DB_CONFIG.tableNames.archive} ORDER BY archive_id LIMIT ?)
             ORDER BY archive_id LIMIT ?`;
     let rowCountQuery = `SELECT COUNT(*) FROM ${DB_CONFIG.tableNames.archive}`;
@@ -1112,6 +1113,11 @@ module.exports = (db) => {
       });
   });
 
+  const projectColumns = `projects.*,
+    projects.project_id IN (
+      SELECT project_id FROM archive WHERE project_id IS NOT NULL
+    ) AS has_archive`;
+
   /**
    * Responds with projects from database
    *
@@ -1121,7 +1127,7 @@ module.exports = (db) => {
     "/getProjects",
     [UserAuth.isCoachOrAdmin],
     async (req, res, next) => {
-      const query = "SELECT * from projects";
+      const query = `SELECT ${projectColumns} FROM projects`;
       db.query(query)
         .then((projects) => res.send(projects))
         .catch((err) => {
@@ -1136,8 +1142,7 @@ module.exports = (db) => {
     "/getCandidateProjects",
     [UserAuth.isSignedIn],
     async (req, res, next) => {
-      const query =
-        "SELECT * from projects WHERE projects.status = 'candidate';";
+      const query = `SELECT ${projectColumns} FROM projects WHERE projects.status = 'candidate'`;
       db.query(query)
         .then((projects) => res.send(projects))
         .catch((err) => {
@@ -1156,22 +1161,21 @@ module.exports = (db) => {
       let params;
       switch (req.user.type) {
         case ROLES.COACH:
-          query = `SELECT projects.*
+          query = `SELECT ${projectColumns}
                 FROM projects
                 INNER JOIN project_coaches
                 ON (projects.project_id = project_coaches.project_id AND project_coaches.coach_id = ?);`;
           params = [req.user.system_id];
           break;
         case ROLES.STUDENT:
-          query = `SELECT users.system_id, users.semester_group, projects.*
+          query = `SELECT users.system_id, users.semester_group, ${projectColumns}
                 FROM users
                 INNER JOIN projects
                 ON users.system_id = ? AND projects.project_id = users.project;`;
           params = [req.user.system_id];
           break;
         case ROLES.ADMIN:
-          query =
-            "SELECT * FROM projects WHERE projects.status NOT IN ('completed', 'rejected', 'archive');";
+          query = `SELECT ${projectColumns} FROM projects WHERE projects.status NOT IN ('completed', 'rejected', 'archive')`;
           params = [];
           break;
         default:
@@ -2282,60 +2286,35 @@ module.exports = (db) => {
     },
   );
 
-  db_router.get("/getFiles", UserAuth.isAdmin, (req, res, next) => {
-    let fileData = [];
-    // This is the path with the specified directory we want to find files in.
-    const formattedPath =
-      req.query.path === "" ? `resource/` : `resource/${req.query.path}`;
-    const baseURL = path.join(__dirname, `../../${formattedPath}`);
-
-    if (fs.existsSync(baseURL)) {
-      // Get the files in the directory
-      fs.readdir(baseURL, function (err, files) {
-        if (err) {
-          console.error(`Error reading directory ${baseURL}:`, err);
-          // Return empty array instead of throwing error for missing directories
-          res.send(fileData);
-          return;
-        }
-
-        try {
-          const info = fs.statSync(baseURL);
-          files.forEach(function (file) {
-            try {
-              // Only files have sizes, directories do not. Send file size if it is a file
-              const fileInfo = fs.statSync(path.join(baseURL, file));
-              if (fileInfo.isFile()) {
-                fileData.push({
-                  file: file,
-                  size: fileInfo.size,
-                  lastModified: fileInfo.ctime,
-                });
-              } else {
-                fileData.push({
-                  file: file,
-                  size: 0,
-                  lastModified: info.ctime,
-                });
-              }
-            } catch (fileErr) {
-              console.error(`Error processing file ${file}:`, fileErr);
-              // Skip files that can't be processed
-            }
-          });
-        } catch (statErr) {
-          console.error(
-            `Error getting directory stats for ${baseURL}:`,
-            statErr,
-          );
-        }
-
-        res.send(fileData);
+  db_router.get("/getFiles", UserAuth.isAdmin, async (req, res) => {
+    const baseURL = path.join(
+      __dirname,
+      "../../resource",
+      req.query.path || "",
+    );
+    const fileData = [];
+    try {
+      const entries = await fs.promises.readdir(baseURL, {
+        withFileTypes: true,
       });
-    } else {
-      console.log(`Directory does not exist: ${baseURL}`);
-      res.send(fileData);
+      for (const entry of entries) {
+        if (!entry.isFile() && !entry.isDirectory()) continue;
+        try {
+          const info = await fs.promises.stat(path.join(baseURL, entry.name));
+          fileData.push({
+            file: entry.name,
+            isDirectory: entry.isDirectory(),
+            size: entry.isDirectory() ? 0 : info.size,
+            lastModified: info.ctime,
+          });
+        } catch (error) {
+          console.error(`Error processing file ${entry.name}:`, error);
+        }
+      }
+    } catch (error) {
+      console.error(`Error reading directory ${baseURL}:`, error);
     }
+    res.send(fileData);
   });
 
   db_router.get("/getProjectFiles", (req, res, next) => {
@@ -3546,7 +3525,7 @@ module.exports = (db) => {
     [UserAuth.isCoachOrAdmin],
     (req, res) => {
       let query = `
-            SELECT *
+            SELECT ${projectColumns}
             FROM projects
             WHERE sponsor = ?
         `;

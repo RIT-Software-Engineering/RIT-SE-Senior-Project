@@ -1,102 +1,12 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React from "react";
 import { Icon } from "semantic-ui-react";
 import { config } from "../../../util/functions/constants";
 import { SecureFetch } from "../../../util/functions/secureFetch";
 import FileBrowser from "react-keyed-file-browser";
 import CustomItemDetail from "./CustomItemDetail";
 import "react-keyed-file-browser/dist/react-keyed-file-browser.css";
-import dayjs from "dayjs";
 
-export default function FileManager() {
-  // Stores the data of files to display to front end
-  const [myFiles, setMyFiles] = useState([
-    {
-      key: "please reopen accordion/",
-      modified: 0,
-      size: 0,
-    },
-  ]);
-
-  /**
-   * Given a string, checks if it is a file based on if it has a period to represent the file type
-   * ex: picture vs picture.jpeg vs picture.png, first one is NOT a file because it does not have a file type ending
-   * Based on the assumption that given files / directories do not contain any periods
-   * @param str string to be checked
-   * @returns {boolean} true if is a file, false otherwise
-   */
-  const isDirectory = useCallback((str) => {
-    const strSplit = str.split(".");
-    return strSplit.length === 1;
-  }, []);
-
-  /**
-   * Gets files from desired directory and adds it to the newFilesToSet array
-   * @param directory Directory to get files from
-   * @param newFilesToSet array to add files to
-   */
-  const getFilesInDirectory = useCallback(
-    (directory, newFilesToSet) => {
-      SecureFetch(`${config.url.API_GET_FILES}?path=${directory}`)
-        .then((response) => response.json())
-        .then((fileData) => {
-          if (fileData?.length !== 0) {
-            fileData.forEach((pathData) => {
-              if (isDirectory(pathData["file"]))
-                getFilesInDirectory(
-                  directory + pathData["file"] + "/",
-                  newFilesToSet,
-                );
-              else {
-                newFilesToSet.push({
-                  key: directory + pathData["file"],
-                  modified: dayjs(pathData["lastModified"]).toDate(),
-                  size: pathData["size"],
-                });
-              }
-            });
-            // Empty directory
-          } else {
-            newFilesToSet.push({
-              key: directory,
-              modified: 0,
-              size: 0,
-            });
-          }
-        })
-        .catch((error) => {
-          alert("Failed to get files " + error);
-        });
-    },
-    [isDirectory],
-  );
-
-  // Grabs all files and directories from /resource and adds it to set to "myFiles" front end array
-  useEffect(() => {
-    SecureFetch(`${config.url.API_GET_FILES}?path=`)
-      .then((response) => response.json())
-      .then((fileData) => {
-        if (fileData?.length !== 0) {
-          const newFilesToSet = [];
-          fileData.forEach((pathData) => {
-            if (isDirectory(pathData["file"])) {
-              getFilesInDirectory(pathData["file"] + "/", newFilesToSet);
-            } else {
-              newFilesToSet.push({
-                key: pathData["file"],
-                modified: dayjs(pathData["lastModified"]).toDate(),
-                size: pathData["size"],
-              });
-            }
-          });
-          if (newFilesToSet) setMyFiles(newFilesToSet);
-        }
-      })
-      .catch((error) => {
-        alert("Failed to get files " + error);
-      });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [getFilesInDirectory]);
-
+export default function FileManager({ myFiles, setMyFiles }) {
   /**
    * Creates a new folder in given directory
    * @param key directory to make a new folder in
