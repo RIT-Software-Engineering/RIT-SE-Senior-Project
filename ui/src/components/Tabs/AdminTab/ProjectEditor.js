@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect } from "react";
 import { Accordion } from "semantic-ui-react";
 import Proposals from "../ProjectsTab/Proposals";
-import { config, USERTYPES } from "../../util/functions/constants";
+import { config } from "../../util/functions/constants";
 import { SecureFetch } from "../../util/functions/secureFetch";
-import { UserContext } from "../../util/functions/UserContext";
 
 /**
  * This is the project accordion builder inside the admin tab.
@@ -13,7 +12,6 @@ export default function ProjectEditor(props) {
   const [activeCoaches, setActiveCoaches] = useState([]);
   const [activeSponsors, setActiveSponsors] = useState([]);
   const [userProjects, setUserProjects] = useState([]);
-  const userContext = useContext(UserContext);
   let semesters = {};
 
   if (!!props.semesterData) {
@@ -87,40 +85,12 @@ export default function ProjectEditor(props) {
       });
   };
 
+  const [expanded, setExpanded] = useState(false);
+  const visible = props.noAccordion || expanded;
+
   useEffect(() => {
-    getProjectInformation();
-  }, []);
-  /*useEffect(() => {
-    // TODO: Do pagination
-    SecureFetch(config.url.API_GET_PROJECTS)
-      .then((response) => response.json())
-      .then((proposals) => {
-        const groupedProposalData = {};
-        proposals.forEach((proposal) => {
-          if (groupedProposalData[proposal.semester]) {
-            groupedProposalData[proposal.semester].push(proposal);
-          } else {
-            groupedProposalData[proposal.semester] = [proposal];
-          }
-        });
-        setProposalData(groupedProposalData);
-      })
-      .catch((error) => {
-        alert("Failed to get proposal data " + error);
-      });
-
-    SecureFetch(config.url.API_GET_ACTIVE_COACHES)
-      .then((response) => response.json())
-      .then((coaches) => {
-        setActiveCoaches(coaches);
-      });
-
-    SecureFetch(config.url.API_GET_ALL_SPONSORS)
-      .then((response) => response.json())
-      .then((sponsors) => {
-        setActiveSponsors(sponsors.sponsors);
-      });
-  }, []);*/
+    if (visible) getProjectInformation();
+  }, [visible]);
 
   return props.noAccordion ? (
     content()
@@ -128,11 +98,13 @@ export default function ProjectEditor(props) {
     <Accordion
       fluid
       styled
+      onTitleClick={() => setExpanded((value) => !value)}
       panels={[
         {
           key: "projectEditor",
           title: props.viewOnly ? "Project Viewer" : "Project",
-          content: { content: content() },
+          active: expanded,
+          content: { content: expanded ? content() : null },
         },
       ]}
     />

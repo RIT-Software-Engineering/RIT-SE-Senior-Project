@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Button, Modal, Icon, Message, Header } from "semantic-ui-react";
 import { Link } from "react-router-dom";
 import { config } from "../../util/functions/constants";
@@ -45,10 +45,6 @@ export default function WebsiteViewerModal(props) {
   const decodeSynopsis = (synopsis) => {
     return decode(synopsis).replace(/\r\n|\r/g, "\n");
   };
-
-  useEffect(() => {
-    updateData();
-  }, [props.project?.project_id]);
 
   const updateData = () => {
     setLoading(true);

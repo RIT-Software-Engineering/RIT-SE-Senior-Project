@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { config, USERTYPES } from "../../util/functions/constants";
 import { SecureFetch } from "../../util/functions/secureFetch";
 import {
@@ -7,7 +7,6 @@ import {
 } from "../../util/functions/utils";
 import DatabaseTableEditor from "../../shared/editors/DatabaseTableEditor";
 import { decode } from "html-entities";
-import { canEditProject } from "../../util/functions/projectPermissions";
 import _ from "lodash";
 
 const PROJECT_STATUSES = {
@@ -61,7 +60,8 @@ export default function ProjectEditorModal(props) {
     coaches: [],
     sponsor: "",
   });
-  const [initialState, setInitialState] = useState({
+  const [initialState, setInitialState] = useState({});
+  const projectFields = () => ({
     project_id: props.project.project_id || "",
     display_name: decode(props.project.display_name) || "",
     title: decode(props.project.title) || "",
@@ -112,73 +112,64 @@ export default function ProjectEditorModal(props) {
     status: props.project.status || "",
   });
 
-  useEffect(() => {
-    if (!props.project) {
-      return;
-    }
-
-    SecureFetch(
-      `${config.url.API_GET_PROJECT_MEMBERS}?project_id=${props.project?.project_id}`,
-    )
-      .then((response) => response.json())
-      .then((members) => {
-        let projectMemberOptions = { students: [], coaches: [] };
-        let projectGroupedValues = { students: [], coaches: [] };
-        members.forEach((member) => {
-          switch (member.type) {
-            case USERTYPES.STUDENT:
-              projectMemberOptions.students.push({
-                key: member.system_id,
-                text: `${member.lname}, ${member.fname} (${member.system_id})`,
-                value: member.system_id,
-              });
-              projectGroupedValues.students.push(member.system_id);
-              break;
-            case USERTYPES.COACH:
-              if (props.viewOnly) {
-                projectMemberOptions.coaches.push({
-                  key: member.system_id,
-                  text: `${member.lname}, ${member.fname} (${member.system_id})`,
-                  value: member.system_id,
-                });
-              }
-              projectGroupedValues.coaches.push(member.system_id);
-              break;
-            default:
-              console.error(
-                `Project editor error - invalid project member type "${member.type}" for member: `,
-                member,
-              );
-              break;
+  const loadProjectData = async () => {
+    const id = encodeURIComponent(props.project.project_id);
+    const [members, sponsor] = await Promise.all([
+      SecureFetch(
+        `${config.url.API_GET_PROJECT_MEMBERS}?project_id=${id}`,
+      ).then((r) => r.json()),
+      SecureFetch(
+        `${config.url.API_GET_PROJECT_SPONSOR}?project_id=${id}`,
+      ).then((r) => r.json()),
+    ]);
+    let projectMemberOptions = { students: [], coaches: [] };
+    let projectGroupedValues = { students: [], coaches: [] };
+    members.forEach((member) => {
+      switch (member.type) {
+        case USERTYPES.STUDENT:
+          projectMemberOptions.students.push({
+            key: member.system_id,
+            text: `${member.lname}, ${member.fname} (${member.system_id})`,
+            value: member.system_id,
+          });
+          projectGroupedValues.students.push(member.system_id);
+          break;
+        case USERTYPES.COACH:
+          if (props.viewOnly) {
+            projectMemberOptions.coaches.push({
+              key: member.system_id,
+              text: `${member.lname}, ${member.fname} (${member.system_id})`,
+              value: member.system_id,
+            });
           }
-        });
-        setInitialState((prevInitialState) => {
-          return {
-            ...prevInitialState,
-            projectStudents: projectGroupedValues.students,
-            projectCoaches: projectGroupedValues.coaches,
-          };
-        });
-        setProjectMembers(projectMemberOptions);
-      });
-    SecureFetch(
-      `${config.url.API_GET_PROJECT_SPONSOR}?project_id=${props.project?.project_id}`,
-    )
-      .then((response) => response.json())
-      .then((sponsor) => {
-        let noSponsMembers = projectMembers;
-        noSponsMembers.sponsor = sponsor;
-        setProjectMembers(noSponsMembers);
-      });
-  }, []);
+          projectGroupedValues.coaches.push(member.system_id);
+          break;
+        default:
+          console.error(
+            `Project editor error - invalid project member type "${member.type}" for member: `,
+            member,
+          );
+          break;
+      }
+    });
+    const fields = {
+      ...projectFields(),
+      projectStudents: projectGroupedValues.students,
+      projectCoaches: projectGroupedValues.coaches,
+    };
+    setInitialState(fields);
+    setProjectMembers({ ...projectMemberOptions, sponsor });
+    return fields;
+  };
 
   let submissionModalMessages = {
     SUCCESS: "The project has been updated.",
     FAIL: "We were unable to receive your update to the project.",
   };
 
-  let sortedActiveCoaches = props.activeCoaches?.sort(
-    function (coachA, coachB) {
+  let sortedActiveCoaches = props.activeCoaches
+    ?.slice()
+    .sort(function (coachA, coachB) {
       if (coachA.lname < coachB.lname) {
         return -1;
       }
@@ -186,8 +177,7 @@ export default function ProjectEditorModal(props) {
         return 1;
       }
       return 0;
-    },
-  );
+    });
 
   const options = Object.keys(PROJECT_STATUSES).map((status, idx) => {
     return {
@@ -437,6 +427,7 @@ export default function ProjectEditorModal(props) {
 
   return (
     <DatabaseTableEditor
+      beforeOpen={loadProjectData}
       initialState={initialState}
       submissionModalMessages={submissionModalMessages}
       submitRoute={props.viewOnly ? "" : config.url.API_POST_EDIT_PROJECT}

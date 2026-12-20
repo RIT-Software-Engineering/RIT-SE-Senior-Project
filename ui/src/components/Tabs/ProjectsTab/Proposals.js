@@ -144,7 +144,7 @@ export default function Proposals(props) {
         userContext.user?.role === USERTYPES.ADMIN;
 
       return (
-        <TableRow className={rowColor} key={idx}>
+        <TableRow className={rowColor} key={proposal.project_id}>
           <TableCell>{semesterMap[proposal.semester]}</TableCell>
           <TableCell>{proposal.display_name || proposal.title}</TableCell>
           <TableCell>
@@ -313,7 +313,7 @@ export default function Proposals(props) {
           key: 0,
           title: semesterName(),
           active: active,
-          content: { content: table() },
+          content: { content: active ? table() : null },
         },
       ]}
     />

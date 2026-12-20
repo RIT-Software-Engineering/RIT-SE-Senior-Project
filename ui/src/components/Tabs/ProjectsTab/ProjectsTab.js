@@ -37,7 +37,7 @@ export default function ProjectsTab(props) {
       .catch((error) => {
         alert("Failed to get proposal data " + error);
       });
-  }, [userContext]);
+  }, [userContext.user?.role, userContext.user?.user]);
 
   const myProjectsWithSemester = myProposalData.filter(
     (project) => project.semester !== null && project.semester !== undefined,
