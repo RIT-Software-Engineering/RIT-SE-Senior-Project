@@ -16,6 +16,7 @@ import BatchUserPanel from "./BatchUserPanel";
  * @returns
  */
 export default function UserEditor(props) {
+  const [expanded, setExpanded] = useState(false);
   const [students, setStudentsData] = useState([]);
   const [semesters, setSemestersData] = useState();
   const [projects, setProjectsData] = useState([]);
@@ -71,12 +72,14 @@ export default function UserEditor(props) {
       <Accordion
         fluid
         styled
+        onTitleClick={() => setExpanded((value) => !value)}
         panels={[
           {
+            active: expanded,
             key: "userEditor",
             title: "Users",
             content: {
-              content: (
+              content: expanded && (
                 <UserEditorUserGroups
                   studentData={students}
                   userData={users}

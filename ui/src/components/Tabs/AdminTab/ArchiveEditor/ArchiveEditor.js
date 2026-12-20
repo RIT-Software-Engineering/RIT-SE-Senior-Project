@@ -8,6 +8,7 @@ import ArchiveTable from "./ArchiveTable";
 const projectsPerPage = 10;
 
 export default function ArchiveEditor() {
+  const [expanded, setExpanded] = useState(false);
   const [projects, setProjects] = useState([]);
   const [projectCount, setProjectCount] = useState(projectsPerPage);
   const [activePage, setActivePage] = useState(0);
@@ -49,11 +50,13 @@ export default function ArchiveEditor() {
       <Accordion
         fluid
         styled
+        onTitleClick={() => setExpanded((value) => !value)}
         panels={[
           {
+            active: expanded,
             key: "archiveEditor",
             title: "Archive",
-            content: { content: archivesToEdit },
+            content: { content: expanded && archivesToEdit },
           },
         ]}
       />
