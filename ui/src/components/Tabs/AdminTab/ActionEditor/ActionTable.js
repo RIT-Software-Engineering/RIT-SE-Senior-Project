@@ -25,10 +25,6 @@ export default function ActionTable(props) {
   const semester = props.semesterData.find(
     (s) => s.semester_id === props.actions[0]?.semester,
   );
-  const project = props.projectData.find(
-    (project) => project.semester === props.actions[0]?.semester,
-  );
-
   const typeLabel = (t) =>
     ({
       individual: "Individual Action",
@@ -55,9 +51,6 @@ export default function ActionTable(props) {
   const semesterName = semester?.name || "No Semester";
   const semesterStart = semester?.start_date || "No Start Date";
   const semesterEnd = semester?.end_date || "No End Date";
-
-  const projectTitle = project?.title || "No Project";
-  const projectId = project?.project_id || "No Project Id";
 
   // const semesterName = props.semesterData.find(semester => props.actions[0].semester === semester.semester_id)?.name;
   const [open, setOpen] = React.useState("false");
@@ -105,10 +98,7 @@ export default function ActionTable(props) {
                 callback={props.callback}
               />
               <PreviewHtml
-                autoLoadSubmissions={props.autoLoadSubmissions}
                 action={action}
-                projectName={projectTitle}
-                projectId={projectId}
                 semesterName={semesterName}
                 header={`Currently Viewing "${action.action_title}"`}
                 key={"viewHtml-" + i}
@@ -139,7 +129,7 @@ export default function ActionTable(props) {
             title: title || "No Semester",
             active: active,
             content: {
-              content: (
+              content: active && (
                 <div>
                   <Table stackable className="stackable-hide-header">
                     <TableHeader>
@@ -180,12 +170,9 @@ export default function ActionTable(props) {
                     <TableBody>{renderActions()}</TableBody>
                   </Table>
                   <GanttChart
-                    autoLoadSubmissions
                     admin="true"
                     semesterData={props.semesterData}
                     semesterName={semesterName}
-                    projectName={projectTitle}
-                    projectId={projectId}
                     projectStart={semesterStart}
                     projectEnd={semesterEnd}
                     actions={props.actions}

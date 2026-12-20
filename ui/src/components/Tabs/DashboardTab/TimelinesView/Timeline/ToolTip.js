@@ -83,6 +83,7 @@ export default function ToolTip(props) {
   };
 
   const loadSubmission = (projectId, actionId) => {
+    if (projectId == null || actionId == null) return;
     setLoadingSubmissions(true);
     SecureFetch(
       `${config.url.API_GET_ACTION_LOGS}?project_id=${projectId}&action_id=${actionId}`,
@@ -98,15 +99,24 @@ export default function ToolTip(props) {
         }
       })
       .catch((err) => {
+        setLoadingSubmissions(false);
         console.error("FAILED TO GET SUBMISSIONS: ", err);
       });
   };
 
   useEffect(() => {
-    if (props.autoLoadSubmissions) {
+    if (
+      props.autoLoadSubmissions &&
+      props.action?.action_target !== "break_period"
+    ) {
       loadSubmission(props.projectId, props.action?.action_id);
     }
-  }, [props.autoLoadSubmissions, props.projectId, props.action?.action_id]);
+  }, [
+    props.autoLoadSubmissions,
+    props.projectId,
+    props.action?.action_id,
+    props.action?.action_target,
+  ]);
 
   const metadata = (longSubmissionTitle) => {
     return (
@@ -384,7 +394,9 @@ export default function ToolTip(props) {
             const buttonCenterX = rect.left + rect.width / 2;
             setOffsetX(event.clientX - buttonCenterX);
           }
-          loadSubmission(props.projectId, props.action?.action_id);
+          if (props.action?.action_target !== "break_period") {
+            loadSubmission(props.projectId, props.action?.action_id);
+          }
         }}
         onClose={() => {
           setPopupOpen(false);
