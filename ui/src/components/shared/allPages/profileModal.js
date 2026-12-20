@@ -224,6 +224,13 @@ const ProfileModal = ({ open, onClose, user }) => {
       if (!res.ok)
         throw new Error("Failed to update milestone view preference");
       setMilestonePreference(newPreference);
+      setUser((current) => ({
+        ...current,
+        profile_info: {
+          ...current.profile_info,
+          milestone_view: newPreference,
+        },
+      }));
       sessionStorage.setItem("defaultMilestoneView", newPreference.toString());
     } catch (err) {
       console.error("Error updating milestone view:", err);
@@ -245,6 +252,10 @@ const ProfileModal = ({ open, onClose, user }) => {
 
       if (!res.ok) throw new Error("Failed to update gantt view preference");
       setGanttPreference(newPreference);
+      setUser((current) => ({
+        ...current,
+        profile_info: { ...current.profile_info, gantt_view: newPreference },
+      }));
       sessionStorage.setItem("defaultGanttView", newPreference.toString());
     } catch (err) {
       console.error("Error updating gantt view:", err);
@@ -266,6 +277,10 @@ const ProfileModal = ({ open, onClose, user }) => {
 
       if (!res.ok) throw new Error("Failed to update calendar view preference");
       setCalendarPreference(newPreference);
+      setUser((current) => ({
+        ...current,
+        profile_info: { ...current.profile_info, calendar_view: newPreference },
+      }));
       sessionStorage.setItem("defaultCalendarView", newPreference.toString());
     } catch (err) {
       console.error("Error updating calendar view:", err);
