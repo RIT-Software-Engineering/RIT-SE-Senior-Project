@@ -275,22 +275,39 @@ function UniqueProjectPage({ projectData }) {
                 {generateProfiles(project?.members, true)}
               </div>
               <div className="column">
-                <div className="ui small header">Sponsor</div>
-                <p>{project?.sponsor}</p>
-                <div className="ui small header">Faculty Coach</div>
-                {generateProfiles(project?.coach, false)}
+                {project.sponsor && project.sponsor !== "" && (
+                  <>
+                    <div className="ui small header">Sponsor</div>
+                    <p>{project?.sponsor}</p>
+                  </>
+                )}
+
+                {project.coach && project.coach !== "" && (
+                  <>
+                    <div className="ui small header">Faculty Coach</div>
+                    {generateProfiles(project?.coach, false)}
+                  </>
+                )}
               </div>
             </div>
           </div>
           <div className="ui invisible divider"></div>
           <div className="ui attached stackable padded grid">
             <div className="column">
-              <div className="ui small header">Synopsis</div>
-              <p className="unique-project-whitespace">
-                {decodeSynopsis(project?.synopsis)}
-              </p>
-              <div className="ui small header">Keywords</div>
-              <div className="info-row">{project?.keywords}</div>
+              {project.synopsis && project.synopsis !== "" && (
+                <>
+                  <div className="ui small header">Synopsis</div>
+                  <p className="unique-project-whitespace">
+                    {decodeSynopsis(project?.synopsis)}
+                  </p>
+                </>
+              )}
+              {project.keywords && project.keywords !== "" && (
+                <>
+                  <div className="ui small header">Keywords</div>
+                  <div className="info-row">{project?.keywords}</div>
+                </>
+              )}
               <div className="ui invisible divider"></div>
               {
                 // display project page link if slug has been defined

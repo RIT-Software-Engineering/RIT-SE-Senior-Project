@@ -166,8 +166,8 @@ VALUES
     ('18_quakewatch', 'QuakeWatch Structural Health Telemetry System', 'QuakeWatch Alerts', 'Team 18', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Granite Peak Engineering', 'John Doe', 'dummy/quakewatch_thumb.png', '',
     'QuakeWatch Alerts monitors bridge and high-rise accelerometer arrays to detect micro-fractures and abnormal structural resonance, dispatching immediate inspection alerts to civil engineering teams.',
     'civil engineering, IoT, infrastructure, safety', 'quakewatch-alerts', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-3 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-3 year')) || '-12-31'),
     0,
     1
     ),
@@ -229,8 +229,8 @@ VALUES
     ('25_hydroguard', 'HydroGuard Municipal Water Leak Detector', 'HydroGuard Civic', 'Team 25', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Aqueduct Metro Utilities', 'John Doe', 'dummy/hydroguard_thumb.png', '',
     'HydroGuard Civic analyzes acoustic pipeline sensors and smart meter flow differentials to pinpoint underground municipal water main leaks before roadway sinkholes develop.',
     'smart city, civic tech, water conservation, IoT', 'hydroguard-civic', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-6 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-6 year')) || '-12-31'),
     0,
     0
     ),
@@ -274,8 +274,8 @@ VALUES
     ('30_radiodispatch', 'RadioDispatch Emergency Call Transcription AI', 'RadioDispatch Gov', 'Team 30', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Sentinel Civic Systems', 'John Doe', 'dummy/radiodispatch_thumb.png', '',
     'RadioDispatch Gov transcribes noisy emergency 911 and first-responder radio channels in real time, automatically extracting street addresses, hazard codes, and unit statuses onto dispatcher maps.',
     'public safety, speech recognition, civic tech, emergency response', 'radiodispatch-gov', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-5 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-5 year')) || '-12-31'),
     0,
     1
     ),
@@ -319,8 +319,8 @@ VALUES
     ('35_tenantease', 'TenantEase Smart Building Maintenance Portal', 'TenantEase PropTech', 'Team 35', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Crestview Residential', 'John Doe', 'dummy/tenantease_thumb.png', '',
     'TenantEase PropTech centralizes residential apartment repair requests, using photo diagnostics to classify plumbing or HVAC issues and dispatch the right contractor with parts pre-ordered.',
     'proptech, property management, automation, smart building', 'tenantease-proptech', '', 1,
-    DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-2 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-3 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-3 year')) || '-12-31'),
     0,
     0
     ),
@@ -399,8 +399,8 @@ VALUES
     ('44_medsupply', 'MedSupply Cold-Chain Vaccine Distribution Hub', 'MedSupply Global', 'Team 44', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Apex Biologics Logistics', 'John Doe', 'dummy/medsupply_thumb.png', '',
     'MedSupply Global coordinates last-mile biologic and vaccine shipments to rural clinics, verifying customs clearance, dry-ice replenishment, and cold-box chain-of-custody logs.',
     'healthcare, supply chain, global health, logistics', 'medsupply-global', '', 1,
-    DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-2 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-4 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-4 year')) || '-12-31'),
     0,
     0
     ),
@@ -543,8 +543,8 @@ VALUES
     ('60_threatbrief', 'ThreatBrief Daily Zero-Day Vulnerability Digest', 'ThreatBrief Sec', 'Team 60', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Vigilance Security Labs', 'John Doe', 'dummy/threatbrief_thumb.png', '',
     'ThreatBrief Sec delivers a morning security briefing summarizing newly disclosed CVEs, active ransomware exploits, and prioritized patch advisories matched to an organization''s tech stack.',
     'cybersecurity, threat intelligence, vulnerability management, DevSecOps', 'threatbrief-sec', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-5 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-5 year')) || '-12-31'),
     1,
     1
     )

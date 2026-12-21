@@ -31,6 +31,8 @@ function HomePage() {
   const [currentSlideDirection, setCurrentSlideDirection] = useState(1);
   const [featuredSlideDirection, setFeaturedSlideDirection] = useState(1);
 
+  const totalFeaturedSlides = featuredProjects.length;
+
   const history = useHistory();
   const { url } = useRouteMatch();
 
@@ -99,7 +101,9 @@ function HomePage() {
   };
 
   const [featuredProjectsPerSlide, setFeaturedProjectsPerSlide] = useState(
-    window.innerWidth <= 1200 ? 1 : PROJECTS_PER_SLIDE,
+    window.innerWidth <= 1200 || totalFeaturedSlides <= 3
+      ? 1
+      : PROJECTS_PER_SLIDE,
   );
   const [currentProjectsPerSlide, setCurrentProjectsPerSlide] = useState(
     window.innerWidth <= 750
@@ -108,17 +112,21 @@ function HomePage() {
         ? 1
         : PROJECTS_PER_SLIDE,
   );
+  console.log(totalFeaturedSlides);
 
   useEffect(() => {
     const handleResize = () => {
       const newFeaturedProjectsPerSlide =
-        window.innerWidth <= 1200 ? 1 : PROJECTS_PER_SLIDE;
+        window.innerWidth <= 1200 || totalFeaturedSlides <= 3
+          ? 1
+          : PROJECTS_PER_SLIDE;
 
       setFeaturedProjectsPerSlide(newFeaturedProjectsPerSlide);
     };
+    handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, [featuredProjectsPerSlide]);
+  }, [featuredProjectsPerSlide, totalFeaturedSlides]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -148,7 +156,6 @@ function HomePage() {
     currentProjectSlide * currentProjectsPerSlide,
     (currentProjectSlide + 1) * currentProjectsPerSlide,
   );
-  const totalFeaturedSlides = featuredProjects.length;
 
   const visibleFeaturedProjects =
     featuredProjects.length === 0
