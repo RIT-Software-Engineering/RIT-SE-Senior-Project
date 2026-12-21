@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Accordion, Form, Button, Modal } from "semantic-ui-react";
 import { config } from "../../../util/functions/constants";
 import { SecureFetch } from "../../../util/functions/secureFetch";
+import dayjs from "dayjs";
 import FileManager from "./FileManager";
 import OverviewEditor from "./OverviewEditor";
 
@@ -10,77 +11,74 @@ import OverviewEditor from "./OverviewEditor";
  */
 export default function FileEditor() {
   const fileInput = useRef(null);
-  const [directories, setDirectories] = useState([]); // used to store directories from GET request
-  const [path, setPath] = useState(["/"]);
+  const [expanded, setExpanded] = useState(false);
+  const [files, setFiles] = useState(null);
+  const [revision, setRevision] = useState(0);
+  const [path, setPath] = useState("/");
   const [response, setResponse] = useState(null);
   const [addFileOpen, setAddFileOpen] = useState(false); // used for upload file modal
 
-  // Get all directories from /resource and add it to directories array
+  const visible = expanded || addFileOpen;
   useEffect(() => {
-    SecureFetch(`${config.url.API_GET_FILES}?path=`)
-      .then((response) => response.json())
-      .then((fileData) => {
-        if (fileData?.length !== 0) {
-          const newDirectoriesToSet = [];
-          fileData.forEach((pathData) => {
-            if (isDirectory(pathData["file"])) {
-              newDirectoriesToSet.push(pathData["file"]);
-              getDirectoriesInDirectory(
-                pathData["file"] + "/",
-                newDirectoriesToSet,
-              );
-            }
-          });
-          if (newDirectoriesToSet) setDirectories(newDirectoriesToSet);
+    if (!visible) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    const loadFiles = async () => {
+      const result = [];
+      const queue = [""];
+      const readDirectory = async (directory) => {
+        const response = await SecureFetch(
+          `${config.url.API_GET_FILES}?path=${encodeURIComponent(directory)}`,
+          { signal },
+        );
+        const entries = await response.json();
+        if (!entries.length && directory) {
+          result.push({ key: directory, modified: 0, size: 0 });
         }
-      })
-      .catch((error) => {
-        alert("Failed to get directories " + error);
-      });
-  }, []);
-
-  /**
-   * Gets files from desired directory and adds directories to newDirectoriesToSet array
-   * @param directory Directory to get files from
-   * @param newDirectoriesToSet array to add directories to
-   */
-  const getDirectoriesInDirectory = (directory, newDirectoriesToSet) => {
-    SecureFetch(`${config.url.API_GET_FILES}?path=${directory}`)
-      .then((response) => response.json())
-      .then((fileData) => {
-        if (fileData?.length !== 0) {
-          fileData.forEach((pathData) => {
-            if (isDirectory(pathData["file"])) {
-              newDirectoriesToSet.push(directory + pathData["file"]);
-              getDirectoriesInDirectory(
-                directory + pathData["file"] + "/",
-                newDirectoriesToSet,
-              );
-            }
-          });
+        for (const entry of entries) {
+          const key = directory + entry.file;
+          if (entry.isDirectory ?? !entry.file.includes(".")) {
+            queue.push(key + "/");
+          } else {
+            result.push({
+              key,
+              modified: dayjs(entry.lastModified).toDate(),
+              size: entry.size,
+            });
+          }
         }
-      })
-      .catch((error) => {
-        alert("Failed to get files in directory " + error);
-      });
-  };
+      };
+      while (queue.length && !signal.aborted) {
+        await Promise.all(queue.splice(0, 4).map(readDirectory));
+      }
+      if (!signal.aborted) setFiles(result);
+    };
+    setFiles(null);
+    loadFiles().catch((error) => {
+      if (!signal.aborted) {
+        alert("Failed to load files " + error);
+        setFiles([]);
+      }
+    });
+    return () => controller.abort();
+  }, [visible, revision]);
 
-  /**
-   * Given a string, checks if it is a file based on if it has a period to represent the file type
-   * ex: picture vs picture.jpeg vs picture.png, first one is NOT a file because it does not have a file type ending
-   * Based on the assumption that given files / directories do not contain any periods
-   * @param str string to be checked
-   * @returns {boolean} true if is a file, false otherwise
-   */
-  const isDirectory = (str) => {
-    const strSplit = str.split(".");
-    return strSplit.length === 1;
-  };
+  const directories = React.useMemo(() => {
+    const paths = new Set();
+    for (const { key } of files || []) {
+      for (let i = key.indexOf("/"); i !== -1; i = key.indexOf("/", i + 1)) {
+        paths.add(key.slice(0, i));
+      }
+    }
+    return [...paths].sort();
+  }, [files]);
 
   /**
    * Toggle modal that lets you upload files
    */
   const toggleFileUploadModalOpen = () => {
+    setPath("/");
+    setResponse(null);
     setAddFileOpen(!addFileOpen);
   };
 
@@ -90,6 +88,7 @@ export default function FileEditor() {
   const uploadFiles = (event) => {
     event.preventDefault();
 
+    if (!files) return;
     if (fileInput.current.files.length === 0) {
       alert("No files to upload");
       return;
@@ -110,6 +109,7 @@ export default function FileEditor() {
       .then((response) => response.json())
       .then((response) => {
         setResponse(response);
+        if (!response.error) setRevision((value) => value + 1);
       })
       .catch((err) => {
         setResponse({ msg: "Failure:", error: err });
@@ -131,6 +131,7 @@ export default function FileEditor() {
               setResponse(null);
             }}
           >
+            <option value="/">/</option>
             {directories.map((uploadPath, idx) => (
               <option value={uploadPath} key={idx}>
                 {uploadPath}
@@ -168,7 +169,9 @@ export default function FileEditor() {
             </>
           )}
         </Form.Field>
-        <Button type="submit">Upload Files</Button>
+        <Button disabled={!files} type="submit">
+          Upload Files
+        </Button>
       </div>
     );
   };
@@ -178,8 +181,10 @@ export default function FileEditor() {
       <Accordion
         fluid
         styled
+        onTitleClick={() => setExpanded((value) => !value)}
         panels={[
           {
+            active: expanded,
             key: "fileEditor",
             title: "Content",
             content: {
@@ -207,8 +212,13 @@ export default function FileEditor() {
                       </Button>
                     </Modal.Actions>
                   </Modal>
-                  <FileManager />
-                  <OverviewEditor />
+                  {expanded &&
+                    (files ? (
+                      <FileManager myFiles={files} setMyFiles={setFiles} />
+                    ) : (
+                      <p>Loading files…</p>
+                    ))}
+                  {expanded && <OverviewEditor />}
                 </>
               ),
             },

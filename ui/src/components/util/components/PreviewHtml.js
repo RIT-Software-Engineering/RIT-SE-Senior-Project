@@ -49,10 +49,15 @@ export default function PreviewHtml(props) {
 
   // auto load submissions when there are changes
   useEffect(() => {
-    if (props.autoLoadSubmissions) {
+    if (props.autoLoadSubmissions && !props.previewOnly) {
       loadActionSubmissions(props.projectId, props.action?.action_id);
     }
-  }, [props.autoLoadSubmissions, props.projectId, props.action?.action_id]);
+  }, [
+    props.autoLoadSubmissions,
+    props.previewOnly,
+    props.projectId,
+    props.action?.action_id,
+  ]);
 
   function modalContent(props) {
     const isStudentAnnouncement =

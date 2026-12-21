@@ -1,11 +1,9 @@
 import DatabaseTableEditor from "../../shared/editors/DatabaseTableEditor";
 import { config, USERTYPES } from "../../util/functions/constants";
-import React, { useEffect, useState, useContext } from "react";
-import { Popup } from "semantic-ui-react";
+import React, { useState, useContext } from "react";
 import { SecureFetch } from "../../util/functions/secureFetch";
 import { slugify } from "../../util/functions/utils";
 import { UserContext } from "../../util/functions/UserContext";
-import { canEditProjectWebsite } from "../../util/functions/projectPermissions";
 import HoverButton from "../../util/components/HoverButton";
 
 /**
@@ -14,51 +12,21 @@ import HoverButton from "../../util/components/HoverButton";
  *      Notable props: newArchive, indicates whether a project has been added to archives or not
  */
 export default function ProjectArchivePanel(props) {
-  const [newArchive, setNewArchive] = useState({});
-  const isStudent = useContext(UserContext).user?.role === USERTYPES.STUDENT;
-  const userContext = useContext(UserContext);
-  const [canEdit, setCanEdit] = useState(false);
+  const [archiveStatus, setArchiveStatus] = useState(null);
+  const newArchive =
+    archiveStatus?.project === props.project
+      ? archiveStatus.isNew
+      : !props.project?.has_archive;
+  const setNewArchive = (isNew) =>
+    setArchiveStatus({ project: props.project, isNew });
+  const { user } = useContext(UserContext);
+  const isStudent = user?.role === USERTYPES.STUDENT;
+  const canEdit =
+    !props.viewOnly &&
+    (user?.role === USERTYPES.ADMIN || props.canEditProject === true);
   const [errors, setErrors] = useState([]);
 
-  // Check if this component should allow editing
-  const shouldAllowEditing = () => {
-    console.log("ProjectArchivePanel shouldAllowEditing check:", {
-      project_id: props.project?.project_id,
-      userType: userContext.user?.type,
-      isCandidateProject: props.isCandidateProject,
-      canEditProject: props.canEditProject,
-      viewOnly: props.viewOnly,
-    });
-
-    // If viewOnly is set, no editing
-    if (props.viewOnly) {
-      console.log("shouldAllowEditing: false (viewOnly)");
-      return false;
-    }
-
-    // Admin can always edit
-    if (userContext.user?.role === USERTYPES.ADMIN) {
-      console.log(
-        "ProjectArchivePanel: Admin user, allowing edit",
-        props.project?.project_id,
-      );
-      return true;
-    }
-
-    // If it's a candidate project, only allow editing if explicitly permitted
-    if (props.isCandidateProject) {
-      const canEdit = props.canEditProject === true;
-      console.log("shouldAllowEditing (candidate):", canEdit);
-      return canEdit;
-    }
-
-    // For non-candidate projects, check if user has edit permission
-    const canEdit = props.canEditProject === true;
-    console.log("shouldAllowEditing (non-candidate):", canEdit);
-    return canEdit;
-  };
-
-  const [initialState, setInitialState] = useState({
+  const emptyArchive = {
     archive_id: "",
     project_id: "",
     title: "",
@@ -80,7 +48,8 @@ export default function ProjectArchivePanel(props) {
     url: "",
     inactive: "",
     locked: "",
-  });
+  };
+  const [initialState, setInitialState] = useState(emptyArchive);
 
   // Generate a unique URL slug by checking existing archives
   const generateUniqueSlug = async (baseTitle) => {
@@ -91,7 +60,7 @@ export default function ProjectArchivePanel(props) {
     try {
       // Fetch existing archives with proper parameters to avoid datatype mismatch
       const response = await SecureFetch(
-        `${config.url.API_GET_ARCHIVES}?resultLimit=1000&offset=0`,
+        `${config.url.API_GET_ARCHIVES}?resultLimit=1000&offset=0&slugsOnly=true`,
       );
       const data = await response.json();
 
@@ -140,191 +109,65 @@ export default function ProjectArchivePanel(props) {
     return `${endpoint}?fileName=${encodeURIComponent(name)}`;
   };
 
-  const loadArchiveData = () => {
-    SecureFetch(
-      `${config.url.API_GET_ARCHIVE_FROM_PROJECT}?project_id=${props.project?.project_id}`,
-    )
-      .then((response) => response.json())
-      .then((archives) => {
-        if (archives.length > 0) {
-          let archive = archives[0];
+  const loadArchiveData = async () => {
+    const project = props.project;
+    const id = encodeURIComponent(project.project_id);
+    const get = (url) => SecureFetch(url).then((response) => response.json());
+    const [archive] = await get(
+      `${config.url.API_GET_ARCHIVE_FROM_PROJECT}?project_id=${id}`,
+    );
 
-          setNewArchive(false);
-          setInitialState((prevInitialState) => {
-            return {
-              ...prevInitialState,
-              archive_id: archive.archive_id,
-              project_id: archive.project_id,
-              title: archive.title,
-              team_name: archive.team_name,
-              members: archive.members,
-              sponsor: archive.sponsor,
-              coach: archive.coach,
-              poster_thumb: archive.poster_thumb,
-              poster_full: archive.poster_full,
-              archive_image: archive.archive_image,
-              synopsis: archive.synopsis,
-              video: archive.video,
-              name: archive.name,
-              dept: archive.dept,
-              start_date: archive.start_date,
-              end_date: archive.end_date,
-              keywords: archive.keywords,
-              url_slug: archive.url_slug,
-              url: `${window.location.origin}/projects/${archive.url_slug}`,
-              inactive: archive.inactive === "" ? false : true,
-              locked: archive.locked === "" ? false : true,
-            };
-          });
-        } else {
-          setNewArchive(true);
-          const generatedTeamName = props.project?.display_name;
+    if (archive) {
+      setNewArchive(false);
+      const fields = {
+        ...Object.fromEntries(
+          Object.keys(emptyArchive).map((key) => [key, archive[key] ?? ""]),
+        ),
+        url: `${window.location.origin}/projects/${archive.url_slug}`,
+        inactive: archive.inactive !== "",
+        locked: archive.locked !== "",
+      };
+      setInitialState(fields);
+      return fields;
+    }
 
-          // Generate unique URL slug
-          generateUniqueSlug(props.project?.title)
-            .then((uniqueSlug) => {
-              setInitialState((prevInitialState) => {
-                return {
-                  ...prevInitialState,
-                  project_id: props.project?.project_id,
-                  title: props.project?.title,
-                  team_name: generatedTeamName,
-                  url_slug: uniqueSlug,
-                  url: `${window.location.origin}/projects/${uniqueSlug}`,
-                  inactive: false,
-                  locked: false,
-                };
-              });
-            })
-            .catch((error) => {
-              console.error(
-                "Error generating unique slug, using basic slug:",
-                error,
-              );
-              // Fallback to basic slug generation
-              setInitialState((prevInitialState) => {
-                const fallbackSlug = slugify(props.project?.title || "");
-                return {
-                  ...prevInitialState,
-                  project_id: props.project?.project_id,
-                  title: props.project?.title,
-                  team_name: generatedTeamName,
-                  url_slug: fallbackSlug,
-                  url: `${window.location.origin}/projects/${fallbackSlug}`,
-                  inactive: false,
-                  locked: false,
-                };
-              });
-            });
-          SecureFetch(
-            `${config.url.API_GET_PROJECT_MEMBERS}?project_id=${props.project?.project_id}`,
+    const [slug, members, dates, sponsors] = await Promise.all([
+      generateUniqueSlug(project.title),
+      get(`${config.url.API_GET_PROJECT_MEMBERS}?project_id=${id}`),
+      project.semester
+        ? get(
+            `${config.url.API_GET_START_AND_END_DATE}/?semester=${encodeURIComponent(project.semester)}`,
           )
-            .then((response) => response.json())
-            .then((members) => {
-              let projectMemberOptions = { students: [], coaches: [] };
-              let projectGroupedValues = { students: [], coaches: [] };
-              members.forEach((member) => {
-                switch (member.type) {
-                  case USERTYPES.STUDENT:
-                    projectMemberOptions.students.push({
-                      key: member.system_id,
-                      text: `${member.lname}, ${member.fname} (${member.system_id})`,
-                      value: member.system_id,
-                    });
-                    projectGroupedValues.students.push(
-                      ` ${member.fname} ${member.lname}`,
-                    );
-                    break;
-                  case USERTYPES.COACH:
-                    if (props.viewOnly) {
-                      projectMemberOptions.coaches.push({
-                        key: member.system_id,
-                        text: `${member.lname}, ${member.fname} (${member.system_id})`,
-                        value: member.system_id,
-                      });
-                    }
-                    projectGroupedValues.coaches.push(
-                      `${member.fname} ${member.lname}`,
-                    );
-                    break;
-                  default:
-                    console.error(
-                      `Project editor error - invalid project member type "${member.type}" for member: `,
-                      member,
-                    );
-                    break;
-                }
-              });
-              setInitialState((prevInitialState) => {
-                return {
-                  ...prevInitialState,
-                  members: projectGroupedValues.students,
-                  coach: projectGroupedValues.coaches,
-                };
-              });
-            });
-          if (props.project?.semester) {
-            SecureFetch(
-              `${config.url.API_GET_START_AND_END_DATE}/?semester=${props.project?.semester}`,
-            )
-              .then((response) => response.json())
-              .then((dates) => {
-                if (!dates?.length) return;
-                setInitialState((prevInitialState) => {
-                  if (dates.length === 0) {
-                    console.error(
-                      `No start and end dates found for semester: ${props.project?.semester}`,
-                    );
-                    return prevInitialState; // Return previous state if no dates found
-                  }
+        : [],
+      get(`${config.url.API_GET_PROJECT_SPONSOR}/?project_id=${id}`),
+    ]);
+    const names = (type) =>
+      members
+        .filter((member) => member.type === type)
+        .map((member) => `${member.fname} ${member.lname}`);
 
-                  return {
-                    ...prevInitialState,
-                    start_date: dates[0].start_date,
-                    end_date: dates[0].end_date,
-                    dept: "SE",
-                  };
-                });
-              });
-          }
-          SecureFetch(
-            `${config.url.API_GET_PROJECT_SPONSOR}/?project_id=${props.project?.project_id}`,
-          )
-            .then((response) => response.json())
-            .then((sponsor) => {
-              if (sponsor.length > 0) {
-                setInitialState((prevInitialState) => {
-                  return {
-                    ...prevInitialState,
-                    sponsor: `${sponsor[0].fname} ${sponsor[0].lname}`,
-                  };
-                });
-              }
-            });
-        }
-      })
-      .catch((error) => {
-        console.error(
-          "Failed to load archive data for project:",
-          props.project?.project_id,
-          error,
-        );
-      });
+    setNewArchive(true);
+    const fields = {
+      ...emptyArchive,
+      project_id: project.project_id,
+      title: project.title,
+      team_name: project.display_name,
+      url_slug: slug,
+      url: `${window.location.origin}/projects/${slug}`,
+      inactive: false,
+      locked: false,
+      members: names(USERTYPES.STUDENT),
+      coach: names(USERTYPES.COACH),
+      start_date: dates[0]?.start_date ?? "",
+      end_date: dates[0]?.end_date ?? "",
+      dept: dates.length ? "SE" : "",
+      sponsor: sponsors.length
+        ? `${sponsors[0].fname} ${sponsors[0].lname}`
+        : "",
+    };
+    setInitialState(fields);
+    return fields;
   };
-
-  //This is for checking for existing archives and assigning their values as defaults.
-  useEffect(() => {
-    loadArchiveData(props.project);
-
-    // Set whether editing is allowed
-    setCanEdit(shouldAllowEditing());
-  }, [
-    props.project,
-    props.isCandidateProject,
-    props.requireMembershipCheck,
-    props.canEdit,
-    props.permissionsLoaded,
-  ]);
 
   let submissionModalMessages;
   if (newArchive) {
@@ -353,7 +196,7 @@ export default function ProjectArchivePanel(props) {
       placeholder: "Team Name",
       name: "team_name",
       disabled:
-        userContext.user?.role !== USERTYPES.ADMIN ||
+        user?.role !== USERTYPES.ADMIN ||
         ((initialState.locked || initialState.inactive) && isStudent),
     },
     {
@@ -482,6 +325,7 @@ export default function ProjectArchivePanel(props) {
           }
         >
           <DatabaseTableEditor
+            beforeOpen={loadArchiveData}
             initialState={initialState}
             submissionModalMessages={submissionModalMessages}
             submitRoute={submitRouter}
@@ -490,7 +334,7 @@ export default function ProjectArchivePanel(props) {
             button={newArchive ? "plus" : "edit"}
             callback={(success) => {
               if (success) {
-                loadArchiveData();
+                setNewArchive(false);
               }
             }}
             viewOnly={props.viewOnly}

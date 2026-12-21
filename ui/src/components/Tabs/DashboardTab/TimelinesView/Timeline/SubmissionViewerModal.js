@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import ModalWrapper from "../../../../shared/ModalWrapper";
 import SubmissionViewerModalContent from "./SubmissionViewerModalContent";
 import { Button } from "semantic-ui-react";
+import { formatActionTarget } from "../../../../util/functions/utils";
 
 export default function SubmissionViewerModal(props) {
   const {
@@ -32,7 +33,7 @@ export default function SubmissionViewerModal(props) {
       closeOnEscape={true}
       size="large" // for peer evaluations
       trigger={trigger && <div onClick={() => setOpen(true)}> {trigger} </div>}
-      title={`Submission for ${action.action_title} (${target?.[0]?.toUpperCase()}${target?.substring(1)} Action)`}
+      title={`Submission for ${action.action_title} (${formatActionTarget(target)} Action)`}
       actions={[
         <Button key="close" onClick={handleClose}>
           Close

@@ -28,7 +28,7 @@ export default function ArchivePanel(props) {
     try {
       // Fetch existing archives with proper parameters to avoid datatype mismatch
       const response = await SecureFetch(
-        `${config.url.API_GET_ARCHIVES}?resultLimit=1000&offset=0`,
+        `${config.url.API_GET_ARCHIVES}?resultLimit=1000&offset=0&slugsOnly=true`,
       );
       const data = await response.json();
 
@@ -92,7 +92,7 @@ export default function ArchivePanel(props) {
   //It is for filling form data to archive that does not exist.
   useEffect(() => {
     //todo: create if for project.status. If it's already archived, find a way to guard from rearchiving.
-    if (props.newArchive) {
+    if (props.newArchive && props.project?.project_id) {
       SecureFetch(
         `${config.url.API_GET_PROJECT_MEMBERS}?project_id=${props.project?.project_id}`,
       )

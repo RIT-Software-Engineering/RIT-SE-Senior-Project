@@ -40,6 +40,7 @@ export default function DatabaseTableEditor(props) {
     MODAL_STATUS.CLOSED,
   );
   const [formData, setFormData] = useState(initialState);
+  const [preparing, setPreparing] = useState(false);
   const [open, setOpen] = React.useState(false);
   const [errors, setErrors] = useState(props.errors ?? []);
   const [errorSubmitted, setErrorSubmitted] = useState(false);
@@ -304,7 +305,7 @@ export default function DatabaseTableEditor(props) {
   const requiresTypeFirst = formFieldArray.some(
     (f) => f.name === "action_target",
   );
-  for (let i = 0; i < formFieldArray.length; i++) {
+  for (let i = 0; open && i < formFieldArray.length; i++) {
     let field = formFieldArray[i];
     if (field.hiddenWhen?.(formData)) continue;
     if (
@@ -784,7 +785,14 @@ export default function DatabaseTableEditor(props) {
     ];
   };
 
-  let trigger = <Button content={props.content} icon={props.button} />;
+  let trigger = (
+    <Button
+      content={props.content}
+      icon={props.button}
+      loading={preparing}
+      disabled={preparing}
+    />
+  );
   if (props.trigger) trigger = props.trigger;
 
   const suppressParentCloseRef = useRef(false);
@@ -870,7 +878,21 @@ export default function DatabaseTableEditor(props) {
         trigger={trigger}
         open={open}
         onClose={requestClose}
-        onOpen={() => {
+        onOpen={async () => {
+          if (preparing) return;
+          if (props.beforeOpen) {
+            setPreparing(true);
+            try {
+              const fields = await props.beforeOpen();
+              setFormData(fields);
+            } catch (error) {
+              console.error("Unable to load editor data", error);
+              alert("Unable to load project information. Please try again.");
+              return;
+            } finally {
+              setPreparing(false);
+            }
+          }
           ignoreNextChangeRef.current = false;
           setUploadProgress(0);
           setIsUploading(false);

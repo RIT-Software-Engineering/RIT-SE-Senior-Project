@@ -28,7 +28,6 @@ export const SecureFetch = async (url, options) => {
     );
     throw new Error(response);
   } else {
-    console.log("\n RESPONSE: ", response);
     return response;
   }
 };

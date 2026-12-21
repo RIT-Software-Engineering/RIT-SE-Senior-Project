@@ -8,7 +8,7 @@ import ActionTable from "./ActionTable";
 
 export default function ActionEditor(props) {
   const [actions, setActionsData] = useState([]);
-  const [projectData, setProjectData] = useState([]);
+  const [expanded, setExpanded] = useState(false);
   const [copyModalOpen, setCopyModalOpen] = useState(false);
 
   const getActionData = () => {
@@ -27,25 +27,12 @@ export default function ActionEditor(props) {
       });
   };
 
-  const getProjectData = () => {
-    SecureFetch(config.url.API_GET_PROJECTS)
-      .then((response) => response.json())
-      .then((projectData) => {
-        setProjectData(projectData);
-      })
-      .catch((error) => {
-        setProjectData([]); // unable to get projects
-        console.log("Failed to get projects ", error);
-      });
-  };
-
   useEffect(() => {
-    getActionData();
-    getProjectData();
-  }, []);
+    if (expanded) getActionData();
+  }, [expanded]);
 
   let semesterPanels = [];
-  if (actions) {
+  if (expanded && actions) {
     let semesterMap = {};
     for (let i = 0; i < actions.length; i++) {
       let actionData = actions[i];
@@ -71,11 +58,9 @@ export default function ActionEditor(props) {
     for (const [key, value] of sortedSemesters) {
       semesterPanels.push(
         <ActionTable
-          autoLoadSubmissions
           key={key}
           actions={value}
           semesterData={props.semesterData}
-          projectData={projectData}
           callback={getActionData}
         />,
       );
@@ -87,9 +72,11 @@ export default function ActionEditor(props) {
       <Accordion
         fluid
         styled
+        onTitleClick={() => setExpanded((value) => !value)}
         panels={[
           {
             key: "actionEditor",
+            active: expanded,
             title: "Action / Announcement / Peer Eval / Break Period",
             content: { content: semesterPanels },
           },
