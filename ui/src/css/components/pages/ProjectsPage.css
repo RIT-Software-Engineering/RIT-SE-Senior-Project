@@ -39,6 +39,18 @@
   gap: 15px;
 }
 
+.dropdown-filters .date-filter input[type="date"] {
+  color: #f76902 !important;
+}
+
+.dropdown-filters .date-filter .ui.input {
+  width: 135px !important;
+}
+
+.dropdown-filters .date-filter > label {
+  color: #f76902 !important;
+}
+
 .filter-header {
   display: flex;
   flex-direction: row;

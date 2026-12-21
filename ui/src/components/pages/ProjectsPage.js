@@ -44,7 +44,7 @@ function ProjectsPage() {
 
   useEffect(() => {
     setActivePage(0);
-  }, [selectedSemesters, selectedStatus, selectedAward]);
+  }, [selectedSemesters, selectedStatus, selectedAward, startDate, endDate]);
 
   const getAllProjects = () => {
     SecureFetch(`${config.url.API_GET_ACTIVE_ARCHIVES}?resultLimit=1000&page=0`)
@@ -75,8 +75,19 @@ function ProjectsPage() {
   };
 
   const filteredProjects = allProjects.filter((project) => {
-    const start = new Date(`${project.start_date}T00:00:00`);
-    const end = new Date(`${project.end_date}T00:00:00`);
+    const projectStart = project.start_date
+      ? new Date(`${project.start_date}T00:00:00`)
+      : new Date(0);
+    const projectEnd = project.end_date
+      ? new Date(`${project.end_date}T00:00:00`)
+      : new Date();
+
+    const filterStart = startDate ? new Date(`${startDate}T00:00:00`) : null;
+    const filterEnd = endDate ? new Date(`${endDate}T00:00:00`) : null;
+
+    const matchesDateRange =
+      (!filterStart || !projectEnd || projectEnd >= filterStart) &&
+      (!filterEnd || (projectStart && projectStart <= filterEnd));
 
     const matchesAward =
       selectedAward === "any" ||
@@ -111,12 +122,22 @@ function ProjectsPage() {
         .toLowerCase()
         .includes(searchBarValue.toLowerCase());
 
-    return matchesAward && matchesStatus && matchesSearch;
+    return matchesAward && matchesStatus && matchesSearch && matchesDateRange;
   });
 
-  const totalPages = Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE);
+  const sortedProjects = [...filteredProjects].sort((a, b) => {
+    const dateA = a.start_date
+      ? new Date(`${a.start_date}T00:00:00`)
+      : new Date(0);
+    const dateB = b.start_date
+      ? new Date(`${b.start_date}T00:00:00`)
+      : new Date(0);
+    return dateB - dateA;
+  });
 
-  const paginatedProjects = filteredProjects.slice(
+  const totalPages = Math.ceil(sortedProjects.length / PROJECTS_PER_PAGE);
+
+  const paginatedProjects = sortedProjects.slice(
     activePage * PROJECTS_PER_PAGE,
     (activePage + 1) * PROJECTS_PER_PAGE,
   );
@@ -161,20 +182,22 @@ function ProjectsPage() {
           <div className="dropdown-filters">
             <Form style={{ display: "flex", flexDirection: "row", gap: 10 }}>
               <Form.Input
+                className="date-filter"
                 fluid
                 label="Start Date"
                 placeholder="MM/DD/YYYY"
+                type="date"
                 value={startDate}
-                onChange={(e) => setStartDate(e)}
-                style={{ width: 120 }}
+                onChange={(e, { value }) => setStartDate(value)}
               />
               <Form.Input
+                className="date-filter"
                 fluid
                 label="End Date"
                 placeholder="MM/DD/YYYY"
+                type="date"
                 value={endDate}
-                onChange={(e) => setEndDate(e)}
-                style={{ width: 120 }}
+                onChange={(e, { value }) => setEndDate(value)}
               />
             </Form>
 
