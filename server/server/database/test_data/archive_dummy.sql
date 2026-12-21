@@ -8,7 +8,7 @@ VALUES
     and will be designed to handle confidential client data. The project will involve collaboration with GrowEasy Inc. to ensure that the final product meets their needs and expectations.',
     'analytics, business, growth, dashboard', 'groweasy-analytics', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     0,
     0
     ),
@@ -20,7 +20,7 @@ VALUES
     collaboration with SparkVibe Agency to ensure that the platform meets industry standards and client expectations.',
     'marketing, AI, automation, social media', 'smartspark-marketing', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     0,
     0
     ),
@@ -32,7 +32,7 @@ VALUES
     technical requirements.',
     'CRM, technology, scalability, startups', 'techtitan-solutions', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     0,
     0
     ),
@@ -41,7 +41,7 @@ VALUES
     'PulseFlow Analytics builds an automated reporting dashboard to track multi-channel digital marketing campaigns in real time. The project streamlines KPI aggregation across paid search and display networks, helping marketing managers optimize ad spend without manual spreadsheet work.',
     'marketing, AI, automation, social media', 'pulseflow-analytics', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-2 year')) || '-12-31'),
     0,
     0
     ),
@@ -50,7 +50,7 @@ VALUES
     'EchoCraft Studio is an AI-driven copywriting tool tailored for agency content teams. It generates brand-consistent social posts, email subject lines, and ad variations while learning from historical engagement metrics to improve click-through performance.',
     'marketing, AI, automation, social media', 'echocraft-studio', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     0,
     0
     ),
@@ -59,7 +59,7 @@ VALUES
     'SeismoWave Ocean aggregates deep-ocean pressure sensor data and seismic wave telemetry to issue early coastal tsunami warnings. The platform filters background tidal noise to highlight verified sea-floor displacement events.',
     'oceanography, disaster response, IoT, climate science', 'seismowave-ocean', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     0,
     0
     ),
@@ -68,7 +68,7 @@ VALUES
     'SolarTrack Energy dynamically adjusts mirror angles across concentrated solar power fields based on real-time cloud cover and sun elevation. By maximizing thermal receiver focus, the system optimizes megawatt output throughout the day.',
     'renewable energy, cleantech, automation, engineering', 'solartrack-energy', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     0,
     0
     ),
@@ -77,7 +77,7 @@ VALUES
     'MentorMatch Edu pairs high school and undergraduate students with university research labs and engineering mentors based on coursework and technical interests. The platform includes safety onboarding, milestone tracking, and project portfolio summaries.',
     'edtech, STEM education, workforce development, higher education', 'mentormatch-edu', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-2 year')) || '-12-31'),
     0,
     0
     ),
@@ -95,7 +95,7 @@ VALUES
     'FinGuard AI monitors high-velocity payment transactions across banking APIs to detect anomalous spending patterns. Flagged transfers trigger instant biometric step-up verification to prevent account takeover.',
     'fintech, cybersecurity, banking, machine learning', 'finguard-ai', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     0,
     0
     ),
@@ -104,7 +104,7 @@ VALUES
     'AgroSense Pro aggregates telemetry from IoT field moisture sensors and hyper-local weather forecasts. Agronomists use its automated valve schedules to reduce water waste and optimize crop yields across large acreage.',
     'agtech, IoT, sustainability, agriculture', 'agrosense-pro', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     0,
     1
     ),
@@ -194,7 +194,7 @@ VALUES
     'RoboArm Ops analyzes servo motor vibration and thermal telemetry on automotive assembly lines to predict bearing wear before unscheduled downtime halts production.',
     'manufacturing, Industry 4.0, predictive maintenance, robotics', 'roboarm-ops', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     0,
     1
     ),
@@ -229,7 +229,7 @@ VALUES
     ('25_hydroguard', 'HydroGuard Municipal Water Leak Detector', 'HydroGuard Civic', 'Team 25', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Aqueduct Metro Utilities', 'John Doe', 'dummy/hydroguard_thumb.png', '',
     'HydroGuard Civic analyzes acoustic pipeline sensors and smart meter flow differentials to pinpoint underground municipal water main leaks before roadway sinkholes develop.',
     'smart city, civic tech, water conservation, IoT', 'hydroguard-civic', '', 1,
-    DATE(strftime('%Y', DATE('now', '-6 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-6 year')) || '-08-01'),
     DATE(strftime('%Y', DATE('now', '-6 year')) || '-12-31'),
     0,
     0
@@ -346,7 +346,7 @@ VALUES
     'ShelfSense Retail analyzes aisle camera feeds in supermarkets to detect out-of-stock gaps and misplaced price tags, sending instant restock tasks to store associates.',
     'retail tech, computer vision, inventory management, operations', 'shelfsense-retail', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     1,
     0
     ),
@@ -355,7 +355,7 @@ VALUES
     'ReefScan Ocean processes underwater ROV video transects to classify coral bleaching stages and count indicator fish species for marine conservation researchers.',
     'conservation, marine biology, computer vision, climate science', 'reefscan-ocean', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     0,
     0
     ),
@@ -409,7 +409,7 @@ VALUES
     'LectureSync Edu lets university students anonymously flag confusing lecture slides in real time and submit muddy-point questions, helping professors pause and clarify complex concepts.',
     'edtech, higher education, classroom engagement, SaaS', 'lecturesync-edu', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     1,
     0
     ),
@@ -436,7 +436,7 @@ VALUES
     'IncidentOps SRE automates war-room Slack channels, service dependency lookups, and status-page updates during production outages, compiling blameless post-mortem timelines automatically.',
     'DevOps, site reliability, incident management, cloud', 'incidentops-sre', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-2 year')) || '-12-31'),
     1,
     0
     ),
@@ -517,7 +517,7 @@ VALUES
     'MemoDeck Study schedules clinical pharmacology and anatomy review cards using cognitive forgetting curves, helping medical students retain high-yield board exam concepts.',
     'edtech, medical education, spaced repetition, mobile app', 'memodeck-study', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
-    '',
+    DATE(strftime('%Y', DATE('now', '-2 year')) || '-12-31'),
     1,
     0
     ),

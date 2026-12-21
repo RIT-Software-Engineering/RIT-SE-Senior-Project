@@ -59,21 +59,6 @@ const uiConfig = {
       textColor: "#000",
     },
   },
-  terms: {
-    //based on zero-indexing
-    spring: {
-      start: 0,
-      end: 4,
-    },
-    summer: {
-      start: 4,
-      end: 7,
-    },
-    fall: {
-      start: 7,
-      end: 11,
-    },
-  },
   defaultTheme: "light",
 };
 
