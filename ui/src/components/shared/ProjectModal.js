@@ -17,7 +17,6 @@ function ProjectModal({ project, open, onClose }) {
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [posterOpen, setPosterOpen] = useState(false);
   const [imageOpen, setImageOpen] = useState(false);
-  const [videoOpen, setVideoOpen] = useState(false);
 
   if (!project) return null;
 
@@ -91,7 +90,6 @@ function ProjectModal({ project, open, onClose }) {
           setCarouselIndex(0);
           setPosterOpen(false);
           setImageOpen(false);
-          setVideoOpen(false);
         }}
       >
         <Modal.Header
