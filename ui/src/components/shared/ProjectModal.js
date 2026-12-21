@@ -102,8 +102,8 @@ function ProjectModal({ project, open, onClose }) {
         >
           <div className="project-modal-title">{project.title}</div>
           <span>
-            {getFormattedDate(project.start_date)} -{" "}
-            {getFormattedDate(project.end_date)}
+            {project.start_date && getFormattedDate(project.start_date)}
+            {project.end_date && <> - {getFormattedDate(project.end_date)}</>}
           </span>
         </Modal.Header>
 

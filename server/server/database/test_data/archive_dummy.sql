@@ -8,7 +8,7 @@ VALUES
     and will be designed to handle confidential client data. The project will involve collaboration with GrowEasy Inc. to ensure that the final product meets their needs and expectations.',
     'analytics, business, growth, dashboard', 'groweasy-analytics', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-5-31'),
     0,
     0
     ),
@@ -20,7 +20,7 @@ VALUES
     collaboration with SparkVibe Agency to ensure that the platform meets industry standards and client expectations.',
     'marketing, AI, automation, social media', 'smartspark-marketing', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-5-31'),
     0,
     0
     ),
@@ -31,7 +31,7 @@ VALUES
     and a user guide to help businesses implement the solution effectively. The project will involve close collaboration with TechTitan Corp. to ensure that the final product aligns with their business goals and
     technical requirements.',
     'CRM, technology, scalability, startups', 'techtitan-solutions', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-08-01'),
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     0,
     0
@@ -49,8 +49,8 @@ VALUES
     ('5_echocraft', 'EchoCraft AI Copywriting Assistant', 'EchoCraft Studio', 'Team 5', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'SparkVibe Agency', 'John Doe', 'dummy/echocraft_thumb.png', '',
     'EchoCraft Studio is an AI-driven copywriting tool tailored for agency content teams. It generates brand-consistent social posts, email subject lines, and ad variations while learning from historical engagement metrics to improve click-through performance.',
     'marketing, AI, automation, social media', 'echocraft-studio', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-6 year')) || '-06-01'),
+    DATE(strftime('%Y', DATE('now', '-6 year')) || '-12-31'),
     0,
     0
     ),
@@ -67,8 +67,8 @@ VALUES
     ('7_solartrack', 'SolarTrack Heliostat Mirror Array Controller', 'SolarTrack Energy', 'Team 7', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'HeliosGrid Renewables', 'John Doe', 'dummy/solartrack_thumb.png', '',
     'SolarTrack Energy dynamically adjusts mirror angles across concentrated solar power fields based on real-time cloud cover and sun elevation. By maximizing thermal receiver focus, the system optimizes megawatt output throughout the day.',
     'renewable energy, cleantech, automation, engineering', 'solartrack-energy', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-5 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-5 year')) || '-12-31'),
     0,
     0
     ),
@@ -202,7 +202,7 @@ VALUES
     ('22_biobank', 'BioBank Cryo-Sample Inventory & Chain Tracker', 'BioBank LIMS', 'Team 22', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'HelixCore Diagnostics', 'John Doe', 'dummy/biobank_thumb.png', '',
     'BioBank LIMS tracks clinical trial tissue samples across ultra-low-temperature freezers with barcode audit trails, consent expiration alerts, and automated regulatory compliance logs.',
     'biotech, healthcare, lab management, compliance', 'biobank-lims', '', 1,
-    DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-2 year')) || '-08-01'),
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-12-31'),
     0,
     0
@@ -211,8 +211,8 @@ VALUES
     ('23_questforge', 'QuestForge Procedural RPG Dialogue Engine', 'QuestForge Studio', 'Team 23', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Obsidian Pixel Interactive', 'John Doe', 'dummy/questforge_thumb.png', '',
     'QuestForge Studio enables indie game developers to build branching NPC conversations that dynamically adapt to player reputation, inventory state, and world lore constraints.',
     'gaming, game development, AI, interactive narrative', 'questforge-studio', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-4 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-4 year')) || '-12-31'),
     0,
     0
     ),
@@ -248,7 +248,7 @@ VALUES
     'PCBCheck Vision inspects high-speed surface-mount assembly lines using optical cameras to flag solder bridges, tombstoning, and misaligned micro-components in real time.',
     'hardware, computer vision, electronics, quality assurance', 'pcbcheck-vision', '', 1,
     DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-2 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-2 year')) || '-5-31'),
     0,
     0
     ),
@@ -256,8 +256,8 @@ VALUES
     ('28_shiftsync', 'ShiftSync Hospital Nurse Roster Optimizer', 'ShiftSync Health', 'Team 28', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'St. Jude Regional Medical', 'John Doe', 'dummy/shiftsync_thumb.png', '',
     'ShiftSync Health generates fatigue-aware clinical shift schedules across hospital wards, balancing nurse-to-patient acuity ratios, specialty certifications, and time-off preferences.',
     'healthcare, workforce management, optimization, scheduling', 'shiftsync-health', '', 1,
-    DATE(strftime('%Y', DATE('now', '-2 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-2 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-2 year')) || '-06-01'),
+    DATE(strftime('%Y', DATE('now', '-2 year')) || '-8-31'),
     0,
     0
     ),
@@ -301,8 +301,8 @@ VALUES
     ('33_pantrychef', 'PantryChef Smart Fridge Expiration & Recipe App', 'PantryChef Home', 'Team 33', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Hearthstone Appliances', 'John Doe', 'dummy/pantrychef_thumb.png', '',
     'PantryChef Home scans grocery receipts to track household ingredient freshness and suggests step-by-step weeknight recipes that use up perishable items before they spoil.',
     'consumer app, food waste, sustainability, smart kitchen', 'pantrychef-home', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-2 year')) || '-06-01'),
+    DATE(strftime('%Y', DATE('now', '-2 year')) || '-8-31'),
     0,
     0
     ),
@@ -345,8 +345,8 @@ VALUES
     ('38_shelfsense', 'ShelfSense Retail Store Planogram & Stock AI', 'ShelfSense Retail', 'Team 38', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'MarketSquare Grocers', 'John Doe', 'dummy/shelfsense_thumb.png', '',
     'ShelfSense Retail analyzes aisle camera feeds in supermarkets to detect out-of-stock gaps and misplaced price tags, sending instant restock tasks to store associates.',
     'retail tech, computer vision, inventory management, operations', 'shelfsense-retail', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-3 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-3 year')) || '-12-31'),
     1,
     0
     ),
@@ -354,7 +354,7 @@ VALUES
     ('39_reefscan', 'ReefScan Marine Biodiversity Computer Vision', 'ReefScan Ocean', 'Team 39', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'BlueCurrent Conservation', 'John Doe', 'dummy/reefscan_thumb.png', '',
     'ReefScan Ocean processes underwater ROV video transects to classify coral bleaching stages and count indicator fish species for marine conservation researchers.',
     'conservation, marine biology, computer vision, climate science', 'reefscan-ocean', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-08-01'),
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     0,
     0
@@ -372,8 +372,8 @@ VALUES
     ('41_docuspec', 'DocuSpec API Changelog & SDK Generator', 'DocuSpec DevTools', 'Team 41', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'CloudStack Software', 'John Doe', 'dummy/docuspec_thumb.png', '',
     'DocuSpec DevTools parses OpenAPI specifications on every pull request to generate interactive migration guides, breaking-change alerts, and typed client SDK snippets.',
     'developer tools, API documentation, automation, SaaS', 'docuspec-devtools', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-4 year')) || '-08-01'),
+    DATE(strftime('%Y', DATE('now', '-4 year')) || '-12-31'),
     0,
     0
     ),
@@ -399,7 +399,7 @@ VALUES
     ('44_medsupply', 'MedSupply Cold-Chain Vaccine Distribution Hub', 'MedSupply Global', 'Team 44', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Apex Biologics Logistics', 'John Doe', 'dummy/medsupply_thumb.png', '',
     'MedSupply Global coordinates last-mile biologic and vaccine shipments to rural clinics, verifying customs clearance, dry-ice replenishment, and cold-box chain-of-custody logs.',
     'healthcare, supply chain, global health, logistics', 'medsupply-global', '', 1,
-    DATE(strftime('%Y', DATE('now', '-4 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-4 year')) || '-08-01'),
     DATE(strftime('%Y', DATE('now', '-4 year')) || '-12-31'),
     0,
     0
@@ -417,8 +417,8 @@ VALUES
     ('46_blueprintbim', 'BlueprintBIM Construction Clash Detector', 'BlueprintBIM Build', 'Team 46', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Ironwood Builders', 'John Doe', 'dummy/blueprintbim_thumb.png', '',
     'BlueprintBIM Build overlays structural, electrical, and HVAC 3D building models to automatically flag ductwork collisions before costly on-site construction rework occurs.',
     'construction tech, BIM, architecture, 3D modeling', 'blueprintbim-build', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-06-01'),
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-8-31'),
     0,
     0
     ),
@@ -426,8 +426,8 @@ VALUES
     ('47_trialmatch', 'TrialMatch Oncology Clinical Study Finder', 'TrialMatch Health', 'Team 47', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Novus Oncology Institute', 'John Doe', 'dummy/trialmatch_thumb.png', '',
     'TrialMatch Health parses anonymized patient biomarker profiles and pathology notes to match eligible oncology patients with nearby Phase II and Phase III clinical trials.',
     'healthtech, clinical trials, oncology, NLP', 'trialmatch-health', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-3 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-3 year')) || '-12-31'),
     1,
     1
     ),
@@ -498,8 +498,8 @@ VALUES
     ('55_thermoscan', 'ThermoScan Roof Insulation & Heat-Loss Mapper', 'ThermoScan Energy', 'Team 55', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'GreenHaven Home Energy', 'John Doe', 'dummy/thermoscan_thumb.png', '',
     'ThermoScan Energy processes aerial infrared imagery to identify residential thermal bridging and HVAC duct leaks, generating prioritized home weatherization rebate estimates.',
     'cleantech, energy efficiency, computer vision, proptech', 'thermoscan-energy', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-5 year')) || '-06-01'),
+    DATE(strftime('%Y', DATE('now', '-5 year')) || '-8-31'),
     0,
     0
     ),
@@ -507,8 +507,8 @@ VALUES
     ('56_royaltysplit', 'RoyaltySplit Music Collaborator Payout Ledger', 'RoyaltySplit Audio', 'Team 56', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Soundstage Records', 'John Doe', 'dummy/royaltysplit_thumb.png', '',
     'RoyaltySplit Audio automates mechanical and streaming royalty splits among songwriters, producers, and session musicians, distributing transparent monthly statements and direct payouts.',
     'music tech, fintech, creator economy, payments', 'royaltysplit-audio', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
+    DATE(strftime('%Y', DATE('now', '-4 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-4 year')) || '-12-31'),
     0,
     1
     ),
@@ -525,7 +525,7 @@ VALUES
     ('58_vettriage', 'VetTriage Pet Symptom & Tele-Vet Intake Bot', 'VetTriage Care', 'Team 58', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Companion Animal Clinics', 'John Doe', 'dummy/vettriage_thumb.png', '',
     'VetTriage Care guides pet owners through interactive symptom questionnaires and toxin exposure checks, booking same-day video consultations or routing critical cases to emergency animal hospitals.',
     'pet tech, veterinary, telehealth, automation', 'vettriage-care', '', 1,
-    DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
+    DATE(strftime('%Y', DATE('now', '-1 year')) || '-08-01'),
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-12-31'),
     0,
     1

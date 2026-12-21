@@ -120,8 +120,8 @@ function ProjectCard({ project, cardClass = "card", onClick }) {
         {getFirstSentence(decodeSynopsis(project.synopsis))}
       </div>
       <div className="ui header project-desc">
-        {getFormattedDate(project.start_date)} -{" "}
-        {getFormattedDate(project.end_date)}
+        {project.start_date && getFormattedDate(project.start_date)}
+        {project.end_date && <> - {getFormattedDate(project.end_date)}</>}
       </div>
     </div>
   );
