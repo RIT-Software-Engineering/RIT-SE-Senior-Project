@@ -40,7 +40,7 @@ _Note:_ The look and process of Sign-in in production is different from local de
 
 2. If there is no admin user in the drop down, reset the application data to use a predefined set of users using the steps outlined in [Resetting Data](#resetting-data).
 
-3. Once signed in, ensure that the dashboard tab looks similar as follows (specifally the amount of tabs on the navbar and the mock user button in the top right):
+3. Once signed in, ensure that the dashboard tab looks similar as follows (specifically the amount of tabs on the navbar and the mock user button in the top right):
    ![Admin Dashboard](images/admindashboard.png)
    As an admin, we will have access to every tab in the system, and we should see an additional user mock component at the top of the portal above the nav bar.
 
