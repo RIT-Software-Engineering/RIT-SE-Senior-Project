@@ -46,7 +46,7 @@
 
 ## Sponsoring
 
-1. Sponsoring projects is the main way for projects to be created in this system and is vital for the project lifecycle of this system. Projects can be sponsored by anyone with a well thought out idea and because of such the submission section is accessible on the main signed out homepage via the “Sponsor a Project” button in the top right.
+1. Sponsoring projects is the main way for projects to be created in this system and is vital for the project lifecycle of this system. Projects can be sponsored by anyone with a well thought out idea and because of such the submission section is accessible on the main signed out homepage via the “Sponsor a Project” button in the top left.
    ![Sponsoring Projects 1](images/sponsoringprojects1.png)
 
 2. Here you will be greeted by a preliminary Q&A section which answers and outlines the basic requirements and common problems. _Note_: because of local development the proposal instructions pdf might be unavailable but should be visible in both the live sandbox and live live server instances.
@@ -92,7 +92,7 @@
 
 ## Featuring
 
-1. Featuring a project is a functionality in the portal that allows for public access to projects to highlight student achievements. To see examples of this in the portal navigate to the home page or the page that is first seen when the application starts up. Note: you will have to sign out to see this page if you were already signed in.
+1. Featuring a project is a functionality in the portal that allows for public access to projects to highlight student achievements. To see examples of this in the portal navigate to the home page or the page that is first seen when the application starts up.
    ![Featured Projects 1](images/featuredprojects1.png)
    ![Featured Projects 2](images/featuredprojects2.png)
 

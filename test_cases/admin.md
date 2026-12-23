@@ -91,7 +91,7 @@
    ![Archive Editor 4](images/archiveeditor4.png)
    ![Archive Editor 5](images/archiveeditor5.png)
 
-6. “Outstanding” and “creative” represent outstanding and creative projects awards and checking off these boxes will create a respective award icon on the specific project. (Note at the time of creation the icons are the same but hovering over them should display the award type)
+6. “Outstanding” and “creative” represent outstanding and creative projects awards and checking off these boxes will create a respective award sash or ribbon on the specific project.
    ![Archive Editor 6](images/archiveeditor6.png)
 7. At the very bottom of the modal there are “inactive” and “locked” checkboxes.  
    ![Archive Editor 8](images/archiveeditor8.png)
