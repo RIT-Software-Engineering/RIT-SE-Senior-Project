@@ -1,6 +1,40 @@
 -- Read-only. Expect three PASS rows. REVIEW rows identify exceptions.
 -- A roster or display name change can be legitimate. Check historical membership.
-WITH expected(tbl, col, kind, required, dflt, pk) AS (
+WITH forms AS (
+    SELECT l.action_template,
+           CASE WHEN json_valid(l.form_data) THEN l.form_data END AS doc
+    FROM action_log l JOIN actions a ON a.action_id=l.action_template
+    WHERE a.action_target='individual'
+), stats AS (
+    SELECT action_template, count(*) AS total_logs,
+           count(*) FILTER (WHERE json_type(doc,'$.Students')='object') AS student_logs
+    FROM forms GROUP BY action_template
+), candidates AS (
+    SELECT a.action_id, a.semester, a.action_title,
+           coalesce(s.total_logs,0) AS total_logs, coalesce(s.student_logs,0) AS student_logs,
+           lower(replace(replace(replace(replace(replace(replace(
+               coalesce(a.action_title,''),' ',''),'-',''),'_',''),char(9),''),'–',''),'—','')) AS title,
+           lower(coalesce(a.page_html,'')) AS html
+    FROM actions a LEFT JOIN stats s ON s.action_template=a.action_id
+    WHERE a.action_target='individual'
+), decisions_by_action AS (
+    SELECT action_id, semester, action_title, total_logs, student_logs,
+        CASE
+          WHEN title LIKE '%peereval%' AND total_logs>0 AND total_logs=student_logs
+            THEN 'CONVERT'
+          WHEN title LIKE '%peereval%' AND total_logs=0 AND
+               (html LIKE '%questionpeerfeedback%' OR html LIKE '%questionmoodrating%'
+                OR (html LIKE '%questiontable%' AND html LIKE '%includestudents%'))
+            THEN 'CONVERT'
+          WHEN title LIKE '%peereval%' THEN 'REVIEW - title only or unexpected logs'
+          WHEN student_logs>0 OR html LIKE '%questionpeerfeedback%'
+            OR html LIKE '%questionmoodrating%' OR html LIKE '%includestudents%'
+            OR title LIKE '%peer%review%' OR title LIKE '%peer%assessment%'
+            THEN 'REVIEW - possible alternate title'
+          ELSE 'IGNORE'
+        END AS decision
+    FROM candidates
+), expected(tbl, col, kind, required, dflt, pk) AS (
   VALUES
     ('audit_log', 'audit_log_id', 'INTEGER', 0, NULL, 1),
     ('audit_log', 'audit_datetime', 'DATETIME', 0, 'CURRENT_TIMESTAMP', 0),
@@ -83,11 +117,17 @@ WITH expected(tbl, col, kind, required, dflt, pk) AS (
            coalesce(issue, 'Required schema present') AS details
     FROM table_checks
     UNION ALL
-    SELECT 2, 'peer_evaluation', CASE WHEN count(issue)=0 THEN 'PASS' ELSE 'REVIEW' END,
-           NULL, NULL, NULL, printf('%d logs checked, %d need review', count(*), count(issue))
+    SELECT 2, 'peer_evaluation', CASE WHEN count(issue)=0 AND count(*)>0
+           AND NOT EXISTS (SELECT 1 FROM decisions_by_action WHERE decision <> 'IGNORE') THEN 'PASS' ELSE 'REVIEW' END,
+           NULL, NULL, NULL, printf('%d logs checked, %d log issues, %d individual actions to review',
+             count(*), count(issue), (SELECT count(*) FROM decisions_by_action WHERE decision <> 'IGNORE'))
     FROM checks
     UNION ALL
-    SELECT 3, 'action_log', 'REVIEW', action_log_id, project, semester, issue
+    SELECT 3, 'individual action ' || action_id, 'REVIEW', NULL, NULL, semester,
+           printf('%s (%d logs) - %s',action_title,total_logs,decision)
+    FROM decisions_by_action WHERE decision <> 'IGNORE'
+    UNION ALL
+    SELECT 4, 'action_log', 'REVIEW', action_log_id, project, semester, issue
     FROM checks WHERE issue IS NOT NULL
 )
 SELECT item, status, action_log_id, project, semester, details

@@ -1,6 +1,7 @@
 -- SQLite 3.38+ with JSON support. Run as a script on a backed-up database.
--- Stop on SQL errors and roll back any open transaction. Run verify.sql afterward.
+-- Stop on SQL errors and roll back any open transaction. Run verify-legacy-actions.sql afterward.
 -- Pause submissions during deployment. Confirm historical roster matches before use.
+-- Check preview-legacy-actions.sql first. Both steps run in the same transaction.
 BEGIN IMMEDIATE;
 
 CREATE TABLE IF NOT EXISTS audit_log (
@@ -24,6 +25,48 @@ CREATE TABLE IF NOT EXISTS error_log (
     url                TEXT,    -- URL that caused the error
     stack_trace        TEXT    -- stack trace (if any)
 );
+
+-- Restrict retargeting to individual templates with a matching title and supporting data.
+WITH forms AS (
+    SELECT l.action_template,
+           CASE WHEN json_valid(l.form_data) THEN l.form_data END AS doc
+    FROM action_log l JOIN actions a ON a.action_id=l.action_template
+    WHERE a.action_target='individual'
+), stats AS (
+    SELECT action_template, count(*) AS total_logs,
+           count(*) FILTER (WHERE json_type(doc,'$.Students')='object') AS student_logs
+    FROM forms GROUP BY action_template
+), candidates AS (
+    SELECT a.action_id, a.semester, a.action_title,
+           coalesce(s.total_logs,0) AS total_logs, coalesce(s.student_logs,0) AS student_logs,
+           lower(replace(replace(replace(replace(replace(replace(
+               coalesce(a.action_title,''),' ',''),'-',''),'_',''),char(9),''),'–',''),'—','')) AS title,
+           lower(coalesce(a.page_html,'')) AS html
+    FROM actions a LEFT JOIN stats s ON s.action_template=a.action_id
+    WHERE a.action_target='individual'
+), decisions_by_action AS (
+    SELECT action_id, semester, action_title, total_logs, student_logs,
+        CASE
+          WHEN title LIKE '%peereval%' AND total_logs>0 AND total_logs=student_logs
+            THEN 'CONVERT'
+          WHEN title LIKE '%peereval%' AND total_logs=0 AND
+               (html LIKE '%questionpeerfeedback%' OR html LIKE '%questionmoodrating%'
+                OR (html LIKE '%questiontable%' AND html LIKE '%includestudents%'))
+            THEN 'CONVERT'
+          WHEN title LIKE '%peereval%' THEN 'REVIEW - title only or unexpected logs'
+          WHEN student_logs>0 OR html LIKE '%questionpeerfeedback%'
+            OR html LIKE '%questionmoodrating%' OR html LIKE '%includestudents%'
+            OR title LIKE '%peer%review%' OR title LIKE '%peer%assessment%'
+            THEN 'REVIEW - possible alternate title'
+          ELSE 'IGNORE'
+        END AS decision
+    FROM candidates
+)
+UPDATE actions SET action_target='peer_evaluation'
+WHERE action_target='individual' AND action_id IN (
+    SELECT action_id FROM decisions_by_action WHERE decision='CONVERT'
+);
+SELECT changes() AS retargeted_individual_actions;
 
 -- Match only within the submitting project. Check the action semester separately.
 -- An exact name can also be another student's truncated name. Count both.
