@@ -1,50 +1,17 @@
 import React, { useState } from "react";
 import { Button, Modal, Icon, Message, Header } from "semantic-ui-react";
-import { Link } from "react-router-dom";
 import { config } from "../../util/functions/constants";
 import { SecureFetch } from "../../util/functions/secureFetch";
 import ErrorPage from "../../pages/ErrorPage";
-import { decode } from "he";
+import ProjectModal from "../../shared/ProjectModal";
 import "./../../../css/components/tabs/website.css";
-
-const basePosterURL = `${config.url.API_GET_ARCHIVE_POSTER}?fileName=`;
-const baseVideoURL = `${config.url.API_GET_ARCHIVE_VIDEO}?fileName=`;
-const baseImageURL = `${config.url.API_GET_ARCHIVE_IMAGE}?fileName=`;
-const baseProjectURL = `${config.url.BASE_URL}/projects/`;
-
-const CONTENT_HEIGHT = 250;
 
 export default function WebsiteViewerModal(props) {
   const [archive, setArchive] = useState();
   const [loading, setLoading] = useState(false);
+  const [open, setOpen] = useState(false);
   const [noArchiveFound, setNoArchiveFound] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const nodeRef = React.useRef(null);
-  const [posterOpen, setPosterOpen] = useState(false);
-  const [imageOpen, setImageOpen] = useState(false);
-
-  /**
-   * Formats a comma-separated list of names to ensure consistent spacing
-   * @param {string} nameList - The comma-separated list of names
-   * @returns {string} Formatted name list with consistent spacing
-   */
-  const formatNameList = (nameList) => {
-    if (!nameList) return "";
-    return nameList
-      .split(",")
-      .map((name) => name.trim())
-      .filter((name) => name.length > 0)
-      .join(", ");
-  };
-
-  /**
-   * Decodes sanitized text so that it is readable without ugly letters
-   * @param synopsis archive synopsis
-   * @returns {string} sanitized synopsis
-   */
-  const decodeSynopsis = (synopsis) => {
-    return decode(synopsis).replace(/\r\n|\r/g, "\n");
-  };
 
   const updateData = () => {
     setLoading(true);
@@ -76,6 +43,13 @@ export default function WebsiteViewerModal(props) {
         setNoArchiveFound(false);
         console.error("Error fetching archive:", error);
       });
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+    setArchive(null);
+    setNoArchiveFound(false);
+    setHasError(false);
   };
 
   /**
@@ -141,181 +115,39 @@ export default function WebsiteViewerModal(props) {
     );
   };
 
-  const generateModalContent = () => {
-    return (
-      <>
-        {loading ? (
-          <LoadingMessage />
-        ) : hasError ? (
-          <ErrorPage />
-        ) : noArchiveFound ? (
-          <NoArchiveFoundMessage />
-        ) : archive ? (
-          <div ref={nodeRef}>
-            <h1 className="ui header">{archive.title} </h1>
-            {archive?.outstanding === 1 && (
-              <Icon
-                name="trophy"
-                title={"Outstanding"}
-                size="large"
-                className="website-generate-icon"
-              />
-            )}
-            {archive?.creative === 1 && (
-              <Icon
-                name="trophy"
-                title={"Creative"}
-                size="large"
-                className="website-generate-icon"
-              />
-            )}
-            {
-              // display project page link if slug has been defined
-              archive.url_slug !== null && archive?.url_slug !== "" && (
-                <div>
-                  <Icon name="linkify" />{" "}
-                  <a
-                    href={`/projects/${archive.url_slug}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {`${window.location.origin}/projects/${archive.url_slug}`}
-                  </a>
-                </div>
-              )
-            }
-            <div className="ui invisible divider"></div>
-            <div className="ui relaxed centered grid">
-              {archive?.poster_thumb && (
-                <img
-                  src={`${basePosterURL}${archive?.poster_thumb}`}
-                  height={CONTENT_HEIGHT}
-                  className="website-generate-content"
-                  onClick={() => setPosterOpen(true)}
-                  alt={archive?.title + " Senior Project Thumbnail Poster"}
-                />
-              )}
-              <Modal
-                closeOnDimmerClick={false}
-                className={"sticky"}
-                closeIcon={true}
-                size={"large"}
-                open={posterOpen}
-                onClose={() => setPosterOpen(false)}
-                onOpen={() => setPosterOpen(true)}
-              >
-                <Modal.Content>
-                  {archive?.poster_full === null ||
-                  archive?.poster_full === "" ? (
-                    <img
-                      className="ui fluid image"
-                      src={`${basePosterURL}${archive?.poster_thumb}`}
-                      alt={archive?.title + " Senior Project Full Size Poster"}
-                    />
-                  ) : (
-                    <img
-                      className="ui fluid image"
-                      src={`${basePosterURL}${archive?.poster_full}`}
-                      alt={archive?.title + " Senior Project Thumbnail Poster"}
-                    />
-                  )}
-                </Modal.Content>
-                <Modal.Actions>
-                  <Button onClick={() => setPosterOpen(false)}>Close</Button>
-                </Modal.Actions>
-              </Modal>
-              {archive?.video && (
-                <video controls height={CONTENT_HEIGHT}>
-                  <source
-                    src={`${baseVideoURL}${archive?.video}`}
-                    type="video/mp4"
-                  />
-                </video>
-              )}
-              {archive?.archive_image && (
-                <img
-                  src={`${baseImageURL}${archive?.archive_image}`}
-                  height={CONTENT_HEIGHT}
-                  className="website-generate-content"
-                  onClick={() => setImageOpen(true)}
-                  alt={archive?.title + " Senior Project Image"}
-                />
-              )}
-              <Modal
-                closeOnDimmerClick={false}
-                className={"sticky"}
-                closeIcon={true}
-                size={"large"}
-                open={imageOpen}
-                onClose={() => setImageOpen(false)}
-                onOpen={() => setImageOpen(true)}
-              >
-                <Modal.Content>
-                  <img
-                    className="ui fluid image"
-                    src={`${baseImageURL}${archive?.archive_image}`}
-                    alt={archive?.title + " Senior Project Image"}
-                  />
-                </Modal.Content>
-                <Modal.Actions>
-                  <Button onClick={() => setImageOpen(false)}>Close</Button>
-                </Modal.Actions>
-              </Modal>
-            </div>
-            <div className="ui invisible divider"></div>
-            <div className="ui attached stackable padded grid">
-              <div className="two column row">
-                <div className="column">
-                  <div className="ui small header">Dates</div>
-                  <p>
-                    {archive?.start_date} - {archive?.end_date}
-                  </p>
-                  {archive?.team_name &&
-                    archive?.team_name !== "null" &&
-                    archive?.team_name.trim() !== "" && (
-                      <>
-                        <div className="ui small header">Team Name</div>
-                        <p>{archive?.team_name}</p>
-                      </>
-                    )}
-                  <div className="ui small header">Students</div>
-                  <p>{formatNameList(archive?.members)}</p>
-                </div>
-                <div className="column">
-                  <div className="ui small header">Sponsor</div>
-                  <p>{archive?.sponsor}</p>
-                  <div className="ui small header">Faculty Coach</div>
-                  <p>{formatNameList(archive?.coach)}</p>
-                </div>
-              </div>
-            </div>
-            <div className="ui invisible divider"></div>
-            <div className="ui attached stackable padded grid">
-              <div className="column">
-                <div className="ui small header">Synopsis</div>
-                <p className="website-whitespace">
-                  {decodeSynopsis(archive?.synopsis)}
-                </p>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <LoadingMessage />
-        )}
-      </>
-    );
-  };
-
   return (
-    <Modal
-      closeOnDimmerClick={false}
-      className={"sticky"}
-      closeIcon={true}
-      trigger={<Button icon="bullhorn" />}
-      header={`Viewing "${props.project.display_name || props.project.title}"`}
-      onOpen={updateData}
-      content={{ content: generateModalContent() }}
-      actions={[{ key: "Close", content: "Close" }]}
-    />
+    <>
+      <Button
+        icon="bullhorn"
+        onClick={() => {
+          setOpen(true);
+          updateData();
+        }}
+      />
+      {archive ? (
+        <ProjectModal project={archive} open={open} onClose={handleClose} />
+      ) : (
+        <Modal
+          closeOnDimmerClick={false}
+          className={"sticky"}
+          closeIcon={true}
+          header={`Viewing "${props.project.display_name || props.project.title}"`}
+          open={open}
+          onClose={handleClose}
+          content={{
+            content: loading ? (
+              <LoadingMessage />
+            ) : hasError ? (
+              <ErrorPage />
+            ) : noArchiveFound ? (
+              <NoArchiveFoundMessage />
+            ) : (
+              <LoadingMessage />
+            ),
+          }}
+          actions={[{ key: "Close", content: "Close", onClick: handleClose }]}
+        />
+      )}
+    </>
   );
 }
