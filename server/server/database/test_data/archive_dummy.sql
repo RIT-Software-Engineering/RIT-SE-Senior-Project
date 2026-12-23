@@ -9,7 +9,7 @@ VALUES
     'analytics, business, growth, dashboard', 'groweasy-analytics', '', 1,
     DATE(strftime('%Y', DATE('now')) || '-01-01'),
     DATE(strftime('%Y', DATE('now')) || '-05-31'),
-    0,
+    1,
     0
     ),
 
@@ -21,8 +21,8 @@ VALUES
     'marketing, AI, automation, social media', 'smartspark-marketing', '', 1,
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-01-01'),
     DATE(strftime('%Y', DATE('now', '-1 year')) || '-05-31'),
-    0,
-    0
+    1,
+    1
     ),
 
     ('3_techtitan', 'TechTitan Scalable CRM System for Startups', 'TechTitan Solutions', 'TitanCoders', 'Mario Jumpman, Neon Glow, Solid Snake, Teto Kasane', 'Tech Titan Corp.', 'David Lee', 'dummy/techtitan_thumb.png', '',
@@ -43,7 +43,7 @@ VALUES
     DATE(strftime('%Y', DATE('now')) || '-01-01'),
     DATE(strftime('%Y', DATE('now')) || '-12-31'),
     0,
-    0
+    1
     ),
 
     ('5_echocraft', 'EchoCraft AI Copywriting Assistant', 'EchoCraft Studio', 'Team 5', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'SparkVibe Agency', 'John Doe', 'dummy/echocraft_thumb.png', '',
