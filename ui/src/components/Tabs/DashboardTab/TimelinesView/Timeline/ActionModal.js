@@ -1,3 +1,9 @@
+import {
+  PeerLabels,
+  peerRoster,
+  identifyPeers,
+  parsePeerEvalField,
+} from "../../../../util/functions/peerIdentity";
 import React, { useContext, useRef, useState, useEffect } from "react";
 import {
   Button,
@@ -50,7 +56,6 @@ export default function ActionModal(props) {
     setOpen(props.open || false);
     if (props.open) {
       props.isOpenCallback?.(true);
-      fetchStudentNames();
       setNotes("");
       setFormTouched(false);
       setReadyToMark(false);
@@ -63,7 +68,8 @@ export default function ActionModal(props) {
   const [errors, setErrors] = useState([]);
   const [errorFields, setErrorFields] = useState(new Set());
   const filesRef = useRef();
-  const [studentOptions, setStudentOptions] = useState([]);
+  const peerContainer = useRef();
+  const [roster, setRoster] = useState(null);
   const [formTouched, setFormTouched] = useState(false);
   const [readyToMark, setReadyToMark] = useState(false);
   const [unsavedModalOpen, setUnsavedModalOpen] = useState(false);
@@ -71,36 +77,58 @@ export default function ActionModal(props) {
   const isPeerEval = props.action_target === ACTION_TARGETS.peer_evaluation;
   const [notes, setNotes] = useState("");
 
-  const fetchStudentNames = () => {
-    if (user.role === USERTYPES.STUDENT) {
-      let url = config.url.API_GET_PROJECT_STUDENT_NAMES;
-      SecureFetch(`${url}?project_id=${props.projectId}`)
-        .then((response) => response.json())
-        .then((data) => {
-          const combinedNames = data.map(
-            (student) => `${student.fname} ${student.lname}`,
-          );
-          setStudentOptions(combinedNames);
-        })
-        .catch((err) => {
-          console.error("Failed to get students", err);
-        });
-    } else {
-      setStudentOptions(["Student 1", "Student 2", "Student 3", "Student 4"]);
-    }
-  };
+  const studentRole = user.role === USERTYPES.STUDENT;
+  useEffect(() => {
+    if (!open || !isPeerEval) return;
+    let current = true;
+    setRoster(null);
+    SecureFetch(
+      `${config.url.API_GET_PROJECT_STUDENT_NAMES}?project_id=${encodeURIComponent(props.projectId)}`,
+    )
+      .then((response) => {
+        if (!response.ok) throw new Error("Roster request failed");
+        return response.json();
+      })
+      .then((rows) => {
+        if (!current) return;
+        const names = peerRoster(rows);
+        if (studentRole) names[user.user] = user.fname + " " + user.lname;
+        setRoster(names);
+      })
+      .catch(() => {
+        if (current) setRoster(false);
+      });
+    return () => {
+      current = false;
+    };
+  }, [
+    open,
+    isPeerEval,
+    props.projectId,
+    studentRole,
+    user.user,
+    user.fname,
+    user.lname,
+  ]);
+
+  const rosterStatus =
+    roster === false ? (
+      <Message negative>
+        Unable to load students. Reopen this evaluation to retry.
+      </Message>
+    ) : (
+      <Loader active inline />
+    );
 
   function translateStudentPeerEvalData(formData) {
     const translation = {
       CoachFeedback: {},
-      Students: {},
-      Submitter: user.isMock
-        ? `${user.mockUser.fname} ${user.mockUser.lname}`
-        : `${user.fname} ${user.lname}`,
+      Students: Object.create(null),
+      Submitter: `${user.fname} ${user.lname}`,
     };
 
     for (const key in formData) {
-      let [category, header, student] = key.split("-");
+      let [category, header, student] = parsePeerEvalField(key);
       let value = formData[key];
       const isFeedback = category === "Feedback";
       const isSwitch = category === "Scale";
@@ -109,7 +137,7 @@ export default function ActionModal(props) {
       header = camelCaseToSentence(header);
       value = isFeedback ? value.trim() : parseInt(value);
 
-      if (isFeedback && student === "Anon") {
+      if (isFeedback && student === null) {
         translation.CoachFeedback[header] = value;
         continue;
       }
@@ -154,11 +182,10 @@ export default function ActionModal(props) {
   };
 
   function translateCoachPeerEvalFeedbackData(formData) {
-    const translation = { Submitter: "COACH", Students: {} };
+    const translation = { Submitter: "COACH", Students: Object.create(null) };
 
     for (const key in formData) {
-      let [category, header, student] = key.split("-");
-      console.log(student);
+      let [category, header, student] = parsePeerEvalField(key);
       if (student === undefined) {
         console.error(`Incorrect Name Formatting ${key}. Not Parsable`);
         continue;
@@ -274,14 +301,20 @@ export default function ActionModal(props) {
   };
 
   async function onActionSubmit(id, file_types) {
-    let form = document.forms.item(0);
+    const form = isPeerEval
+      ? peerContainer.current?.querySelector("form")
+      : document.forms.item(0);
+    if (isPeerEval && !form) {
+      setErrors(["No peer evaluation form is available to submit."]);
+      return;
+    }
     if (form !== null && form !== undefined) {
       let body = new FormData();
       body.append("action_template", props.action_id);
       body.append("project", props.projectId);
 
       let formData = {};
-      const formDataInputs = document.forms[0].elements;
+      const formDataInputs = form.elements;
 
       const isRequiredAndEmpty = (input) =>
         formDataInputs[input]?.required &&
@@ -301,6 +334,12 @@ export default function ActionModal(props) {
             inputName = formDataInputs[x].name,
             inputType = formDataInputs[x].type;
 
+          if (
+            !/^(Mood|Table|Scale|Feedback|CoachFeedback|AverageFeedback|SelfFeedback|UsedAI):/.test(
+              inputName,
+            )
+          )
+            continue;
           if (inputType === "radio") {
             if (input.checked) {
               formData[inputName] = String(parseInt(input.value) + 1);
@@ -310,7 +349,7 @@ export default function ActionModal(props) {
           }
 
           const [questionType, questionName, studentName] =
-            inputName.split("-");
+            parsePeerEvalField(inputName);
           const questionSetKey = questionType + questionName;
           const isEmpty = isRequiredAndEmpty(x);
           const hasDoneError = errorsSet.has(questionSetKey);
@@ -338,7 +377,7 @@ export default function ActionModal(props) {
             );
             errorsSet.add(questionSetKey);
           } else if (questionType === "Feedback") {
-            if (studentName === "Anon") {
+            if (studentName === null) {
               errors.push(
                 `'${camelCaseToSentence(questionName)}' feedback is required.`,
               );
@@ -389,6 +428,15 @@ export default function ActionModal(props) {
         } else if (user.role === USERTYPES.COACH) {
           formData = translateCoachPeerEvalFeedbackData(formData);
         }
+        if (
+          !roster ||
+          !formData.Students ||
+          (!studentRole && !Object.keys(formData.Students).length)
+        ) {
+          setErrors(["No peer evaluation form is available to submit."]);
+          return;
+        }
+        formData = identifyPeers(formData, roster);
       }
 
       body.append("form_data", JSON.stringify(formData));
@@ -497,6 +545,7 @@ export default function ActionModal(props) {
             ? `Submitting ${user.mockUser.fname} ${user.mockUser.lname} as ${user.fname} ${user.lname}`
             : "Submit"
         }
+        disabled={isPeerEval && !roster}
         labelPosition="right"
         icon="checkmark"
         onClick={() => {
@@ -593,6 +642,7 @@ export default function ActionModal(props) {
               {props.preActionContent}
               <br />
               <div
+                ref={peerContainer}
                 className="content"
                 onChange={markFormAsTouched}
                 onClick={(e) => {
@@ -610,10 +660,15 @@ export default function ActionModal(props) {
                 }}
                 onInput={markFormAsTouched}
               >
-                <CoachFeedBack
-                  team={props.projectId}
-                  action_id={props.action_id}
-                />
+                {!roster ? (
+                  rosterStatus
+                ) : (
+                  <CoachFeedBack
+                    roster={roster}
+                    team={props.projectId}
+                    action_id={props.action_id}
+                  />
+                )}
                 {errors.length > 0 && (
                   <div className="submission-errors">
                     <br />
@@ -672,7 +727,6 @@ export default function ActionModal(props) {
             console.log("ACTION MODAL OPEN");
             setOpen(true);
             props.isOpenCallback(true);
-            fetchStudentNames();
             setFormTouched(false);
             setReadyToMark(false);
             setTimeout(() => setReadyToMark(true), 250);
@@ -697,6 +751,7 @@ export default function ActionModal(props) {
               {props.preActionContent}
               <br />
               <div
+                ref={peerContainer}
                 className="content"
                 onChange={markFormAsTouched}
                 onClick={(e) => {
@@ -714,17 +769,21 @@ export default function ActionModal(props) {
                 onInput={markFormAsTouched}
               >
                 {isPeerEval ? (
-                  <ParsedInnerHTML
-                    html={props.page_html}
-                    components={QuestionComponentsMap}
-                    studentsList={studentOptions}
-                    errorFields={errorFields}
-                    submitter={
-                      user.isMock
-                        ? `${user.mockUser.fname} ${user.mockUser.lname}`
-                        : `${user.fname} ${user.lname}`
-                    }
-                  />
+                  !roster ? (
+                    rosterStatus
+                  ) : (
+                    <PeerLabels.Provider value={roster}>
+                      <ParsedInnerHTML
+                        html={props.page_html}
+                        components={QuestionComponentsMap}
+                        studentsList={Object.keys(roster).filter(
+                          (id) => id !== user.user,
+                        )}
+                        errorFields={errorFields}
+                        submitter={user.user}
+                      />
+                    </PeerLabels.Provider>
+                  )
                 ) : (
                   <InnerHTML html={props.page_html} />
                 )}

@@ -1,3 +1,4 @@
+import { peerEntry, summaryForm } from "../../util/functions/peerIdentity";
 import React, { useState, useEffect, useContext, useCallback } from "react";
 import {
   TableCell,
@@ -58,11 +59,10 @@ export default function StudentRow(props) {
       const data = await response.json();
 
       const allReviews = Array.isArray(data) ? data : [];
-      const studentName = `${props.student.fname} ${props.student.lname}`;
       const filteredReviews = allReviews.filter((review) => {
         try {
           const form = JSON.parse(review.form_data);
-          return form.Students && form.Students.hasOwnProperty(studentName);
+          return Boolean(peerEntry(form, props.student.system_id));
         } catch (error) {
           console.error("Error parsing form_data:", error);
           return false;
@@ -73,7 +73,7 @@ export default function StudentRow(props) {
       console.error("Error fetching peer reviews:", error);
       setPeerReviews([]);
     }
-  }, [props.student.semester_group, props.student.fname, props.student.lname]);
+  }, [props.student.semester_group, props.student.system_id]);
 
   const sanitizeReview = (review, selectedStudentName) => {
     const {
@@ -93,29 +93,9 @@ export default function StudentRow(props) {
       try {
         const form = JSON.parse(rest.form_data);
 
-        // Handle coach feedback - keep only the selected student's feedback
-        if (form.CoachFeedback && review.type === "coach") {
-          if (form.CoachFeedback.hasOwnProperty(selectedStudentName)) {
-            form.CoachFeedback = {
-              [selectedStudentName]: form.CoachFeedback[selectedStudentName],
-            };
-          } else {
-            delete form.CoachFeedback;
-          }
-        }
-
-        // Handle peer feedback
-        if (form.Students) {
-          if (form.Students.hasOwnProperty(selectedStudentName)) {
-            form.Students = {
-              [selectedStudentName]: form.Students[selectedStudentName],
-            };
-          } else {
-            delete form.Students;
-          }
-        }
-
-        rest.form_data = JSON.stringify(form);
+        rest.form_data = JSON.stringify(
+          summaryForm(form, props.student.system_id, selectedStudentName),
+        );
       } catch (e) {
         console.error("Error sanitizing form_data:", e);
         rest.form_data = "";
@@ -454,19 +434,8 @@ export default function StudentRow(props) {
                         let studentReview = {};
                         try {
                           const form = JSON.parse(review.form_data);
-                          const studentName = `${props.student.fname} ${props.student.lname}`;
-
-                          // Check if this is coach feedback or peer feedback
-                          if (review.type === "coach" && form.CoachFeedback) {
-                            // Handle coach feedback structure
-                            studentReview =
-                              form.CoachFeedback[studentName] || {};
-                          } else {
-                            // Handle regular peer feedback structure
-                            studentReview = form.Students
-                              ? form.Students[studentName] || {}
-                              : {};
-                          }
+                          studentReview =
+                            peerEntry(form, props.student.system_id) || {};
                         } catch (e) {
                           console.error("Error parsing review form_data:", e);
                         }

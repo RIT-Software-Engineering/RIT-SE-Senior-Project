@@ -1,4 +1,5 @@
-import { Fragment, useState } from "react";
+import { peerField, PeerLabels, peerLabel } from "../functions/peerIdentity";
+import { Fragment, useContext, useState } from "react";
 import "semantic-ui-css/semantic.min.css";
 import ProfileCircle from "./ProfileCircle";
 import {
@@ -47,6 +48,7 @@ export function QuestionFeedback({
   selfFeedback = false,
   isInline = false,
 }) {
+  const labels = useContext(PeerLabels);
   const [feedback, setFeedback] = useState({});
   const hasStudents = students.length > 1 || students[0] !== "";
   const hasQuestions = questions.length > 1 || questions[0] !== "";
@@ -91,7 +93,11 @@ export function QuestionFeedback({
             </Header>
           )}
           {students.map((student, students_index) => {
-            const name = `Feedback-${sentenceToCamelCase(question)}-${hasStudents ? student : "Anon"}`;
+            const name = peerField(
+              "Feedback",
+              sentenceToCamelCase(question),
+              hasStudents ? student : null,
+            );
             const isErrored = errorFields.has(name);
             return (
               <div
@@ -100,12 +106,16 @@ export function QuestionFeedback({
               >
                 {!isInline && hasStudents && (
                   <Header textAlign="left" as={hasQuestions ? "h4" : "h3"}>
-                    <ProfileCircle name={student} size="tiny" showFullName />
+                    <ProfileCircle
+                      name={peerLabel(labels, student)}
+                      size="tiny"
+                      showFullName
+                    />
                   </Header>
                 )}
                 <FormInput
                   name={name}
-                  placeholder={`${student}${hasStudents ? " - " : ""}${question}`}
+                  placeholder={`${peerLabel(labels, student)}${hasStudents ? " - " : ""}${question}`}
                   value={
                     !!feedback[question] ? feedback[question][student] : ""
                   }
@@ -164,6 +174,7 @@ export function QuestionTable({
 }) {
   const questionRatings = {};
   questions.forEach((question) => (questionRatings[question] = {}));
+  const labels = useContext(PeerLabels);
   const [selections, setSelections] = useState(questionRatings);
 
   const handleRate = (student, question, rating) => {
@@ -229,7 +240,11 @@ export function QuestionTable({
                 <TableRow className="peer-table-student-row">
                   <TableCell className="peer-table-name-cell">
                     <div className="peer-table-person">
-                      <ProfileCircle name={student} size="tiny" showFullName />
+                      <ProfileCircle
+                        name={peerLabel(labels, student)}
+                        size="tiny"
+                        showFullName
+                      />
                     </div>
                   </TableCell>
                   {questions.map((question) => (
@@ -249,14 +264,22 @@ export function QuestionTable({
                       />
                       <input
                         type="hidden"
-                        name={`Table-${sentenceToCamelCase(question)}-${student}`}
+                        name={peerField(
+                          "Table",
+                          sentenceToCamelCase(question),
+                          student,
+                        )}
                         value={selections[question][student] || 0}
                         required={required}
                       />
                       {scale === 3 && (
                         <input
                           type="hidden"
-                          name={`Scale-${sentenceToCamelCase(question)}-${student}`}
+                          name={peerField(
+                            "Scale",
+                            sentenceToCamelCase(question),
+                            student,
+                          )}
                           value={1}
                           required={required}
                         />
@@ -309,6 +332,7 @@ export function QuestionMoodRating({
   includeStudents = true,
   selfFeedback = false,
 }) {
+  const labels = useContext(PeerLabels);
   const [selections, setSelections] = useState({});
 
   const handleSelection = (student, rating) => {
@@ -329,7 +353,11 @@ export function QuestionMoodRating({
       <br />
       <Grid divided="vertically">
         {students.map((student) => {
-          const name = `Mood-${sentenceToCamelCase(question)}-${student}`;
+          const name = peerField(
+            "Mood",
+            sentenceToCamelCase(question),
+            student,
+          );
           const isErrored = errorFields.has(name);
 
           return (
@@ -356,7 +384,11 @@ export function QuestionMoodRating({
                   paddingBottom: "4px",
                 }}
               >
-                <ProfileCircle name={student} size="tiny" showFullName />
+                <ProfileCircle
+                  name={peerLabel(labels, student)}
+                  size="tiny"
+                  showFullName
+                />
                 {isErrored && (
                   <Icon
                     className="peer-error"

@@ -1,3 +1,4 @@
+import { peerEntry, peerField, peerLabel } from "../functions/peerIdentity";
 import React, { useEffect, useState } from "react";
 import {
   Button,
@@ -25,13 +26,12 @@ import ProfileCircle from "./ProfileCircle";
 import "./../../../css/utils/coach.css";
 
 export default function CoachFeedback(props) {
-  const [studentList, setStudentList] = useState([]);
-  const [submissionList, setSubmissionList] = useState([]);
+  const studentList = Object.keys(props.roster);
   const [studentData, setStudentData] = useState([]);
-  const [allSubmissionsMade, setAllSubmissionsMade] = useState(false);
-  const [missingStudents, setMissingStudents] = useState([]);
-  const [studentListFetched, setStudentListFetched] = useState(false);
-  const [submissionsFetched, setSubmissionsFetched] = useState(false);
+  const missingStudents = studentList.filter(
+    (id) => !studentData.some((log) => log.authorId === id),
+  );
+  const allSubmissionsMade = missingStudents.length === 0;
   const [confirmedStates, setConfirmedStates] = useState(false);
   const [loadingStates, setLoadingStates] = useState(false);
   const [coachSummaryText, setCoachSummaryText] = useState({});
@@ -52,54 +52,34 @@ export default function CoachFeedback(props) {
     });
   };
 
-  // Function to fetch submissions and set submissionList state
-  const fetchSubmissions = () => {
+  useEffect(() => {
+    let current = true;
+    setStudentData([]);
     SecureFetch(
       `${config.url.API_GET_ACTION_LOGS}?project_id=${props.team}&action_id=${props.action_id}`,
     )
       .then((response) => response.json())
       .then((actionLogs) => {
-        const formatedLogs = actionLogs.map((submission) =>
-          JSON.parse(submission.form_data),
-        );
-        setSubmissionList(actionLogs);
-        setStudentData(formatedLogs);
-        setSubmissionsFetched(true);
+        const latest = new Map();
+        for (const log of actionLogs) {
+          const form = JSON.parse(log.form_data);
+          if (!form || form.Submitter === "COACH") continue;
+          const previous = latest.get(log.system_id);
+          if (!previous || previous.logId < log.action_log_id) {
+            latest.set(log.system_id, {
+              ...form,
+              authorId: log.system_id,
+              logId: log.action_log_id,
+            });
+          }
+        }
+        if (current) setStudentData([...latest.values()]);
       })
-      .catch((err) => {
-        console.error("Failed to get submissions", err);
-        setSubmissionsFetched(true);
-      });
-  };
-
-  // Function to fetch student list based on project ID and set studentList state
-  const fetchStudentList = () => {
-    SecureFetch(
-      `${config.url.API_GET_PROJECT_STUDENT_NAMES}?project_id=${props.team}`,
-    )
-      .then((response) => response.json())
-      .then((data) => {
-        const combinedNames = data.map(
-          (student) => `${student.fname} ${student.lname}`,
-        );
-        setStudentList(combinedNames);
-        setStudentListFetched(true);
-      })
-      .catch((err) => {
-        setStudentList(["Student 1", "Student 2", "Student 3", "Student 4"]);
-        setStudentListFetched(true);
-        console.error("Failed to get students", err);
-      });
-  };
-
-  const checkAllSubmissionsMade = () => {
-    const submittedStudents = studentData.map((log) => log.Submitter);
-    const missing = studentList.filter(
-      (student) => !submittedStudents.includes(student),
-    );
-    setMissingStudents(missing);
-    setAllSubmissionsMade(missing.length === 0);
-  };
+      .catch((err) => console.error("Failed to get submissions", err));
+    return () => {
+      current = false;
+    };
+  }, [props.team, props.action_id]);
 
   const OpenPopup = (s) => {
     setConfirmedStates((prev) => ({
@@ -213,58 +193,31 @@ export default function CoachFeedback(props) {
     }
   };
 
-  useEffect(() => {
-    fetchStudentList();
-    fetchSubmissions();
-  }, [props.team]);
-
-  useEffect(() => {
-    if (studentListFetched && submissionsFetched) {
-      checkAllSubmissionsMade();
-    }
-  }, [studentListFetched, submissionsFetched]);
-
-  // Function to generate feedback form for a student
   const generateFeedbackForm = (student, index) => {
     const maxRating = 5;
-
-    // NOTE: You can use the formdata.Submitter to differentiate Coach and Student as well somehow on submission
-    // e.g. could just set it to "Coach" since we don't actually care about whom the coach is
-    const studentSubmission = studentData.findLast(
-      (formData) => formData.Submitter === student,
+    const label = peerLabel(props.roster, student);
+    const studentSubmission = studentData.find(
+      (form) => form.authorId === student,
     );
     if (!studentSubmission) return null;
 
-    // NOTE: Get other student ratings separate from self ratings for average
     const otherStudentRatings = studentData
-      // Filter out the current student and the coach
-      .filter(
-        (formData) =>
-          formData.Submitter !== student &&
-          formData.Submitter !== "COACH" &&
-          formData.Students[student],
-      )
-      // Filter out previous submissions
-      .filter(
-        (formData, i, arr) =>
-          arr.findLastIndex((f) => f.Submitter === formData.Submitter) === i,
-      )
-      // Map to the relevant data
-      .map((formData) => ({
-        From: formData.Submitter,
-        Ratings: formData.Students[student].Ratings,
-        Feedback: formData.Students[student].Feedback,
+      .filter((form) => form.authorId !== student && peerEntry(form, student))
+      .map((form) => ({
+        From: props.roster[form.authorId] || form.Submitter,
+        Ratings: form.Students[student].Ratings ?? {},
+        Feedback: form.Students[student].Feedback ?? {},
       }));
 
     const CoachFeedback = studentSubmission.CoachFeedback ?? {};
-    const SelfFeedback = studentSubmission.Students?.[student] ?? {};
+    const SelfFeedback = peerEntry(studentSubmission, student) ?? {};
     const OthersFeedback =
       otherStudentRatings.length > 0 ? otherStudentRatings : [];
 
     // NOTE: Average Ratings Calculation
     const OthersFeedbackAvg = {};
 
-    OthersFeedback.map(({ Ratings: otherRatings }) => {
+    OthersFeedback.forEach(({ Ratings: otherRatings }) => {
       Object.entries(otherRatings).forEach(([category, newRating]) => {
         if (!OthersFeedbackAvg[category]) OthersFeedbackAvg[category] = [];
         OthersFeedbackAvg[category].push(newRating);
@@ -297,11 +250,11 @@ export default function CoachFeedback(props) {
       appendQualitativeFeedback(Feedback, From),
     );
     if (SelfFeedback.Feedback) {
-      appendQualitativeFeedback(SelfFeedback.Feedback, student);
+      appendQualitativeFeedback(SelfFeedback.Feedback, label);
     }
 
     const AIContext = {
-      Student: student,
+      Student: props.roster[student],
       Ratings: OthersFeedback.map((feedback) => {
         return {
           From: feedback.From,
@@ -318,7 +271,7 @@ export default function CoachFeedback(props) {
       <div key={index}>
         <Divider section />
         <Header size={"huge"} block inverted className="coach-header">
-          <ProfileCircle name={student} showFullName />
+          <ProfileCircle name={label} showFullName />
         </Header>
 
         {/*NOTE: Coach Feedback View*/}
@@ -380,7 +333,7 @@ export default function CoachFeedback(props) {
         {/*NOTE: Student Qualitative Feedback View*/}
         <div>
           <Header as="h3">
-            Feedback for {student}
+            Feedback for {label}
             <Popup
               content="NOT Visible to  Evaluated Student "
               trigger={<Icon name={"eye slash"} className="coach-icon"></Icon>}
@@ -414,7 +367,7 @@ export default function CoachFeedback(props) {
                           <div key={index} className="coach-expand-feedback">
                             <Label
                               ribbon
-                              color={From === student ? "black" : "grey"}
+                              color={From === label ? "black" : "grey"}
                               as="h3"
                             >
                               {From}
@@ -455,7 +408,8 @@ export default function CoachFeedback(props) {
                   OthersFeedbackAvg={OthersFeedbackAvg}
                   SelfFeedback={SelfFeedback}
                   maxRating={maxRating}
-                  student={student}
+                  student={label}
+                  studentId={student}
                 />
               </div>
             </div>
@@ -476,8 +430,8 @@ export default function CoachFeedback(props) {
             />
           </Header>
           <TextArea
-            placeholder={`Enter your feedback to ${student} here based from the other students'`}
-            name={"CoachFeedback-Final-" + student}
+            placeholder={`Enter your feedback to ${label} here based from the other students'`}
+            name={peerField("CoachFeedback", "Final", student)}
             key={"coach-feedback" + index}
             rows={5}
             required
@@ -495,7 +449,7 @@ export default function CoachFeedback(props) {
               </Dimmer>
               {aiSummaryText[student] && (
                 <TextArea
-                  placeholder={`Generate AI Summary of all peer feedback given to ${student} here to aid in your feedback.`}
+                  placeholder={`Generate AI Summary of all peer feedback given to ${label} here to aid in your feedback.`}
                   key={"coach-feedback-ai" + index}
                   rows={5}
                   value={aiSummaryText[student] ?? ""}
@@ -549,7 +503,7 @@ export default function CoachFeedback(props) {
               />
 
               <Radio
-                name={`UsedAI--${student}`}
+                name={peerField("UsedAI", "", student)}
                 className="coach-radio"
                 checked={usedAI[student]}
                 value={usedAI[student] ? 1 : 0}
@@ -605,9 +559,17 @@ export default function CoachFeedback(props) {
     );
   };
 
-  // Render the component only if both studentList and submissionList are populated
-  if (studentList.length === 0 || submissionList.length === 0) {
+  if (studentList.length === 0 || studentData.length === 0) {
     return <Header as="h1">None Available</Header>;
+  }
+
+  if (studentData.some((form) => form.StudentKey !== "system_id")) {
+    return (
+      <Header>
+        Legacy submissions need ID migration before coach feedback can be
+        submitted.
+      </Header>
+    );
   }
 
   return (
@@ -625,7 +587,9 @@ export default function CoachFeedback(props) {
           </Header>
           <List>
             {missingStudents.map((student, index) => (
-              <ListItem key={index}>{student}</ListItem>
+              <ListItem key={index}>
+                {peerLabel(props.roster, student)}
+              </ListItem>
             ))}
           </List>
         </>

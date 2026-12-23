@@ -1,3 +1,4 @@
+import { peerLabel } from "../../../../util/functions/peerIdentity";
 import React, { useState, useEffect, useRef } from "react";
 import {
   Divider,
@@ -267,7 +268,11 @@ export default function SubmissionViewerModalContent({
           <h2>Peer Feedback</h2>
           {Object.keys(submission.Students ?? {}).map((studentKey) => (
             <div key={studentKey}>
-              <Header as="h2" dividing content={studentKey} />
+              <Header
+                as="h2"
+                dividing
+                content={peerLabel(submission.StudentNames, studentKey)}
+              />
               <Segment>
                 {Object.keys(
                   submission.Students[studentKey].Feedback ?? {},

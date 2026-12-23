@@ -188,7 +188,7 @@ VALUES
         (
         'bt1293',
         'Blaze',
-        'Thunder',
+        'Thunder-Smith',
         'blaze.thunder@mail.edu',
         'student',
         1,
@@ -244,7 +244,7 @@ VALUES
         (
         'ls2198',
         'Luna',
-        'Sparkle',
+        'García-López',
         'luna.sparkle@mail.edu',
         'student',
         1,
@@ -286,7 +286,7 @@ VALUES
         (
         'ng1312',
         'Neon',
-        'Glow',
+        'Nguyễn',
         'neon.glow@mail.edu',
         'student',
         1,
@@ -343,7 +343,7 @@ VALUES
         (
         'gs9947',
         'Glimmer',
-        'Star',
+        'O''Neil-Smith',
         'glimmer.star@mail.edu',
         'student',
         2,
@@ -371,7 +371,7 @@ VALUES
         (
         'cr8473',
         'Comet',
-        'Rush',
+        'D’Arcy',
         'comet.rush@mail.edu',
         'student',
         2,
@@ -457,7 +457,7 @@ VALUES
         (
         'sv3824',
         'Spark',
-        'Vibe',
+        'O''Connor',
         'spark.vibe@mail.edu',
         'student',
         1,
@@ -628,7 +628,7 @@ VALUES
         (
         'vw9474',
         'Vapor',
-        'Wave',
+        'Müller',
         'vapor.wave@mail.edu',
         'student',
         2,
@@ -656,7 +656,7 @@ VALUES
         (
         'nb9374',
         'Nova',
-        'Bright',
+        'de la Cruz-Ríos',
         'nova.bright@mail.edu',
         'student',
         2,
@@ -685,7 +685,7 @@ VALUES
         (
         'bs6764',
         'Glint',
-        'Surge',
+        'Smith-Jones',
         'glint.surge@mail.edu',
         'student',
         2,
@@ -742,7 +742,7 @@ VALUES
         (
         'ef9474',
         'Ember',
-        'Flame',
+        'Dvořák',
         'ember.flame@mail.edu',
         'student',
         2,
@@ -799,7 +799,7 @@ VALUES
         (
         'fc9723',
         'Teto',
-        'Comet',
+        'Sato-Lee-Kim',
         'Teto.comet@mail.edu',
         'student',
         2,
