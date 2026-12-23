@@ -32,7 +32,7 @@
    ![Featured Projects 21](images/featuredprojects21.png)
    ![Featured Projects 22](images/featuredprojects22.png)
 
-8. When the site is in dark mode (which can be triggered by either changing the browser settings to dark mode or logging in and then clicking the back button), the styling should update accordingly.
+8. When the site is in dark mode (which can be changed by signing in and changing the theme), the styling should update accordingly.
    ![Featured Projects 23](images/featuredprojects23.png)
 
 ## Description

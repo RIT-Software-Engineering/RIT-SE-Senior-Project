@@ -17,7 +17,6 @@ function ProjectModal({ project, open, onClose }) {
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [posterOpen, setPosterOpen] = useState(false);
   const [imageOpen, setImageOpen] = useState(false);
-  const [videoOpen, setVideoOpen] = useState(false);
 
   if (!project) return null;
 
@@ -80,6 +79,8 @@ function ProjectModal({ project, open, onClose }) {
     (award) => project[award.sqlName] === 1,
   );
 
+  console.log(project.team_name);
+
   return (
     <>
       <Modal
@@ -91,7 +92,6 @@ function ProjectModal({ project, open, onClose }) {
           setCarouselIndex(0);
           setPosterOpen(false);
           setImageOpen(false);
-          setVideoOpen(false);
         }}
       >
         <Modal.Header
@@ -104,8 +104,8 @@ function ProjectModal({ project, open, onClose }) {
         >
           <div className="project-modal-title">{project.title}</div>
           <span>
-            {getFormattedDate(project.start_date)} -{" "}
-            {getFormattedDate(project.end_date)}
+            {project.start_date && getFormattedDate(project.start_date)}
+            {project.end_date && <> - {getFormattedDate(project.end_date)}</>}
           </span>
         </Modal.Header>
 
@@ -179,38 +179,48 @@ function ProjectModal({ project, open, onClose }) {
         <Modal.Content>
           <div>
             <div className="info-row" style={{ paddingBottom: "0px" }}>
-              {project.team_name && project.team_name !== "" ? (
+              {project.team_name &&
+              project.team_name !== "" &&
+              project.team_name !== "null" ? (
                 <div className="ui small header">By {project.team_name}:</div>
               ) : (
                 <div className="ui small header">By:</div>
               )}
               {generateProfiles(project.members, true)}
             </div>
-            {project.sponsor && project.sponsor !== "" && (
-              <div className="info-row" style={{ paddingBottom: "15px" }}>
-                <div className="ui small header">Sponsor:</div>
-                {project.sponsor}
-              </div>
-            )}
-            {project.coach && project.coach !== "" && (
-              <div className="info-row">
-                <div className="ui small header">Faculty Coach:</div>
-                {generateProfiles(project.coach, false)}
-              </div>
-            )}
+            {project.sponsor &&
+              project.sponsor !== "" &&
+              project.sponsor !== "null" && (
+                <div className="info-row" style={{ paddingBottom: "15px" }}>
+                  <div className="ui small header">Sponsor:</div>
+                  {project.sponsor}
+                </div>
+              )}
+            {project.coach &&
+              project.coach !== "" &&
+              project.coach !== "null" && (
+                <div className="info-row">
+                  <div className="ui small header">Faculty Coach:</div>
+                  {generateProfiles(project.coach, false)}
+                </div>
+              )}
 
-            {project.synopsis && project.synopsis !== "" && (
-              <div style={{ marginTop: "5px" }}>
-                {decodeSynopsis(project.synopsis)}
-              </div>
-            )}
+            {project.synopsis &&
+              project.synopsis !== "" &&
+              project.sypnosis !== "null" && (
+                <div style={{ marginTop: "5px" }}>
+                  {decodeSynopsis(project.synopsis)}
+                </div>
+              )}
 
-            {project.keywords && project.keywords !== "" && (
-              <>
-                <div className="ui small header">Keywords</div>
-                <div className="info-row">{project?.keywords}</div>
-              </>
-            )}
+            {project.keywords &&
+              project.keywords !== "" &&
+              project.keywords !== "null" && (
+                <>
+                  <div className="ui small header">Keywords</div>
+                  <div className="info-row">{project?.keywords}</div>
+                </>
+              )}
             {
               // display project page link if slug has been defined
               project.url_slug !== null && project?.url_slug !== "" && (

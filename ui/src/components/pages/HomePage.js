@@ -30,6 +30,9 @@ function HomePage() {
   const [featuredProjectSlide, setFeaturedProjectSlide] = useState(0);
   const [currentSlideDirection, setCurrentSlideDirection] = useState(1);
   const [featuredSlideDirection, setFeaturedSlideDirection] = useState(1);
+  const [featuredAnimationPlaying, setFeaturedAnimationPlaying] =
+    useState(false);
+  const [currentAnimationPlaying, setCurrentAnimationPlaying] = useState(false);
 
   const totalFeaturedSlides = featuredProjects.length;
 
@@ -307,8 +310,9 @@ function HomePage() {
                 <div className="projects-carousel-content">
                   <button
                     className="pagination-arrow-left"
-                    disabled={disableFeaturedArrows}
+                    disabled={disableFeaturedArrows || featuredAnimationPlaying}
                     onClick={() => {
+                      setFeaturedAnimationPlaying(true);
                       setFeaturedSlideDirection(-1);
                       setFeaturedProjectSlide(
                         (prev) =>
@@ -325,6 +329,7 @@ function HomePage() {
                       mode="popLayout"
                       initial={false}
                       custom={{ direction: featuredSlideDirection }}
+                      onExitComplete={() => setFeaturedAnimationPlaying(false)}
                     >
                       {visibleFeaturedProjects.map((featuredProject, index) => {
                         if (!featuredProject) {
@@ -385,8 +390,9 @@ function HomePage() {
 
                   <button
                     className="pagination-arrow-right"
-                    disabled={disableFeaturedArrows}
+                    disabled={disableFeaturedArrows || featuredAnimationPlaying}
                     onClick={() => {
+                      setFeaturedAnimationPlaying(true);
                       setFeaturedSlideDirection(1);
                       setFeaturedProjectSlide(
                         (prev) => (prev + 1) % totalFeaturedSlides,
@@ -454,9 +460,10 @@ function HomePage() {
                   <div className="current-projects-carousel">
                     <button
                       className="pagination-arrow-left-secondary"
-                      disabled={disableCurrentArrows}
+                      disabled={disableCurrentArrows || currentAnimationPlaying}
                       onClick={() => {
                         if (totalCurrentSlides <= 1) return;
+                        setCurrentAnimationPlaying(true);
                         setCurrentSlideDirection(-1);
                         setCurrentProjectSlide(
                           (prev) =>
@@ -468,7 +475,11 @@ function HomePage() {
                       <Icon name="arrow alternate circle left outline" />
                     </button>
 
-                    <AnimatePresence mode="wait" custom={currentSlideDirection}>
+                    <AnimatePresence
+                      mode="wait"
+                      custom={currentSlideDirection}
+                      onExitComplete={() => setCurrentAnimationPlaying(false)}
+                    >
                       <motion.div
                         className="current-projects-carousel"
                         key={currentProjectSlide}
@@ -499,8 +510,9 @@ function HomePage() {
 
                     <button
                       className="pagination-arrow-right-secondary"
-                      disabled={disableCurrentArrows}
+                      disabled={disableCurrentArrows || currentAnimationPlaying}
                       onClick={() => {
+                        setCurrentAnimationPlaying(true);
                         setCurrentSlideDirection(1);
                         setCurrentProjectSlide(
                           (prev) => (prev + 1) % totalCurrentSlides,

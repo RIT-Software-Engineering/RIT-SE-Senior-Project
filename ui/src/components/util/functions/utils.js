@@ -220,7 +220,7 @@ export const useSessionStorage = (key, initialValue) => {
 
 export function getFormattedDate(date) {
   if (!date || date == "") {
-    return "Current";
+    return null;
   }
   const tokens = date.split("-");
   const monthDate = new Date();
