@@ -6,7 +6,10 @@ const parseAttributes = (attribs) => {
   const parsedAttribs = {};
   for (const key in attribs) {
     try {
-      parsedAttribs[key] = JSON.parse(attribs[key]);
+      parsedAttribs[key] =
+        typeof attribs[key] === "string"
+          ? JSON.parse(attribs[key])
+          : attribs[key];
     } catch (e) {
       parsedAttribs[key] = attribs[key];
     }
@@ -30,12 +33,11 @@ const parseHTML = (html, components, studentList, errorFields, submitter) => {
       // NOTE: This injects the student names and "SELF" name into the Question Components.
       if (
         studentList &&
-        node.attribs["includestudents"] &&
-        node.attribs["includestudents"] === "true"
+        (node.attribs.includestudents ?? node.attribs.includeStudents) ===
+          "true"
       ) {
         if (
-          node.attribs["selffeedback"] &&
-          node.attribs["selffeedback"] === "true"
+          (node.attribs.selffeedback ?? node.attribs.selfFeedback) === "true"
         ) {
           node.attribs["students"] = [...studentList, submitter];
         } else {

@@ -1,3 +1,4 @@
+import { peerLabel } from "../functions/peerIdentity";
 import { useEffect, useState, useContext } from "react";
 import { UserContext } from "../functions/UserContext";
 
@@ -20,7 +21,11 @@ const BarGraph = ({ data, width, height }) => {
     }
 
     const sortedFeedback = Object.entries(data.Students).map(
-      ([student, feedback]) => [student, feedback.AverageRatings],
+      ([student, feedback]) => [
+        peerLabel(data.StudentNames, student),
+        feedback.AverageRatings,
+        student,
+      ],
     );
     setUserFeedback(sortedFeedback);
 
@@ -58,7 +63,7 @@ const BarGraph = ({ data, width, height }) => {
 
       <div className="peer-div">
         {userFeedback.map((person, index) => (
-          <div key={person[0]} className="peer-user">
+          <div key={person[2]} className="peer-user">
             <svg width="15" height="15" className="peer-svg">
               <rect
                 x="0"

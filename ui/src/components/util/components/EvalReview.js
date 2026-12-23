@@ -1,3 +1,4 @@
+import { peerLabel } from "../functions/peerIdentity";
 import React, { useContext, useEffect, useState } from "react";
 import { USERTYPES } from "../functions/constants";
 import {
@@ -19,7 +20,7 @@ export default function EvalReview(props) {
   const [studentExpanded, setStudentExpanded] = useState({});
   const coachFeedback = props.forms;
   const userContext = useContext(UserContext);
-  const userName = `${userContext.user.fname} ${userContext.user.lname}`;
+  const userId = userContext.user.user;
   const userIsStudent = userContext.user.role === USERTYPES.STUDENT;
   const [canUseAI, setCanUseAI] = useState(false);
 
@@ -31,24 +32,27 @@ export default function EvalReview(props) {
     sortedFeedback.push(
       Object.fromEntries(
         Object.entries(coachFeedback.Students).filter(
-          ([student, _]) => !userIsStudent || userName === student,
+          ([student, _]) =>
+            !userIsStudent ||
+            (coachFeedback.StudentKey === "system_id" && userId === student),
         ),
       ),
     );
 
     setUserFeedback(sortedFeedback);
-  }, [setUserFeedback, coachFeedback, userIsStudent, userName]);
+  }, [setUserFeedback, coachFeedback, userIsStudent, userId]);
 
   useEffect(() => {
     if (userIsStudent) {
-      setStudentExpanded((prev) => ({ ...prev, [userName]: true }));
+      setStudentExpanded((prev) => ({ ...prev, [userId]: true }));
     }
-  }, [userIsStudent, userName]);
+  }, [userIsStudent, userId]);
 
   const generateFeedbackCards = (student, index) => {
     return (
       <div key={"EvalReview" + props.id}>
         {Object.entries(student).map(([student_name, data]) => {
+          const label = peerLabel(coachFeedback.StudentNames, student_name);
           const hasSelfRating =
             data.SelfRating && Object.keys(data.SelfRating).length > 0;
           return (
@@ -69,8 +73,8 @@ export default function EvalReview(props) {
                 className="evaluation-accordian"
               >
                 <Icon name="dropdown" />
-                <ProfileCircle name={student_name} size="tiny" />
-                {userIsStudent ? "Your" : `${student_name}'s`} Feedback Summary
+                <ProfileCircle name={label} size="tiny" />
+                {userIsStudent ? "Your" : `${label}'s`} Feedback Summary
               </Accordion.Title>
               {(studentExpanded[student_name] || userIsStudent) && (
                 <Accordion.Content active={studentExpanded[student_name]}>

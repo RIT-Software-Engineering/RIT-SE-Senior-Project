@@ -990,16 +990,38 @@ module.exports = (db) => {
     },
   );
 
+  const peerRoster = (project, user) =>
+    db.query(
+      `SELECT system_id, fname, lname FROM users
+     WHERE project = ? AND type = 'student' AND (
+       ? = 'admin'
+       OR (? = 'student' AND EXISTS (
+         SELECT 1 FROM users me WHERE me.system_id = ? AND me.project = users.project
+       ))
+       OR (? = 'coach' AND EXISTS (
+         SELECT 1 FROM project_coaches pc
+         WHERE pc.project_id = users.project AND pc.coach_id = ?
+       ))
+     )`,
+      [
+        project,
+        user.type,
+        user.type,
+        user.system_id,
+        user.type,
+        user.system_id,
+      ],
+    );
+
   db_router.get(
     "/getProjectStudentNames",
     [UserAuth.isSignedIn],
     (req, res, next) => {
-      const getProjectStudents =
-        "SELECT fname,lname FROM users WHERE users.project = ? and users.system_id!=?";
-
-      db.query(getProjectStudents, [req.query.project_id, req.user.system_id])
+      peerRoster(req.query.project_id, req.user)
         .then((students) => {
-          res.send(students);
+          res.send(
+            students.filter((row) => row.system_id !== req.user.system_id),
+          );
         })
         .catch((err) => {
           console.error(err);
@@ -2774,8 +2796,7 @@ module.exports = (db) => {
             return next(error);
           }
           break;
-        //TODO: Add case for PEER_EVALUATION
-        case ACTION_TARGETS.PEER_EVALUATION:
+        case ACTION_TARGETS.PEER_EVALUATION: {
           if (
             req.user.type !== ROLES.COACH &&
             req.user.type !== ROLES.STUDENT
@@ -2786,7 +2807,50 @@ module.exports = (db) => {
             error.statusCode = 401;
             return next(error);
           }
+          let form;
+          try {
+            form = JSON.parse(body.form_data);
+          } catch {
+            return res.status(400).json({ error: "Invalid peer evaluation" });
+          }
+          if (
+            form?.StudentKey !== "system_id" ||
+            !form.Students ||
+            typeof form.Students !== "object" ||
+            Array.isArray(form.Students)
+          ) {
+            return res
+              .status(400)
+              .json({ error: "Refresh before submitting a peer evaluation" });
+          }
+          const rows = await peerRoster(body.project, req.user);
+          const names = new Map(
+            rows.map((row) => [row.system_id, row.fname + " " + row.lname]),
+          );
+          const ids = Object.keys(form.Students);
+          const coaching = req.user.type === ROLES.COACH;
+          if (
+            !rows.length ||
+            (coaching && !ids.length) ||
+            ids.some(
+              (id) =>
+                !names.has(id) ||
+                !form.Students[id] ||
+                typeof form.Students[id] !== "object" ||
+                Array.isArray(form.Students[id]),
+            )
+          ) {
+            return res
+              .status(400)
+              .json({ error: "Check the peer evaluation roster" });
+          }
+          form.Submitter = coaching ? "COACH" : names.get(req.user.system_id);
+          form.StudentNames = Object.fromEntries(
+            ids.map((id) => [id, names.get(id)]),
+          );
+          body.form_data = JSON.stringify(form);
           break;
+        }
         case ACTION_TARGETS.COACH_ANNOUNCEMENT:
         case ACTION_TARGETS.STUDENT_ANNOUNCEMENT:
           const error = new Error("You cannot submit an announcement");
@@ -2794,15 +2858,6 @@ module.exports = (db) => {
           return next(error);
         case ACTION_TARGETS.TEAM:
           // Anyone can submit team actions
-          break;
-        case ACTION_TARGETS.PEER_EVALUATION:
-          if (req.user.type !== ROLES.STUDENT) {
-            const error = new Error(
-              "Only students can submit peer evaluations.",
-            );
-            error.statusCode = 401;
-            return next(error);
-          }
           break;
         default:
           error = new Error("Invalid action target");
@@ -3433,9 +3488,52 @@ module.exports = (db) => {
             WHERE action_log.project = ?  AND u.type = 'coach' AND a.action_target = "peer_evaluation"
         `;
 
-      db.query(getFeedbackQuery, req.query.project_id)
+      const viewer = req.user;
+      db.query(
+        getFeedbackQuery +
+          `
+        AND (? = 'admin' OR (? = 'student' AND EXISTS (
+          SELECT 1 FROM users me WHERE me.system_id = ? AND me.project = action_log.project
+        )) OR (? = 'coach' AND EXISTS (
+          SELECT 1 FROM project_coaches pc
+          WHERE pc.coach_id = ? AND pc.project_id = action_log.project
+        )))`,
+        [
+          req.query.project_id,
+          viewer.type,
+          viewer.type,
+          viewer.system_id,
+          viewer.type,
+          viewer.system_id,
+        ],
+      )
         .then((feedback) => {
-          res.send(feedback);
+          if (viewer.type !== ROLES.STUDENT) return res.send(feedback);
+          const id = viewer.system_id;
+          const own = [];
+          for (const row of feedback) {
+            let form;
+            try {
+              form = JSON.parse(row.form_data);
+            } catch {
+              continue;
+            }
+            if (
+              form?.StudentKey !== "system_id" ||
+              !Object.hasOwn(form.Students ?? {}, id)
+            )
+              continue;
+            own.push({
+              ...row,
+              form_data: JSON.stringify({
+                Submitter: "COACH",
+                StudentKey: "system_id",
+                StudentNames: { [id]: form.StudentNames?.[id] },
+                Students: { [id]: form.Students[id] },
+              }),
+            });
+          }
+          res.send(own);
         })
         .catch((err) => {
           console.error(err);

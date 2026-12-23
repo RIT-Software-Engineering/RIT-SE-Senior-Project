@@ -1,3 +1,4 @@
+import { peerField } from "../functions/peerIdentity";
 import React, { useState } from "react";
 import {
   Container,
@@ -98,7 +99,11 @@ export default function ResultTable(props) {
                       </span>
                       <input
                         type="hidden"
-                        name={`AverageFeedback-${category}-${props.student}`}
+                        name={peerField(
+                          "AverageFeedback",
+                          category,
+                          props.studentId,
+                        )}
                         value={props.OthersFeedbackAvg[category]}
                       />
                     </>
@@ -125,7 +130,11 @@ export default function ResultTable(props) {
                     )}
                     <input
                       type="hidden"
-                      name={`SelfFeedback-${category}-${props.student}`}
+                      name={peerField(
+                        "SelfFeedback",
+                        category,
+                        props.studentId,
+                      )}
                       value={props.SelfFeedback.Ratings[category]}
                     />
                   </TableCell>
