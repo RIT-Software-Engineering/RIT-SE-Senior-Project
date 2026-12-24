@@ -47,13 +47,13 @@ const uiConfig = {
   },
   awards: {
     Excellence: {
-      name: "Excellence",
+      name: "Excellence Award",
       sqlName: "outstanding",
       color: "#009CBD",
       textColor: "#000",
     },
     Creativity: {
-      name: "Creativity",
+      name: "Creativity Award",
       sqlName: "creative",
       color: "#F6BE00",
       textColor: "#000",
