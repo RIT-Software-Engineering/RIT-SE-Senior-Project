@@ -1,14 +1,7 @@
 import { useState, useEffect } from "react";
 import ProjectCard from "../shared/ProjectCard.js";
 import ProjectModal from "../shared/ProjectModal.js";
-import {
-  Checkbox,
-  Dropdown,
-  Icon,
-  Input,
-  Pagination,
-  Form,
-} from "semantic-ui-react";
+import { Icon, Input, Form } from "semantic-ui-react";
 import { config } from "../util/functions/constants";
 import { SecureFetch } from "../util/functions/secureFetch";
 import { decode } from "html-entities";
@@ -26,8 +19,6 @@ function ProjectsPage() {
   const [allProjects, setAllProjects] = useState([]);
   const [activePage, setActivePage] = useState(0);
   const [searchBarValue, setSearchBarValue] = useState("");
-  const [availableSemesters, setAvailableSemesters] = useState([]);
-  const [selectedSemesters, setSelectedSemesters] = useState([]);
   const [selectedStatus, setSelectedStatus] = useState("");
   const [selectedAward, setSelectedAward] = useState("");
   const [selectedProject, setSelectedProject] = useState(null);
@@ -39,12 +30,8 @@ function ProjectsPage() {
   }, []);
 
   useEffect(() => {
-    setSelectedSemesters(availableSemesters);
-  }, [availableSemesters]);
-
-  useEffect(() => {
     setActivePage(0);
-  }, [selectedSemesters, selectedStatus, selectedAward, startDate, endDate]);
+  }, [selectedStatus, selectedAward, startDate, endDate]);
 
   const getAllProjects = () => {
     SecureFetch(`${config.url.API_GET_ACTIVE_ARCHIVES}?resultLimit=1000&page=0`)
@@ -210,8 +197,8 @@ function ProjectsPage() {
                 Award
               </option>
               <option value="any">All</option>
-              {Object.values(uiConfig.awards).map((award) => (
-                <option key={award.id} value={award.id}>
+              {Object.entries(uiConfig.awards).map(([key, award]) => (
+                <option key={key} value={key}>
                   {award.name}
                 </option>
               ))}
