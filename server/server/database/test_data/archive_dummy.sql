@@ -267,8 +267,8 @@ VALUES
     'fintech, lending, risk modeling, small business', 'creditflow-finance', '', 0,
     DATE(strftime('%Y', DATE('now')) || '-01-01'),
     DATE(strftime('%Y', DATE('now')) || '-12-31'),
-    0,
-    1
+    1,
+    0
     ),
 
     ('30_radiodispatch', 'RadioDispatch Emergency Call Transcription AI', 'RadioDispatch Gov', 'Team 30', 'Pixel Blaze, Sonic Speed, Luna Sparkle, Zack Fair', 'Sentinel Civic Systems', 'John Doe', 'dummy/radiodispatch_thumb.png', '',
@@ -455,7 +455,7 @@ VALUES
     'cybersecurity, network security, cloud edge, infrastructure', 'netshield-edge', '', 0,
     DATE(strftime('%Y', DATE('now')) || '-01-01'),
     DATE(strftime('%Y', DATE('now')) || '-12-31'),
-    0,
+    1,
     1
     ),
 
